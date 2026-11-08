@@ -1,0 +1,67 @@
+{
+  "$defs": {
+    "ErrorCode": {
+      "enum": [
+        "missing_dependency",
+        "missing_checkpoint",
+        "invalid_image",
+        "unsupported_category",
+        "incompatible_artifact",
+        "incompatible_embedding",
+        "timeout",
+        "model_failure",
+        "component_unavailable",
+        "privacy_stage_failed"
+      ],
+      "title": "ErrorCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "$ref": "#/$defs/ErrorCode"
+    },
+    "component": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Component"
+    },
+    "message": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "retryable": {
+      "title": "Retryable",
+      "type": "boolean"
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stage"
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "retryable"
+  ],
+  "title": "PipelineErrorInfo",
+  "type": "object"
+}

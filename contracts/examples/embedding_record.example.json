@@ -1,0 +1,16 @@
+{
+  "model": "EmbeddingRecord",
+  "fixture_notice": "FIXTURE: 4-dim toy vector, not a real encoder output.",
+  "payload": {
+    "embedding_id": "emb-0001",
+    "item_id": "prop-0001",
+    "provenance": {
+      "encoder_name": "fixture-encoder",
+      "encoder_checkpoint_id": "fixture",
+      "preprocessing_version": "p0",
+      "input_mode": "raw_crop",
+      "dimension": 4
+    },
+    "vector": [0.5, 0.5, 0.5, 0.5]
+  }
+}

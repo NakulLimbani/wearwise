@@ -1,0 +1,37 @@
+dataset_version: fashionpedia-v1
+taxonomy_version: garment-v1
+seed: 20261106
+
+# Machine-specific paths: leave null here; use .env or CLI flags.
+paths:
+  train_json: null
+  val_json: null
+  train_images: null
+  val_images: null
+  artifact_root: null
+  manifest_dir: null
+
+filter:
+  min_area_px: 400      # drop tiny instances (annotation `area`)
+  drop_crowd: true
+
+selection:
+  num_images: 4000      # provisional budget; revise after measured training time
+  oversample: 1.15      # extra ranked images hashed so val-near-duplicates can be dropped
+  smoke_images: 128
+  smoke_dev_images: 32
+  overfit_images: 16
+  exclude_val_near_duplicates: true   # needs the val image folder on disk
+
+split:
+  train: 0.8
+  dev: 0.1
+  calibration: 0.1
+  near_duplicate_hamming: 4           # 64-bit dHash distance <= this => same group
+
+export:
+  coco_category_id_base: 0
+  yolo_polygon_strategy: largest_component
+  yolo_simplify_epsilon: 0.5
+  link_mode: copy                     # copy | hardlink | symlink (symlink is unreliable on Windows)
+  final_eval_include_empty: true

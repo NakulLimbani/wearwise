@@ -1,0 +1,11 @@
+{
+  "model": "DuplicateCandidateSet",
+  "fixture_notice": "FIXTURE: invented similarity values.",
+  "payload": {
+    "query_item_id": "prop-0001",
+    "candidates": [
+      {"query_item_id": "prop-0001", "candidate_item_id": "item-0007", "similarity": 0.83, "rank": 1, "embedding_space_id": "emb-fixture0000000000"},
+      {"query_item_id": "prop-0001", "candidate_item_id": "item-0009", "similarity": 0.71, "rank": 2, "embedding_space_id": "emb-fixture0000000000"}
+    ]
+  }
+}

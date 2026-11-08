@@ -1,0 +1,14 @@
+{
+  "taxonomy_version": "garment-v1",
+  "notes": "Source names are Fashionpedia category names (matched case/whitespace-insensitively). Shoes, accessories and apparel parts are intentionally excluded from the automatic detector. Any change to this file requires a new taxonomy_version.",
+  "classes": [
+    {"key": "tops", "display_name": "Tops", "source_categories": ["shirt, blouse", "top, t-shirt, sweatshirt"]},
+    {"key": "knitwear", "display_name": "Knitwear", "source_categories": ["sweater", "cardigan"]},
+    {"key": "outerwear", "display_name": "Outerwear", "source_categories": ["jacket", "vest", "coat", "cape"]},
+    {"key": "trousers", "display_name": "Trousers", "source_categories": ["pants"]},
+    {"key": "shorts", "display_name": "Shorts", "source_categories": ["shorts"]},
+    {"key": "skirts", "display_name": "Skirts", "source_categories": ["skirt"]},
+    {"key": "dresses", "display_name": "Dresses", "source_categories": ["dress"]},
+    {"key": "jumpsuits", "display_name": "Jumpsuits", "source_categories": ["jumpsuit"]}
+  ]
+}

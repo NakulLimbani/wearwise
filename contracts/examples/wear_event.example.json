@@ -1,0 +1,11 @@
+{
+  "model": "WearEvent",
+  "fixture_notice": "FIXTURE",
+  "payload": {
+    "event_id": "wear-0001",
+    "item_ids": ["item-0007", "item-0010"],
+    "worn_at": "2026-12-01T08:30:00-05:00",
+    "timezone": "America/New_York",
+    "idempotency_key": "wear-0001-abcdef"
+  }
+}

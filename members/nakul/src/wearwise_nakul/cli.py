@@ -1,0 +1,323 @@
+"""wearwise-nakul data {show-config,audit,prepare,verify-manifest,export,attribute-stats}"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+from wearwise_core.taxonomy import load_garment_taxonomy
+
+from wearwise_nakul.data.attribute_stats import compute_attribute_stats, write_attribute_stats
+from wearwise_nakul.data.audit import (
+    audit_annotations,
+    compare_releases,
+    summarize,
+    write_report,
+)
+from wearwise_nakul.data.config import ConfigError, DataConfig, load_config
+from wearwise_nakul.data.exports import export_canonical, export_rfdetr, export_yolo
+from wearwise_nakul.data.manifest import ManifestError, load_manifest
+from wearwise_nakul.data.paths import (
+    ImageIndex,
+    ImageResolver,
+    find_repo_root,
+    load_dotenv,
+    resolve_paths,
+)
+from wearwise_nakul.data.prepare import config_from_manifest, load_data, prepare
+
+
+def _common(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--config", type=Path, default=None)
+    for k in ("train-json", "val-json", "train-images", "val-images", "artifact-root", "manifest-dir"):
+        p.add_argument(f"--{k}", default=None)
+    p.add_argument("--dataset-version", default=None)
+
+
+def _setup(args) -> tuple[DataConfig, "object", Path]:
+    root = find_repo_root()
+    load_dotenv(root)
+    cfg_path = args.config or (root / "members" / "nakul" / "configs" / "data" / "fashionpedia_v1.yaml")
+    cfg = load_config(cfg_path)
+    if getattr(args, "dataset_version", None):
+        cfg = replace(cfg, dataset_version=args.dataset_version)
+    if getattr(args, "available_only", False):
+        cfg = replace(cfg, selection=replace(cfg.selection, available_only=True))
+    cli = {k: getattr(args, k) for k in
+           ("train_json", "val_json", "train_images", "val_images", "artifact_root", "manifest_dir")}
+    paths = resolve_paths(cfg.paths, cli, repo_root=root, dataset_version=cfg.dataset_version)
+    return cfg, paths, root
+
+
+def cmd_show_config(args) -> int:
+    cfg, paths, _ = _setup(args)
+    print(json.dumps(cfg.to_manifest_dict(), indent=2))
+    print("resolved paths:")
+    for k in ("train_json", "val_json", "train_images", "val_images", "artifact_root", "manifest_dir"):
+        print(f"  {k}: {getattr(paths, k)}")
+    return 0
+
+
+def cmd_audit(args) -> int:
+    cfg, paths, _ = _setup(args)
+    paths.require("train_json", "val_json")
+    tax = load_garment_taxonomy(cfg.taxonomy_version)
+    from wearwise_nakul.data.annotations import load_annotations
+
+    train, val = load_annotations(paths.train_json), load_annotations(paths.val_json)
+    out = paths.artifact_dir(cfg.dataset_version)
+    reports = {}
+    for label, ann, root in (("train", train, paths.train_images), ("val", val, paths.val_images)):
+        idx = ImageIndex(root) if root else None
+        rep = audit_annotations(ann, tax, image_index=idx, mask_sample=args.mask_sample,
+                                image_size_sample=args.image_size_sample, seed=cfg.seed, allow_missing=cfg.selection.available_only)
+        write_report(out / f"audit_{label}.json", rep)
+        reports[label] = rep
+        print(summarize(label, rep))
+    cross = compare_releases(train, val)
+    write_report(out / "audit_cross.json", cross)
+    print(summarize("cross-release", cross))
+    print(f"reports written to {out}")
+    blocking = any(r["blocking_errors"] for r in (*reports.values(), cross))
+    return 1 if blocking else 0
+
+
+def cmd_prepare(args) -> int:
+    cfg, paths, _ = _setup(args)
+    path = prepare(cfg, paths)
+    m = load_manifest(path)
+    print(f"manifest: {path}")
+    print(f"content_sha256: {m['content_sha256']}")
+    for part, s in m["summary"].items():
+        print(f"  {part}: {s['images']} images; instances/class {s['instances_per_class']}")
+    print(f"near-duplicate groups (review manually): {len(m['near_duplicate_groups'])}")
+    print(f"val near-duplicate check: {m['val_near_duplicate_check']}; "
+          f"train images dropped for val similarity: {len(m['excluded_val_near_duplicates'])}")
+    if m.get("provisional"):
+        print("NOTE: PROVISIONAL manifest (available_only). Do not share as the final split; "
+              "regenerate on the full dataset under the plain dataset_version.")
+    print(f"image availability: {m['image_availability']}")
+    return 0
+
+
+def cmd_verify(args) -> int:
+    _, paths, _ = _setup(args)
+    target = Path(args.manifest) if args.manifest else paths.manifest_dir
+    try:
+        m = load_manifest(target)
+    except (ManifestError, FileNotFoundError) as exc:
+        print(f"INVALID: {exc}", file=sys.stderr)
+        return 1
+    print(f"OK content_sha256={m['content_sha256']}  (compare this value with your teammate's)")
+    return 0
+
+
+def cmd_export(args) -> int:
+    cfg, paths, _ = _setup(args)
+    manifest = load_manifest(Path(args.manifest) if args.manifest else paths.manifest_dir)
+    cfg = config_from_manifest(manifest, cfg)
+    paths.require("train_json", "val_json", "train_images")
+    data = load_data(cfg, paths)
+    for key, ann in (("train_json", data.train), ("val_json", data.val)):
+        if ann.sha256 != manifest["source_files"][key]["sha256"]:
+            print(f"ERROR: {key} differs from the files used to build the manifest", file=sys.stderr)
+            return 1
+    resolver = ImageResolver(paths.train_images, paths.val_images)
+    base = paths.artifact_root / "exports"
+    v = cfg.dataset_version
+    fmt = args.format
+    if fmt in ("canonical", "all"):
+        out = export_canonical(manifest, data.train, data.val, data.f_train, data.f_val,
+                               data.taxonomy, base / "canonical" / v, cfg.export)
+        print("canonical:", {k: str(p) for k, p in out.items()})
+    if fmt in ("rfdetr", "all"):
+        p = export_rfdetr(manifest, data.train, data.f_train, data.taxonomy, resolver,
+                          base / "rfdetr" / v / args.subset, args.subset, cfg.export)
+        print("rfdetr:", p)
+    if fmt in ("yolo", "all"):
+        p = export_yolo(manifest, data.train, data.f_train, data.taxonomy, resolver,
+                        base / "yolo" / v / args.subset, args.subset, cfg.export)
+        print("yolo:", p, "(see conversion_report.json)")
+    return 0
+
+
+def cmd_attr_stats(args) -> int:
+    cfg, paths, _ = _setup(args)
+    manifest = load_manifest(Path(args.manifest) if args.manifest else paths.manifest_dir)
+    cfg = config_from_manifest(manifest, cfg)
+    paths.require("train_json", "val_json")
+    data = load_data(cfg, paths)
+    stats = compute_attribute_stats(manifest, data.train, data.f_train, data.taxonomy, args.min_support)
+    jp, cp = write_attribute_stats(stats, paths.artifact_dir(cfg.dataset_version), data.taxonomy.keys())
+    print(f"wrote {jp}\nwrote {cp}")
+    return 0
+
+def cmd_seg_env(args) -> int:
+    from wearwise_nakul.seg.gate import env_report
+
+    print(json.dumps(env_report(), indent=2))
+    return 0
+
+
+def cmd_seg_gate(args) -> int:
+    from wearwise_nakul.seg.gate import run_gate
+
+    cfg, paths, _ = _setup(args)
+    return run_gate(
+        cfg=cfg, paths=paths, subset=args.subset, size=args.size, epochs=args.epochs,
+        batch_size=args.batch_size, grad_accum=args.grad_accum, lr=args.lr, seed=args.seed,
+        cpu_bench_images=args.cpu_bench_images, allow_cpu=args.allow_cpu, skip_train=args.skip_train,
+        checkpoint=Path(args.checkpoint) if args.checkpoint else None,
+        extra_args=_parse_train_args(args.train_arg),
+    )
+
+def _parse_train_args(items: list[str] | None) -> dict:
+    out: dict = {}
+    for item in items or []:
+        if "=" not in item:
+            raise ValueError(f"--train-arg expects KEY=VALUE, got {item!r}")
+        key, value = item.split("=", 1)
+        try:
+            out[key.strip()] = json.loads(value)
+        except json.JSONDecodeError:
+            out[key.strip()] = value
+    return out
+
+def cmd_seg_train(args) -> int:
+    from wearwise_nakul.seg.train import run_train
+
+    cfg, paths, _ = _setup(args)
+    return run_train(cfg=cfg, paths=paths, subset=args.subset, size=args.size, epochs=args.epochs,
+                     batch_size=args.batch_size, grad_accum=args.grad_accum, lr=args.lr, seed=args.seed,
+                     run_dir=Path(args.run_dir) if args.run_dir else None, resume=args.resume,
+                     allow_cpu=args.allow_cpu, skip_best_epochs=args.skip_best_epochs, extra_args=_parse_train_args(args.train_arg))
+
+
+def cmd_seg_eval(args) -> int:
+    from wearwise_nakul.seg.eval_cmd import run_eval
+
+    cfg, paths, _ = _setup(args)
+    return run_eval(cfg=cfg, paths=paths, checkpoint=Path(args.checkpoint), split=args.split, size=args.size,
+                    eval_threshold=args.eval_threshold, operating_threshold=args.operating_threshold,
+                    confirm_final=args.confirm_final, out_dir=Path(args.out_dir) if args.out_dir else None,
+                    limit=args.limit, subset=args.subset)
+
+
+def cmd_seg_demo(args) -> int:
+    from wearwise_nakul.seg.demo import run_demo
+
+    return run_demo(checkpoint=Path(args.checkpoint), images_dir=Path(args.images), out_dir=Path(args.out),
+                    size=args.size, threshold=args.threshold, max_images=args.max_images, device=args.device)
+
+
+def cmd_seg_bench(args) -> int:
+    from wearwise_nakul.seg.bench import run_bench
+
+    return run_bench(checkpoint=Path(args.checkpoint), images_dir=Path(args.images), size=args.size,
+                     n_images=args.n_images, threads=[int(t) for t in args.threads.split(",")],
+                     out_path=Path(args.out))
+
+def main(argv: list[str] | None = None) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    ap = argparse.ArgumentParser(prog="wearwise-nakul")
+    top = ap.add_subparsers(dest="area", required=True)
+    data = top.add_parser("data").add_subparsers(dest="cmd", required=True)
+
+    p = data.add_parser("show-config"); _common(p); p.set_defaults(fn=cmd_show_config)
+    p = data.add_parser("audit"); _common(p); p.add_argument("--available-only", action="store_true")
+    p.add_argument("--mask-sample", type=int, default=2000)
+    p.add_argument("--image-size-sample", type=int, default=500)
+    p.set_defaults(fn=cmd_audit)
+    p = data.add_parser("prepare"); _common(p); p.set_defaults(fn=cmd_prepare); p.add_argument("--available-only", action="store_true")
+    p = data.add_parser("verify-manifest"); _common(p)
+    p.add_argument("--manifest", default=None); p.set_defaults(fn=cmd_verify)
+    p = data.add_parser("export"); _common(p)
+    p.add_argument("--format", choices=["canonical", "rfdetr", "yolo", "all"], default="all")
+    p.add_argument("--subset", choices=["full", "smoke", "overfit"], default="full")
+    p.add_argument("--manifest", default=None); p.set_defaults(fn=cmd_export)
+    p = data.add_parser("attribute-stats"); _common(p)
+    p.add_argument("--min-support", type=int, default=200)
+    p.add_argument("--manifest", default=None); p.set_defaults(fn=cmd_attr_stats)
+    
+    seg = top.add_parser("seg").add_subparsers(dest="cmd", required=True)
+    p = seg.add_parser("env")
+    p.set_defaults(fn=cmd_seg_env)
+    p = seg.add_parser("gate")
+    _common(p)
+    p.add_argument("--subset", choices=["overfit", "smoke"], default="overfit")
+    p.add_argument("--size", choices=["nano", "small", "medium"], default="small")
+    p.add_argument("--epochs", type=int, default=40)
+    p.add_argument("--batch-size", type=int, default=4)
+    p.add_argument("--grad-accum", type=int, default=1)
+    p.add_argument("--lr", type=float, default=1e-4)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--cpu-bench-images", type=int, default=10)
+    p.add_argument("--allow-cpu", action="store_true")
+    p.add_argument("--skip-train", action="store_true")
+    p.add_argument("--checkpoint", default=None)
+    p.add_argument("--train-arg", action="append", default=[], metavar="KEY=VALUE")
+    p.set_defaults(fn=cmd_seg_gate)
+    
+
+    p = seg.add_parser("train")
+    _common(p)
+    p.add_argument("--subset", choices=["overfit", "smoke", "full"], default="full")
+    p.add_argument("--size", choices=["nano", "small", "medium"], default="small")
+    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--batch-size", type=int, default=4)
+    p.add_argument("--grad-accum", type=int, default=4)
+    p.add_argument("--lr", type=float, default=1e-4)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--run-dir", default=None)
+    p.add_argument("--resume", action="store_true")
+    p.add_argument("--allow-cpu", action="store_true")
+    p.add_argument("--skip-best-epochs", type=int, default=2)
+    p.add_argument("--train-arg", action="append", default=[], metavar="KEY=VALUE")
+    p.set_defaults(fn=cmd_seg_train)
+
+    p = seg.add_parser("eval")
+    _common(p)
+    p.add_argument("--checkpoint", required=True)
+    p.add_argument("--split", choices=["train", "dev", "calibration", "final_eval"], default="dev")
+    p.add_argument("--size", choices=["nano", "small", "medium"], default="small")
+    p.add_argument("--eval-threshold", type=float, default=0.001)
+    p.add_argument("--operating-threshold", type=float, default=0.3)
+    p.add_argument("--confirm-final", action="store_true")
+    p.add_argument("--out-dir", default=None)
+    p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--subset", choices=["smoke_dev", "smoke_train", "overfit"], default=None)
+    p.set_defaults(fn=cmd_seg_eval)
+
+    p = seg.add_parser("demo")
+    p.add_argument("--checkpoint", required=True)
+    p.add_argument("--images", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--size", choices=["nano", "small", "medium"], default="small")
+    p.add_argument("--threshold", type=float, default=0.3)
+    p.add_argument("--max-images", type=int, default=20)
+    p.add_argument("--device", default=None)
+    p.set_defaults(fn=cmd_seg_demo)
+
+    p = seg.add_parser("bench-cpu")
+    p.add_argument("--checkpoint", required=True)
+    p.add_argument("--images", required=True)
+    p.add_argument("--size", choices=["nano", "small", "medium"], default="small")
+    p.add_argument("--n-images", type=int, default=16)
+    p.add_argument("--threads", default="1,2,4")
+    p.add_argument("--out", default="artifacts/runs/nakul/bench_cpu.json")
+    p.set_defaults(fn=cmd_seg_bench)
+
+    args = ap.parse_args(argv)
+    try:
+        return args.fn(args)
+    except (ConfigError, FileNotFoundError, ManifestError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

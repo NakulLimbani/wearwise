@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wearwise-nakul"
+version = "0.1.0"
+description = "Nakul's WearWise workstreams (data prep now; segmentation/retrieval/privacy/backend in later phases)"
+requires-python = ">=3.10"
+dependencies = [
+  "wearwise-core",
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "pycocotools>=2.0.7",
+  "opencv-python-headless>=4.9",
+  "PyYAML>=6.0",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+rfdetr = ["rfdetr[train,loggers]>=1.12"]
+
+[project.scripts]
+wearwise-nakul = "wearwise_nakul.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501", "E702"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

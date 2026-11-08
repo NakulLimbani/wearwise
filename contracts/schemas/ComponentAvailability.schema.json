@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "AvailabilityStatus": {
+      "enum": [
+        "available",
+        "unavailable"
+      ],
+      "title": "AvailabilityStatus",
+      "type": "string"
+    },
+    "ErrorCode": {
+      "enum": [
+        "missing_dependency",
+        "missing_checkpoint",
+        "invalid_image",
+        "unsupported_category",
+        "incompatible_artifact",
+        "incompatible_embedding",
+        "timeout",
+        "model_failure",
+        "component_unavailable",
+        "privacy_stage_failed"
+      ],
+      "title": "ErrorCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "error_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    },
+    "status": {
+      "$ref": "#/$defs/AvailabilityStatus"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "title": "ComponentAvailability",
+  "type": "object"
+}

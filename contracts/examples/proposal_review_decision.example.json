@@ -1,0 +1,11 @@
+{
+  "model": "ProposalReviewDecision",
+  "fixture_notice": "FIXTURE",
+  "payload": {
+    "proposal_id": "prop-0001",
+    "action": "accept",
+    "ownership_confirmed": true,
+    "base_revision": 0,
+    "idempotency_key": "review-0001-abcdef"
+  }
+}
