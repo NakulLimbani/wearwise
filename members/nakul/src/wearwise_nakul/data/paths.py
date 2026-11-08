@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 import os
 from dataclasses import dataclass
 from pathlib import Path
-import logging
+
 from wearwise_nakul.data.config import ConfigError
 
 SOURCE_TRAIN = "train2020"
