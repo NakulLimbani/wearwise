@@ -1,10 +1,10 @@
 /members/nakul/        @NakulLimbani
-/members/malhar/       @MALHAR_GITHUB_HANDLE
+/members/malhar/       @MalharMangtani
 /apps/api/             @NakulLimbani
 /apps/worker/          @NakulLimbani
-/apps/web/             @MALHAR_GITHUB_HANDLE
-/packages/             @NakulLimbani @MALHAR_GITHUB_HANDLE
-/contracts/            @NakulLimbani @MALHAR_GITHUB_HANDLE
-/data_manifests/       @NakulLimbani @MALHAR_GITHUB_HANDLE
-/docs/decisions/       @NakulLimbani @MALHAR_GITHUB_HANDLE
-/.github/              @NakulLimbani @MALHAR_GITHUB_HANDLE
+/apps/web/             @MalharMangtani
+/packages/             @NakulLimbani @MalharMangtani
+/contracts/            @NakulLimbani @MalharMangtani
+/data_manifests/       @NakulLimbani @MalharMangtani
+/docs/decisions/       @NakulLimbani @MalharMangtani
+/.github/              @NakulLimbani @MalharMangtani

@@ -29,4 +29,14 @@ jobs:
       - run: pip install -e "members/nakul[dev]"
       - run: ruff check members/nakul
       - run: pytest members/nakul/tests -q
-  # malhar job: add when members/malhar/pyproject.toml exists (separate environment, same pattern).
+  malhar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e packages/wearwise_core
+      - run: pip install -e "members/malhar[dev]"
+      - run: ruff check members/malhar
+      - run: pytest members/malhar/tests -q
