@@ -61,7 +61,7 @@ def run_eval(*, cfg, paths, checkpoint: Path, split: str, size: str, eval_thresh
     pred = RFDETRSegPredictor(checkpoint, size=size, num_classes=n_classes, threshold=eval_threshold,
                               n_classes=n_classes)
     res = evaluate_coco(gt, ids, loader, pred.predict, category_id_base=base,
-                        operating_threshold=operating_threshold)
+                        operating_threshold=operating_threshold, results_out=(out_dir or checkpoint.parent.parent) / f"results_{subset or split}.json",)
     res.update(split=split, checkpoint=str(checkpoint), checkpoint_sha256=ckpt_sha,
                manifest_content_sha256=manifest["content_sha256"], provisional_manifest=manifest.get("provisional"),
                gt_instances_per_class=dict(counts), eval_threshold=eval_threshold, subset=subset)
