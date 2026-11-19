@@ -76,3 +76,7 @@ Images (research use; verify terms): https://s3.amazonaws.com/ifashionist-datase
 - Two 15-minute syncs a week; send Nakul your scores JSON as soon as you have it.
 - Your report is your own: describe what you built, cite everything reused, include failures and limitations.
 - Questions about contracts, splits or metrics: open an issue or message Nakul before changing anything shared.
+## Gotchas (found during setup, 2026-11-18)
+- The YOLO zip must use forward slashes (rebuild with Python zipfile on Windows). data.yaml 'path:' must be rewritten to your own folder.
+- Calibration images come from train2020.zip (same images as train/dev); val_test2020.zip is needed only for final_eval.
+- Scorer warning 'unknown_category_results' means category ids outside 0..7 in your results (check 0/1-based ids).

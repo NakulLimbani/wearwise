@@ -221,6 +221,21 @@ def cmd_seg_bench(args) -> int:
                      n_images=args.n_images, threads=[int(t) for t in args.threads.split(",")],
                      out_path=Path(args.out))
 
+def cmd_retr_selftest(args) -> int:
+    from wearwise_nakul.retrieval.selftest import run_selftest
+
+    cfg, paths, _ = _setup(args)
+    return run_selftest(cfg=cfg, paths=paths, encoder_name=args.encoder, n=args.n, pool=args.pool,
+                        device=args.device)
+
+
+def cmd_retr_eval(args) -> int:
+    from wearwise_nakul.retrieval.evaluate import run_eval_cli
+
+    return run_eval_cli(instances=Path(args.instances), root=Path(args.root), encoder_name=args.encoder,
+                        pool=args.pool, modes=args.modes.split(","), device=args.device, out=Path(args.out),
+                        cache_dir=Path(args.cache_dir) if args.cache_dir else None, batch_size=args.batch_size)
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(prog="wearwise-nakul")
@@ -310,6 +325,27 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--threads", default="1,2,4")
     p.add_argument("--out", default="artifacts/runs/nakul/bench_cpu.json")
     p.set_defaults(fn=cmd_seg_bench)
+
+    retr = top.add_parser("retr").add_subparsers(dest="cmd", required=True)
+    p = retr.add_parser("selftest")
+    _common(p)
+    p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
+    p.add_argument("--pool", default="cls", choices=["cls", "mean"])
+    p.add_argument("--n", type=int, default=60)
+    p.add_argument("--device", default=None)
+    p.set_defaults(fn=cmd_retr_selftest)
+
+    p = retr.add_parser("eval")
+    p.add_argument("--instances", required=True)
+    p.add_argument("--root", required=True)
+    p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
+    p.add_argument("--pool", default="cls", choices=["cls", "mean"])
+    p.add_argument("--modes", default="raw_crop,masked_neutral_fill,masked_mean_fill")
+    p.add_argument("--out", required=True)
+    p.add_argument("--cache-dir", default=None)
+    p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--device", default=None)
+    p.set_defaults(fn=cmd_retr_eval)
 
     args = ap.parse_args(argv)
     try:
