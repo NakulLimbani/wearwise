@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import time
 from collections import defaultdict
@@ -64,6 +65,7 @@ def evaluate_coco(
     *,
     category_id_base: int,
     operating_threshold: float = 0.3,
+    results_out: Path | None = None,
 ) -> dict[str, Any]:
     coco = COCO(str(gt_json))
     ids = sorted(image_ids) if image_ids is not None else sorted(coco.getImgIds())
@@ -94,6 +96,10 @@ def evaluate_coco(
                              "bbox": [x1, y1, x2 - x1, y2 - y1]})
             per_image[iid].append((int(p.class_index), float(p.score), rle))
 
+    if results_out is not None:
+        merged = [{**s, "bbox": b["bbox"]} for s, b in zip(segm_res, bbox_res, strict=True)]
+        Path(results_out).write_text(json.dumps(merged), encoding="utf-8")
+    
     bbox_stats, _ = _coco_eval(coco, bbox_res, "bbox", evaluated)
     segm_stats, segm_per_cat = _coco_eval(coco, segm_res, "segm", evaluated)
     agn_stats, _ = _coco_eval(coco, segm_res, "segm", evaluated, use_cats=False)

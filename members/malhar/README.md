@@ -1,6 +1,5 @@
-# members/malhar (reserved for Malhar)
+# members/malhar (Malhar's workstreams)
 
-Malhar owns this directory (YOLO26n-seg, attributes + calibration, MediaPipe audit, review UI, outfits).
-Setup pattern: own `pyproject.toml`, own virtualenv, depend only on `wearwise-core` plus his model libraries.
-He must read the committed split manifest in `data_manifests/` instead of regenerating it,
-and verify his checkout with `wearwise-nakul data verify-manifest` hash comparison (see integration guide).
+Your task brief is `docs/malhar/START_HERE.md`; AI-assistant rules are in the root `CLAUDE.md`.
+Own virtualenv (`.venv-malhar`); never import `wearwise_nakul`. Suggested layout under `src/wearwise_malhar/`:
+`yolo_seg/`, `attributes/`, `calibration/`, `privacy/`, `outfits/`; configs in `configs/`; notebooks in `notebooks/`.
