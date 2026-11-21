@@ -221,6 +221,53 @@ def cmd_seg_bench(args) -> int:
                      n_images=args.n_images, threads=[int(t) for t in args.threads.split(",")],
                      out_path=Path(args.out))
 
+def cmd_retr_selftest(args) -> int:
+    from wearwise_nakul.retrieval.selftest import run_selftest
+
+    cfg, paths, _ = _setup(args)
+    return run_selftest(cfg=cfg, paths=paths, encoder_name=args.encoder, n=args.n, pool=args.pool,
+                        device=args.device)
+
+
+def cmd_retr_eval(args) -> int:
+    from wearwise_nakul.retrieval.evaluate import run_eval_cli
+
+    return run_eval_cli(instances=Path(args.instances), root=Path(args.root), encoder_name=args.encoder,
+                        pool=args.pool, modes=args.modes.split(","), device=args.device, out=Path(args.out),
+                        cache_dir=Path(args.cache_dir) if args.cache_dir else None, batch_size=args.batch_size)
+
+def cmd_retr_prepare(args) -> int:
+    from wearwise_nakul.retrieval.prepare import load_garment_sheet, prepare_photos
+    from wearwise_nakul.seg.rfdetr_adapter import RFDETRSegPredictor
+
+    pred = RFDETRSegPredictor(Path(args.checkpoint), size="small", num_classes=8, threshold=0.05,
+                              n_classes=8, drop_out_of_range=True)
+    summary = prepare_photos(Path(args.root), load_garment_sheet(Path(args.garments)), pred.predict,
+                             out_dir=Path(args.out_dir) if args.out_dir else None, threshold=args.threshold)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+def cmd_label_ceiling(args) -> int:
+    from wearwise_nakul.data.label_ceiling import build_label_ceiling
+
+    cfg, paths, _ = _setup(args)
+    gt = paths.artifact_root / "exports" / "canonical" / cfg.dataset_version / f"{args.split}.coco.json"
+    if not gt.is_file():
+        raise FileNotFoundError(f"missing {gt}; run: data export --format canonical")
+    results, summary = build_label_ceiling(gt, cfg.export.yolo_simplify_epsilon)
+    out_dir = Path(args.out_dir) if args.out_dir else paths.artifact_dir(cfg.dataset_version)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    res_path = out_dir / f"label_ceiling_{args.split}_results.json"
+    res_path.write_text(json.dumps(results), encoding="utf-8")
+    (out_dir / f"label_ceiling_{args.split}_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    print(f"{summary['n_instances']} garments; multi-component {summary['n_multi_component']}; "
+          f"polygon-vs-mask IoU {summary['polygon_vs_mask_iou']}")
+    for name, v in summary["by_category"].items():
+        print(f"  {name:10s} n={v['n']:4d} multi-component={v['multi_component_share']:.0%} "
+              f"mean polygon IoU={v['mean_polygon_iou']:.3f}")
+    print(f"now score it: python scripts\\score_results.py --gt {gt} --results {res_path}")
+    return 0
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(prog="wearwise-nakul")
@@ -310,6 +357,41 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--threads", default="1,2,4")
     p.add_argument("--out", default="artifacts/runs/nakul/bench_cpu.json")
     p.set_defaults(fn=cmd_seg_bench)
+
+    retr = top.add_parser("retr").add_subparsers(dest="cmd", required=True)
+    p = retr.add_parser("selftest")
+    _common(p)
+    p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
+    p.add_argument("--pool", default="cls", choices=["cls", "mean"])
+    p.add_argument("--n", type=int, default=60)
+    p.add_argument("--device", default=None)
+    p.set_defaults(fn=cmd_retr_selftest)
+
+    p = retr.add_parser("eval")
+    p.add_argument("--instances", required=True)
+    p.add_argument("--root", required=True)
+    p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
+    p.add_argument("--pool", default="cls", choices=["cls", "mean"])
+    p.add_argument("--modes", default="raw_crop,masked_neutral_fill,masked_mean_fill")
+    p.add_argument("--out", required=True)
+    p.add_argument("--cache-dir", default=None)
+    p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--device", default=None)
+    p.set_defaults(fn=cmd_retr_eval)
+
+    p = retr.add_parser("prepare-photos")
+    p.add_argument("--root", required=True)
+    p.add_argument("--garments", required=True)
+    p.add_argument("--checkpoint", required=True)
+    p.add_argument("--out-dir", default=None)
+    p.add_argument("--threshold", type=float, default=0.3)
+    p.set_defaults(fn=cmd_retr_prepare)
+
+    p = data.add_parser("label-ceiling")
+    _common(p)
+    p.add_argument("--split", choices=["train", "dev", "calibration"], default="calibration")
+    p.add_argument("--out-dir", default=None)
+    p.set_defaults(fn=cmd_label_ceiling)
 
     args = ap.parse_args(argv)
     try:
