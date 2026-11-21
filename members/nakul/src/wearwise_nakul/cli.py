@@ -236,6 +236,17 @@ def cmd_retr_eval(args) -> int:
                         pool=args.pool, modes=args.modes.split(","), device=args.device, out=Path(args.out),
                         cache_dir=Path(args.cache_dir) if args.cache_dir else None, batch_size=args.batch_size)
 
+def cmd_retr_prepare(args) -> int:
+    from wearwise_nakul.retrieval.prepare import load_garment_sheet, prepare_photos
+    from wearwise_nakul.seg.rfdetr_adapter import RFDETRSegPredictor
+
+    pred = RFDETRSegPredictor(Path(args.checkpoint), size="small", num_classes=8, threshold=0.05,
+                              n_classes=8, drop_out_of_range=True)
+    summary = prepare_photos(Path(args.root), load_garment_sheet(Path(args.garments)), pred.predict,
+                             out_dir=Path(args.out_dir) if args.out_dir else None, threshold=args.threshold)
+    print(json.dumps(summary, indent=2))
+    return 0
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(prog="wearwise-nakul")
@@ -346,6 +357,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--device", default=None)
     p.set_defaults(fn=cmd_retr_eval)
+
+    p = retr.add_parser("prepare-photos")
+    p.add_argument("--root", required=True)
+    p.add_argument("--garments", required=True)
+    p.add_argument("--checkpoint", required=True)
+    p.add_argument("--out-dir", default=None)
+    p.add_argument("--threshold", type=float, default=0.3)
+    p.set_defaults(fn=cmd_retr_prepare)
 
     args = ap.parse_args(argv)
     try:
