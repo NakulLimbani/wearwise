@@ -1,0 +1,20 @@
+{
+  "run": "yolo26n_seg_640_e60_s0",
+  "seed": 0,
+  "imgsz": 640,
+  "epochs_requested": 60,
+  "patience": 20,
+  "batch": 16,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "weights_init": "yolo26n-seg.pt",
+  "ultralytics": "8.4.215",
+  "torch": "2.11.0+cu130",
+  "hardware": "Tesla T4",
+  "epochs_run": 60,
+  "best_epoch_mask_mAP50-95": 48,
+  "best_mask_mAP50-95_dev_ultralytics": 0.5248,
+  "sec_per_epoch_median": 58.1,
+  "wall_clock_seconds": 3484.2,
+  "peak_gpu_mem_allocated_gb": 4.3
+}
