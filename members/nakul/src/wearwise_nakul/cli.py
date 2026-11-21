@@ -247,6 +247,27 @@ def cmd_retr_prepare(args) -> int:
     print(json.dumps(summary, indent=2))
     return 0
 
+def cmd_label_ceiling(args) -> int:
+    from wearwise_nakul.data.label_ceiling import build_label_ceiling
+
+    cfg, paths, _ = _setup(args)
+    gt = paths.artifact_root / "exports" / "canonical" / cfg.dataset_version / f"{args.split}.coco.json"
+    if not gt.is_file():
+        raise FileNotFoundError(f"missing {gt}; run: data export --format canonical")
+    results, summary = build_label_ceiling(gt, cfg.export.yolo_simplify_epsilon)
+    out_dir = Path(args.out_dir) if args.out_dir else paths.artifact_dir(cfg.dataset_version)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    res_path = out_dir / f"label_ceiling_{args.split}_results.json"
+    res_path.write_text(json.dumps(results), encoding="utf-8")
+    (out_dir / f"label_ceiling_{args.split}_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    print(f"{summary['n_instances']} garments; multi-component {summary['n_multi_component']}; "
+          f"polygon-vs-mask IoU {summary['polygon_vs_mask_iou']}")
+    for name, v in summary["by_category"].items():
+        print(f"  {name:10s} n={v['n']:4d} multi-component={v['multi_component_share']:.0%} "
+              f"mean polygon IoU={v['mean_polygon_iou']:.3f}")
+    print(f"now score it: python scripts\\score_results.py --gt {gt} --results {res_path}")
+    return 0
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(prog="wearwise-nakul")
@@ -365,6 +386,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out-dir", default=None)
     p.add_argument("--threshold", type=float, default=0.3)
     p.set_defaults(fn=cmd_retr_prepare)
+
+    p = data.add_parser("label-ceiling")
+    _common(p)
+    p.add_argument("--split", choices=["train", "dev", "calibration"], default="calibration")
+    p.add_argument("--out-dir", default=None)
+    p.set_defaults(fn=cmd_label_ceiling)
 
     args = ap.parse_args(argv)
     try:
