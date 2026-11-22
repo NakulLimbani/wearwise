@@ -1,0 +1,273 @@
+{
+  "version": "attributes_v1",
+  "source": "data_manifests/fashionpedia-v1/attribute_stats.csv",
+  "manifest_content_sha256": "b739878e2a814737970b79a96db6d8efff67ef6fdf689e5f94e7d888b2191ad3",
+  "selection_rule": "Visual families only (fit/silhouette, length, waistline, opening type, pattern); train_count >= 200 (the 'candidate' flag) and dev_count >= 30; at most 3 per family by train count; counts come from train and dev only (never calibration). Manually dropped after the rule: 229 zip-up (mostly back zips on dresses, hard to see) and 142 normal waist (default-like label).",
+  "excluded_by_rule": {
+    "115": "catch-all silhouette",
+    "295": "'no ...' default",
+    "316": "'no ...' default",
+    "145": "'no ...' absence",
+    "234": "'no ...' absence",
+    "311": "not visible (lining)",
+    "298": "process, not visible (washed)",
+    "305": "ambiguous (gathering)",
+    "0": "garment type, overlaps class",
+    "108": "garment type, overlaps class",
+    "36": "garment type, overlaps class"
+  },
+  "attributes": [
+    {
+      "id": 146,
+      "name": "above-the-hip (length)",
+      "supercategory": "length",
+      "output_index": 0,
+      "train_count": 1363,
+      "dev_count": 204,
+      "train_count_by_class": {
+        "tops": 1046,
+        "knitwear": 79,
+        "outerwear": 238,
+        "trousers": 0,
+        "shorts": 0,
+        "skirts": 0,
+        "dresses": 0,
+        "jumpsuits": 0
+      }
+    },
+    {
+      "id": 147,
+      "name": "hip (length)",
+      "supercategory": "length",
+      "output_index": 1,
+      "train_count": 738,
+      "dev_count": 103,
+      "train_count_by_class": {
+        "tops": 351,
+        "knitwear": 128,
+        "outerwear": 256,
+        "trousers": 0,
+        "shorts": 0,
+        "skirts": 0,
+        "dresses": 2,
+        "jumpsuits": 1
+      }
+    },
+    {
+      "id": 149,
+      "name": "mini (length)",
+      "supercategory": "length",
+      "output_index": 2,
+      "train_count": 731,
+      "dev_count": 121,
+      "train_count_by_class": {
+        "tops": 23,
+        "knitwear": 26,
+        "outerwear": 79,
+        "trousers": 1,
+        "shorts": 173,
+        "skirts": 150,
+        "dresses": 237,
+        "jumpsuits": 42
+      }
+    },
+    {
+      "id": 225,
+      "name": "single breasted",
+      "supercategory": "opening type",
+      "output_index": 3,
+      "train_count": 880,
+      "dev_count": 119,
+      "train_count_by_class": {
+        "tops": 398,
+        "knitwear": 70,
+        "outerwear": 336,
+        "trousers": 2,
+        "shorts": 0,
+        "skirts": 9,
+        "dresses": 35,
+        "jumpsuits": 30
+      }
+    },
+    {
+      "id": 230,
+      "name": "fly (opening)",
+      "supercategory": "opening type",
+      "output_index": 4,
+      "train_count": 651,
+      "dev_count": 95,
+      "train_count_by_class": {
+        "tops": 0,
+        "knitwear": 0,
+        "outerwear": 0,
+        "trousers": 472,
+        "shorts": 164,
+        "skirts": 10,
+        "dresses": 0,
+        "jumpsuits": 5
+      }
+    },
+    {
+      "id": 136,
+      "name": "regular (fit)",
+      "supercategory": "silhouette",
+      "output_index": 5,
+      "train_count": 1847,
+      "dev_count": 277,
+      "train_count_by_class": {
+        "tops": 830,
+        "knitwear": 96,
+        "outerwear": 363,
+        "trousers": 358,
+        "shorts": 146,
+        "skirts": 0,
+        "dresses": 0,
+        "jumpsuits": 54
+      }
+    },
+    {
+      "id": 135,
+      "name": "tight (fit)",
+      "supercategory": "silhouette",
+      "output_index": 6,
+      "train_count": 1015,
+      "dev_count": 178,
+      "train_count_by_class": {
+        "tops": 509,
+        "knitwear": 40,
+        "outerwear": 134,
+        "trousers": 201,
+        "shorts": 108,
+        "skirts": 0,
+        "dresses": 0,
+        "jumpsuits": 23
+      }
+    },
+    {
+      "id": 128,
+      "name": "straight",
+      "supercategory": "silhouette",
+      "output_index": 7,
+      "train_count": 466,
+      "dev_count": 47,
+      "train_count_by_class": {
+        "tops": 0,
+        "knitwear": 0,
+        "outerwear": 1,
+        "trousers": 184,
+        "shorts": 0,
+        "skirts": 110,
+        "dresses": 157,
+        "jumpsuits": 14
+      }
+    },
+    {
+      "id": 301,
+      "name": "printed",
+      "supercategory": "textile finishing, manufacturing techniques",
+      "output_index": 8,
+      "train_count": 593,
+      "dev_count": 58,
+      "train_count_by_class": {
+        "tops": 320,
+        "knitwear": 22,
+        "outerwear": 50,
+        "trousers": 19,
+        "shorts": 17,
+        "skirts": 54,
+        "dresses": 92,
+        "jumpsuits": 19
+      }
+    },
+    {
+      "id": 317,
+      "name": "plain (pattern)",
+      "supercategory": "textile pattern",
+      "output_index": 9,
+      "train_count": 4189,
+      "dev_count": 631,
+      "train_count_by_class": {
+        "tops": 1218,
+        "knitwear": 190,
+        "outerwear": 651,
+        "trousers": 735,
+        "shorts": 277,
+        "skirts": 317,
+        "dresses": 681,
+        "jumpsuits": 120
+      }
+    },
+    {
+      "id": 325,
+      "name": "floral",
+      "supercategory": "textile pattern",
+      "output_index": 10,
+      "train_count": 248,
+      "dev_count": 31,
+      "train_count_by_class": {
+        "tops": 61,
+        "knitwear": 4,
+        "outerwear": 18,
+        "trousers": 10,
+        "shorts": 9,
+        "skirts": 32,
+        "dresses": 91,
+        "jumpsuits": 23
+      }
+    },
+    {
+      "id": 328,
+      "name": "stripe",
+      "supercategory": "textile pattern",
+      "output_index": 11,
+      "train_count": 219,
+      "dev_count": 36,
+      "train_count_by_class": {
+        "tops": 87,
+        "knitwear": 25,
+        "outerwear": 24,
+        "trousers": 10,
+        "shorts": 3,
+        "skirts": 18,
+        "dresses": 41,
+        "jumpsuits": 11
+      }
+    },
+    {
+      "id": 141,
+      "name": "high waist",
+      "supercategory": "waistline",
+      "output_index": 12,
+      "train_count": 805,
+      "dev_count": 87,
+      "train_count_by_class": {
+        "tops": 165,
+        "knitwear": 6,
+        "outerwear": 27,
+        "trousers": 48,
+        "shorts": 19,
+        "skirts": 130,
+        "dresses": 335,
+        "jumpsuits": 75
+      }
+    },
+    {
+      "id": 143,
+      "name": "low waist",
+      "supercategory": "waistline",
+      "output_index": 13,
+      "train_count": 303,
+      "dev_count": 40,
+      "train_count_by_class": {
+        "tops": 0,
+        "knitwear": 0,
+        "outerwear": 0,
+        "trousers": 156,
+        "shorts": 97,
+        "skirts": 35,
+        "dresses": 9,
+        "jumpsuits": 6
+      }
+    }
+  ]
+}
