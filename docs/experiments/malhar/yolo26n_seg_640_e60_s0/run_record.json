@@ -16,5 +16,79 @@
   "best_mask_mAP50-95_dev_ultralytics": 0.5248,
   "sec_per_epoch_median": 58.1,
   "wall_clock_seconds": 3484.2,
-  "peak_gpu_mem_allocated_gb": 4.3
+  "peak_gpu_mem_allocated_gb": 4.3,
+  "cpu_latency": {
+    "model": "yolo26n-seg best.pt (yolo26n_seg_640_e60_s0)",
+    "cpu_model": "Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "cpu_count": 4,
+    "torch": "2.11.0+cpu",
+    "ultralytics": "8.4.215",
+    "imgsz": 640,
+    "fp32": true,
+    "batch": 1,
+    "n_images": 16,
+    "warmup": "first 3 images, untimed",
+    "threads_note": "Ultralytics resets torch threads inside predict (saw 3 on 4 CPUs); its calls were disabled and the count verified",
+    "parameters_loaded": 3086608,
+    "parameters_fused": 2705484,
+    "ultralytics_info_loaded": null,
+    "ultralytics_info_fused": null,
+    "checkpoint_bytes": 6592221,
+    "rows": [
+      {
+        "setting": "conf0.3_maxdet100",
+        "threads": 1,
+        "n": 16,
+        "p50_ms": 164.9,
+        "p95_ms": 204.2,
+        "mean_ms": 171.2,
+        "mean_detections": 1.9
+      },
+      {
+        "setting": "conf0.3_maxdet100",
+        "threads": 2,
+        "n": 16,
+        "p50_ms": 98.7,
+        "p95_ms": 135.2,
+        "mean_ms": 103.2,
+        "mean_detections": 1.9
+      },
+      {
+        "setting": "conf0.3_maxdet100",
+        "threads": 4,
+        "n": 16,
+        "p50_ms": 100.2,
+        "p95_ms": 147.1,
+        "mean_ms": 104.1,
+        "mean_detections": 1.9
+      },
+      {
+        "setting": "conf0.001_maxdet100",
+        "threads": 1,
+        "n": 16,
+        "p50_ms": 175.9,
+        "p95_ms": 243.9,
+        "mean_ms": 187.5,
+        "mean_detections": 10.0
+      },
+      {
+        "setting": "conf0.001_maxdet100",
+        "threads": 2,
+        "n": 16,
+        "p50_ms": 104.4,
+        "p95_ms": 128.4,
+        "mean_ms": 108.8,
+        "mean_detections": 10.0
+      },
+      {
+        "setting": "conf0.001_maxdet100",
+        "threads": 4,
+        "n": 16,
+        "p50_ms": 101.2,
+        "p95_ms": 112.3,
+        "mean_ms": 102.9,
+        "mean_detections": 10.0
+      }
+    ]
+  }
 }
