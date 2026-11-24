@@ -25,3 +25,8 @@ Expected-vs-observed rule: this file never contains numbers that you did not obs
 - Contributor C01: 32 photos, 8 garments (3 tops, 2 trousers, knitwear, outerwear, shorts), all status ok; mean segmenter score worn 0.950 / hanger 0.941 / flat 0.874.
 - Frozen DINOv2-S/14 (CLS): all->all R@1 / mAP: raw 0.719 / 0.468, masked-neutral 0.875 / 0.697, masked-mean 0.844 / 0.699. 1 contributor; pipeline check, not a conclusion.
 - Label ceiling (calibration, 826 GT): 343 multi-component (41.5%), polygon-vs-mask IoU mean 0.898; outerwear 64% multi-part / IoU 0.772; knitwear 46% / 0.857; skirts 18% / 0.992.
+
+## YOLO26n-seg first scores (reported by Malhar 2026-11-19; not yet re-scored by Nakul)
+- Calibration (394 imgs, 826 GT, scripts/score_results.py): mask AP 0.4027 / AP50 0.5386 / AP75 0.4298; box AP 0.3967; class-agnostic mask AP 0.5195. Per class: tops 0.402, knitwear 0.230, outerwear 0.172, trousers 0.608, shorts 0.559, skirts 0.484, dresses 0.499, jumpsuits 0.267. Dev mask AP 0.4611 (optimistic).
+- Run: yolo26n-seg.pt, full 3207 train imgs, seed 0, 60 epochs (best epoch 48 on dev), AdamW lr0 0.001, batch 16, imgsz 640, Ultralytics 8.4.215, 1x T4, ~58 s/epoch, 4.3 GB peak. CPU latency not yet measured.
+- Gap vs RF-DETR-Seg Small (0.610): -0.207 mask AP; class-agnostic gap -0.192. Confounded: params 3.06M vs 33.4M, imgsz 640 vs 384, epochs 60 vs 20, YOLO labels keep only the largest part per garment.
