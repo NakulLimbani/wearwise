@@ -1,0 +1,54 @@
+{
+ "gt": "D:\\CODER\\Columbia\\wearwise\\artifacts\\exports\\canonical\\fashionpedia-v1\\calibration.coco.json",
+ "n_instances": 826,
+ "n_skipped_no_polygon": 0,
+ "n_multi_component": 343,
+ "polygon_epsilon": 0.5,
+ "polygon_vs_mask_iou": {
+  "mean": 0.8980874912568755,
+  "p05": 0.5191438713961367,
+  "min": 0.263865015610201
+ },
+ "by_category": {
+  "dresses": {
+   "n": 123,
+   "multi_component_share": 0.42276422764227645,
+   "mean_polygon_iou": 0.9401213006256738
+  },
+  "jumpsuits": {
+   "n": 32,
+   "multi_component_share": 0.3125,
+   "mean_polygon_iou": 0.9382166480871665
+  },
+  "knitwear": {
+   "n": 72,
+   "multi_component_share": 0.4583333333333333,
+   "mean_polygon_iou": 0.8571271536803273
+  },
+  "outerwear": {
+   "n": 135,
+   "multi_component_share": 0.6370370370370371,
+   "mean_polygon_iou": 0.7724007815034345
+  },
+  "shorts": {
+   "n": 60,
+   "multi_component_share": 0.18333333333333332,
+   "mean_polygon_iou": 0.9679185761606776
+  },
+  "skirts": {
+   "n": 74,
+   "multi_component_share": 0.17567567567567569,
+   "mean_polygon_iou": 0.9922880430635173
+  },
+  "tops": {
+   "n": 216,
+   "multi_component_share": 0.5046296296296297,
+   "mean_polygon_iou": 0.8992903473943732
+  },
+  "trousers": {
+   "n": 114,
+   "multi_component_share": 0.2543859649122807,
+   "mean_polygon_iou": 0.9160000850961341
+  }
+ }
+}

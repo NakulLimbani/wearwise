@@ -258,7 +258,8 @@ def cmd_privacy_redact(args) -> int:
     from wearwise_nakul.privacy.audit import run_redact
 
     return run_redact(images_dir=Path(args.images), out_dir=Path(args.out), model_path=Path(args.model),
-                      mode=args.mode, pad=args.pad, min_score=args.min_score)
+                      mode=args.mode, pad=args.pad, min_score=args.min_score,
+                      suffix="" if args.keep_names else "_redacted")
 
 
 def cmd_label_ceiling(args) -> int:
@@ -280,6 +281,36 @@ def cmd_label_ceiling(args) -> int:
         print(f"  {name:10s} n={v['n']:4d} multi-component={v['multi_component_share']:.0%} "
               f"mean polygon IoU={v['mean_polygon_iou']:.3f}")
     print(f"now score it: python scripts\\score_results.py --gt {gt} --results {res_path}")
+    return 0
+
+def cmd_retr_projection(args) -> int:
+    from wearwise_nakul.retrieval.dataset import load_instances_csv, validate_instances
+    from wearwise_nakul.retrieval.embed import embed_instances
+    from wearwise_nakul.retrieval.encoders import FrozenEncoder
+    from wearwise_nakul.retrieval.projection import run_study
+
+    rows = load_instances_csv(Path(args.instances))
+    problems = validate_instances(rows)
+    if problems:
+        for p in problems:
+            print("PROBLEM:", p)
+        return 2
+    enc = FrozenEncoder(args.encoder, device=args.device, pool=args.pool)
+    feats = embed_instances(rows, Path(args.root), enc, args.mode, batch_size=args.batch_size,
+                            cache_dir=Path(args.cache_dir) if args.cache_dir else None)
+    res = run_study(rows, feats, n_folds=args.folds, fold_seed=args.fold_seed, seeds=tuple(range(args.seeds)),
+                    n_resamples=args.resamples, rank=args.rank, steps=args.steps, lr=args.lr,
+                    weight_decay=args.weight_decay, margin=args.margin, p=args.p, k=args.k)
+    res.update(instances_file=args.instances, encoder=args.encoder, pool=args.pool, mode=args.mode)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(f"{res['n_queries']} queries, {res['n_folds']} contributor folds, steps={args.steps}")
+    for name, r in res["results"].items():
+        c, g = r["diff_by_contributor"], r["diff_by_garment"]
+        print(f"{name}: frozen {r['frozen']:.3f} -> learned {r['learned']:.3f} | diff {c['estimate']:+.3f} "
+              f"contributor-CI [{c['ci_low']:+.3f}, {c['ci_high']:+.3f}] garment-CI [{g['ci_low']:+.3f}, {g['ci_high']:+.3f}]")
+    print(f"wrote {out}")
     return 0
 
 def main(argv: list[str] | None = None) -> int:
@@ -401,6 +432,30 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--threshold", type=float, default=0.3)
     p.set_defaults(fn=cmd_retr_prepare)
 
+    p = retr.add_parser("projection-study")
+    p.add_argument("--instances", required=True)
+    p.add_argument("--root", required=True)
+    p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
+    p.add_argument("--pool", default="cls", choices=["cls", "mean"])
+    p.add_argument("--mode", default="masked_neutral_fill",
+                   choices=["raw_crop", "masked_neutral_fill", "masked_mean_fill"])
+    p.add_argument("--out", required=True)
+    p.add_argument("--cache-dir", default=None)
+    p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--device", default=None)
+    p.add_argument("--folds", type=int, default=5)
+    p.add_argument("--fold-seed", type=int, default=7)
+    p.add_argument("--seeds", type=int, default=3)
+    p.add_argument("--resamples", type=int, default=10000)
+    p.add_argument("--rank", type=int, default=32)
+    p.add_argument("--steps", type=int, default=200)
+    p.add_argument("--lr", type=float, default=1e-3)
+    p.add_argument("--weight-decay", type=float, default=1e-2)
+    p.add_argument("--margin", type=float, default=0.2)
+    p.add_argument("--p", type=int, default=16)
+    p.add_argument("--k", type=int, default=4)
+    p.set_defaults(fn=cmd_retr_projection)
+
     priv = top.add_parser("privacy").add_subparsers(dest="cmd", required=True)
     p = priv.add_parser("audit")
     p.add_argument("--gt", required=True)
@@ -417,6 +472,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--mode", choices=["blur", "pixelate"], default="blur")
     p.add_argument("--pad", type=float, default=0.2)
     p.add_argument("--min-score", type=float, default=0.6)
+    p.add_argument("--keep-names", action="store_true")
     p.set_defaults(fn=cmd_privacy_redact)
     p = data.add_parser("label-ceiling")
     _common(p)

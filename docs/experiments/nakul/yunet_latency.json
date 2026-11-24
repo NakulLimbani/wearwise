@@ -1,0 +1,19 @@
+{
+ "model": {
+  "name": "yunet",
+  "version": "face_detection_yunet_2026may",
+  "framework": "opencv-dnn",
+  "checkpoint_sha256": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+  "taxonomy_version": null,
+  "license_note": "OpenCV Zoo YuNet; verify the model licence before any product use"
+ },
+ "min_score": 0.3,
+ "images_timed": 60,
+ "size_mismatch_skipped": [],
+ "p50_ms": 28.869350004242733,
+ "p95_ms": 43.480424987501465,
+ "mean_ms": 31.419274999643676,
+ "threads": 4,
+ "cv2": "5.0.0",
+ "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+}
