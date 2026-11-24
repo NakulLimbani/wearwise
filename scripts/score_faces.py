@@ -59,7 +59,8 @@ def _bucket(box) -> str:
     return next(n for n, lo, hi in BUCKETS if lo <= size < hi)
 
 
-def score(gt_path, results, thresholds=DEFAULT_THRESHOLDS, iou_thr: float = 0.5, pad: float = 0.2) -> dict:
+def score(gt_path, results, thresholds=DEFAULT_THRESHOLDS, iou_thr: float = 0.5, pad: float = 0.2,
+          dump_at: float | None = None) -> dict:
     gt = json.loads(Path(gt_path).read_text(encoding="utf-8"))
     imgs = {i["id"]: i for i in gt["images"]}
     gts: dict[int, list] = defaultdict(list)
@@ -80,6 +81,9 @@ def score(gt_path, results, thresholds=DEFAULT_THRESHOLDS, iou_thr: float = 0.5,
         for b in v:
             totals[_bucket(b)] += 1
     rows = []
+    misses: list[dict] = []
+    if dump_at is not None and dump_at not in thresholds:
+        raise ValueError("dump_at must be one of the thresholds")
     for t in thresholds:
         tp = fp = missed_imgs = fp_imgs = leak_imgs = covered = 0
         bucket_tp: dict[str, int] = defaultdict(int)
@@ -101,6 +105,11 @@ def score(gt_path, results, thresholds=DEFAULT_THRESHOLDS, iou_thr: float = 0.5,
                 else:
                     n_fp += 1
             tp += sum(matched)
+            if dump_at is not None and t == dump_at:
+                for j, ok in enumerate(matched):
+                    if not ok:
+                        misses.append({"image_id": iid, "file_name": info.get("file_name"), "bbox": g[j],
+                                       "size": _bucket(g[j])})
             fp += n_fp
             fp_imgs += int(n_fp > 0)
             if g and not all(matched):
@@ -130,7 +139,7 @@ def score(gt_path, results, thresholds=DEFAULT_THRESHOLDS, iou_thr: float = 0.5,
         })
     return {"gt": str(gt_path), "n_images": len(imgs), "n_images_with_faces": n_img_faces, "n_faces": n_faces,
             "faces_by_size": dict(totals), "unknown_image_results": unknown, "iou_threshold": iou_thr,
-            "pad": pad, "rows": rows}
+            "pad": pad, "rows": rows, "misses": misses}
 
 
 def main(argv=None) -> int:
@@ -141,9 +150,10 @@ def main(argv=None) -> int:
     ap.add_argument("--pad", type=float, default=0.2)
     ap.add_argument("--iou", type=float, default=0.5)
     ap.add_argument("--thresholds", default=",".join(str(t) for t in DEFAULT_THRESHOLDS))
+    ap.add_argument("--dump-at", type=float, default=None)
     a = ap.parse_args(argv)
     res = score(a.gt, json.loads(a.results.read_text(encoding="utf-8")),
-                tuple(float(x) for x in a.thresholds.split(",")), a.iou, a.pad)
+                tuple(float(x) for x in a.thresholds.split(",")), a.iou, a.pad, dump_at=a.dump_at)
     print(f"images {res['n_images']} ({res['n_images_with_faces']} with faces) | faces {res['n_faces']} "
           f"{res['faces_by_size']} | pad {res['pad']}")
     f = lambda v: "n/a" if v is None else f"{v:.3f}"
@@ -151,6 +161,8 @@ def main(argv=None) -> int:
     for r in res["rows"]:
         print(f"{r['threshold']:<5} {f(r['precision']):>6} {f(r['recall']):>7} {f(r['image_miss_rate']):>9} "
               f"{f(r['false_redaction_image_rate']):>17} {f(r['coverage_recall']):>13} {f(r['image_leak_rate']):>9}")
+    for m in res["misses"]:
+        print("MISSED", m)
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(json.dumps(res, indent=1), encoding="utf-8")
