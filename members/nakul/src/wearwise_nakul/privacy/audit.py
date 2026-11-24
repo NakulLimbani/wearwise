@@ -55,7 +55,11 @@ def run_face_audit(*, gt_json: Path, images_root: Path, model_path: Path, out_di
 
 
 def run_redact(*, images_dir: Path, out_dir: Path, model_path: Path, mode: str, pad: float,
-               min_score: float) -> int:
+               min_score: float, suffix: str = "_redacted") -> int:
+    if not suffix and out_dir.resolve() == images_dir.resolve():
+        print("REFUSED: --keep-names with the same output folder would overwrite the originals")
+        return 2
+
     det = YuNetDetector(model_path, score_threshold=min_score)
     av = det.availability()
     if av.status.value != "available":
@@ -68,7 +72,7 @@ def run_redact(*, images_dir: Path, out_dir: Path, model_path: Path, mode: str, 
         img = load_rgb(images_dir, p.name)
         boxes = [(f.box.x1, f.box.y1, f.box.x2, f.box.y2) for f in det.detect(img)]
         red, applied = redact(img, boxes, pad_frac=pad, mode=mode)
-        Image.fromarray(red).save(out_dir / f"{p.stem}_redacted.jpg", quality=92)
+        Image.fromarray(red).save(out_dir / f"{p.stem}{suffix}.jpg", quality=92)
         total += len(applied)
         print(f"{p.name}: {len(applied)} faces redacted")
     print(f"{total} faces redacted in {len(files)} images -> {out_dir} (blurring does not guarantee anonymity)")
