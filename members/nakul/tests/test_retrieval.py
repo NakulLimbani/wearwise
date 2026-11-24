@@ -9,6 +9,8 @@ from wearwise_nakul.retrieval.dataset import Instance, load_instances_csv, valid
 from wearwise_nakul.retrieval.embed import embed_instances
 from wearwise_nakul.retrieval.evaluate import evaluate_features
 from wearwise_nakul.retrieval.metrics import (
+    bootstrap_query_metrics_by_cluster,
+    cross_domain_report,
     false_match_rate,
     l2_normalize,
     precision_recall_at,
@@ -49,6 +51,27 @@ def test_no_positive_queries_are_not_eligible():
     f = false_match_rate(sim, np.array(["A", "B"]), np.array(["A", "B"]), np.array(["p1", "p2"]),
                          np.array(["p1", "p2"]), 0.4)
     assert f["n_no_match_queries"] == 2 and f["false_match_rate"] == 1.0
+
+
+def test_static_to_static_domain():
+    feats = np.array([[1.0, 0.0], [0.9, 0.1], [0.0, 1.0], [0.1, 0.9]])
+    report = cross_domain_report(feats, ["A", "A", "B", "B"], ["p1", "p2", "p3", "p4"],
+                                 ["flat", "hanger", "flat", "hanger"])
+    row = report["static->static"]
+    assert row["n_eligible_queries"] == 4
+    assert row["recall@1"] == 1.0 and row["mAP"] == 1.0
+
+
+def test_cluster_bootstrap_reproduces_perfect_query_metrics():
+    sim = np.array([[1.0, 0.9, 0.2, 0.1], [0.9, 1.0, 0.3, 0.2],
+                    [0.2, 0.3, 1.0, 0.8], [0.1, 0.2, 0.8, 1.0]])
+    labels = np.array(list("AABB"))
+    photos = np.array(["p1", "p2", "p3", "p4"])
+    result = bootstrap_query_metrics_by_cluster(
+        sim, labels, labels, photos, photos, ["A", "A", "B", "B"], n_resamples=100, seed=4)
+    assert result["n_eligible_queries"] == 4 and result["n_clusters"] == 2
+    assert result["recall@1"] == {"estimate": 1.0, "ci_low": 1.0, "ci_high": 1.0}
+    assert result["mAP"] == {"estimate": 1.0, "ci_low": 1.0, "ci_high": 1.0}
 
 
 def test_threshold_for_precision():

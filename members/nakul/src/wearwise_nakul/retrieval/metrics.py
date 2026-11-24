@@ -17,6 +17,7 @@ DOMAINS = {
     "worn->static": ({"worn"}, {"flat", "hanger"}),
     "static->worn": ({"flat", "hanger"}, {"worn"}),
     "worn->worn": ({"worn"}, {"worn"}),
+    "static->static": ({"flat", "hanger"}, {"flat", "hanger"}),
 }
 
 
@@ -25,32 +26,73 @@ def l2_normalize(x: np.ndarray) -> np.ndarray:
     return x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-12)
 
 
-def retrieval_metrics(sim, q_label, g_label, q_photo, g_photo, ks=(1, 3, 5)) -> dict:
+def _per_query_metrics(sim, q_label, g_label, q_photo, g_photo, ks):
     sim = np.asarray(sim, dtype=np.float64)
     q_label, g_label = np.asarray(q_label), np.asarray(g_label)
     q_photo, g_photo = np.asarray(q_photo), np.asarray(g_photo)
-    hits = {k: 0 for k in ks}
-    aps: list[float] = []
-    eligible = 0
+    query_indices, hits, aps = [], {k: [] for k in ks}, []
     for i in range(sim.shape[0]):
         valid = g_photo != q_photo[i]
         pos = valid & (g_label == q_label[i])
         n_pos = int(pos.sum())
         if n_pos == 0:
             continue
-        eligible += 1
+        query_indices.append(i)
         order = np.argsort(-sim[i][valid], kind="stable")
         ranked = pos[valid][order]
         for k in ks:
-            if ranked[:k].any():
-                hits[k] += 1
+            hits[k].append(float(ranked[:k].any()))
         cum = np.cumsum(ranked)
         ap = (cum[ranked] / (np.nonzero(ranked)[0] + 1)).sum() / n_pos
         aps.append(float(ap))
+    return (np.asarray(query_indices, dtype=np.int64),
+            {k: np.asarray(v, dtype=np.float64) for k, v in hits.items()},
+            np.asarray(aps, dtype=np.float64))
+
+
+def retrieval_metrics(sim, q_label, g_label, q_photo, g_photo, ks=(1, 3, 5)) -> dict:
+    sim = np.asarray(sim, dtype=np.float64)
+    query_indices, hits, aps = _per_query_metrics(sim, q_label, g_label, q_photo, g_photo, ks)
+    eligible = len(query_indices)
     out = {"n_queries": int(sim.shape[0]), "n_gallery": int(sim.shape[1]), "n_eligible_queries": eligible}
     for k in ks:
-        out[f"recall@{k}"] = hits[k] / eligible if eligible else None
-    out["mAP"] = float(np.mean(aps)) if aps else None
+        out[f"recall@{k}"] = float(hits[k].mean()) if eligible else None
+    out["mAP"] = float(np.mean(aps)) if aps.size else None
+    return out
+
+
+def bootstrap_query_metrics_by_cluster(sim, q_label, g_label, q_photo, g_photo, q_cluster, *,
+                                       n_resamples: int = 2000, confidence: float = 0.95,
+                                       seed: int = 0) -> dict:
+    """Percentile intervals over query clusters, with the gallery and rankings held fixed."""
+    sim = np.asarray(sim, dtype=np.float64)
+    q_cluster = np.asarray(q_cluster)
+    if q_cluster.ndim != 1 or q_cluster.size != sim.shape[0]:
+        raise ValueError("q_cluster must have one cluster label per query")
+    if n_resamples < 1:
+        raise ValueError("n_resamples must be positive")
+    if not 0 < confidence < 1:
+        raise ValueError("confidence must be between 0 and 1")
+
+    query_indices, hits, aps = _per_query_metrics(sim, q_label, g_label, q_photo, g_photo, (1,))
+    clusters, inverse = np.unique(q_cluster[query_indices], return_inverse=True)
+    n_clusters = len(clusters)
+    out = {"n_eligible_queries": int(len(query_indices)), "n_clusters": int(n_clusters),
+           "n_resamples": n_resamples, "confidence": confidence}
+    if not n_clusters:
+        out["recall@1"] = out["mAP"] = None
+        return out
+
+    counts = np.bincount(inverse)
+    alpha = (1 - confidence) / 2
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, n_clusters, size=(n_resamples, n_clusters))
+    denominators = counts[draws].sum(axis=1)
+    for name, values in (("recall@1", hits[1]), ("mAP", aps)):
+        sums = np.bincount(inverse, weights=values)
+        estimates = sums[draws].sum(axis=1) / denominators
+        low, high = np.quantile(estimates, [alpha, 1 - alpha])
+        out[name] = {"estimate": float(values.mean()), "ci_low": float(low), "ci_high": float(high)}
     return out
 
 

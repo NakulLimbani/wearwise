@@ -49,3 +49,22 @@ def test_prepare_photos_statuses_and_outputs(tmp_path):
 def test_out_dir_must_be_inside_root(tmp_path):
     with pytest.raises(ValueError):
         prepare_photos(tmp_path, {}, lambda img: [], out_dir=tmp_path.parent / "elsewhere")
+
+
+def test_prepare_photos_skips_existing_generated_masks_and_overlays(tmp_path):
+    photo_name = "C01_G01_worn_s1_001.jpg"
+    Image.fromarray(np.full((H, W, 3), 120, np.uint8)).save(tmp_path / photo_name)
+    old_prepared = tmp_path / "_prepared"
+    for folder, suffix in (("masks", ".png"), ("overlays", ".jpg")):
+        target = old_prepared / folder
+        target.mkdir(parents=True)
+        Image.fromarray(np.full((H, W, 3), 120, np.uint8)).save(target / f"C01_G01_worn_s1_001{suffix}")
+
+    summary = prepare_photos(
+        tmp_path, {"C01-G01": "tops"}, lambda img: [_pred(0, 0.9)],
+        out_dir=tmp_path / "_prepared_all")
+
+    assert summary["photos_found"] == 1 and summary["rows"] == 1
+    with open(tmp_path / "_prepared_all" / "instances_draft.csv", newline="", encoding="utf-8") as f:
+        draft = list(csv.DictReader(f))
+    assert len(draft) == 1 and draft[0]["photo_path"] == photo_name
