@@ -75,7 +75,13 @@ def train_adapter(feats, labels, *, rank: int = 32, steps: int = 200, lr: float 
 
 
 def run_study(rows, feats, *, n_folds: int = 5, fold_seed: int = 7, seeds=(0, 1, 2), n_resamples: int = 10000,
-              boot_seed: int = 20261124, **train_kw) -> dict:
+              boot_seed: int = 20261124, scope: str = "fold", shuffle_train_labels: bool = False, **train_kw) -> dict:
+    """scope='fold': the gallery is all held-out contributors together. scope='contributor': each held-out
+    contributor is searched on their own (the product's per-user wardrobe).
+    shuffle_train_labels=True is a NEGATIVE CONTROL: training garment labels are randomly permuted, so any gain
+    it shows indicates a bug or leakage."""
+    if scope not in ("fold", "contributor"):
+        raise ValueError("scope must be 'fold' or 'contributor'")
     feats = l2_normalize(np.asarray(feats, np.float32))
     contrib = np.array([r.contributor_id for r in rows])
     garments = np.array([r.garment_id for r in rows])
@@ -89,23 +95,34 @@ def run_study(rows, feats, *, n_folds: int = 5, fold_seed: int = 7, seeds=(0, 1,
     folds_info = []
     for f in range(n_folds):
         test, train = np.nonzero(fold_idx == f)[0], np.nonzero(fold_idx != f)[0]
-        g_t, p_t = garments[test], photos[test]
-        sim0 = feats[test] @ feats[test].T
-        pq0 = per_query_metrics(sim0, g_t, g_t, p_t, p_t)
-        acc = None
+        lab_train = garments[train]
+        adapters = []
         for s in seeds:
-            ad = train_adapter(feats[train], garments[train], seed=s, **train_kw)
-            z = ad.apply(feats[test])
-            pq = per_query_metrics(z @ z.T, g_t, g_t, p_t, p_t)
-            acc = {k: pq[k].copy() for k in KEYS} if acc is None else {k: acc[k] + pq[k] for k in KEYS}
-        for k in KEYS:
-            frozen[k].append(pq0[k])
-            learned[k].append(acc[k] / len(seeds))
-        gi = test[pq0["query_index"]]
-        q_contrib.append(contrib[gi])
-        q_garment.append(garments[gi])
+            lab = np.random.default_rng(1000 + s).permutation(lab_train) if shuffle_train_labels else lab_train
+            adapters.append(train_adapter(feats[train], lab, seed=s, **train_kw))
+        if scope == "fold":
+            blocks = [test]
+        else:
+            blocks = [test[contrib[test] == c] for c in sorted(set(contrib[test].tolist()))]
+        n_eligible = 0
+        for blk in blocks:
+            g_b, p_b = garments[blk], photos[blk]
+            pq0 = per_query_metrics(feats[blk] @ feats[blk].T, g_b, g_b, p_b, p_b)
+            acc = None
+            for ad in adapters:
+                z = ad.apply(feats[blk])
+                pq = per_query_metrics(z @ z.T, g_b, g_b, p_b, p_b)
+                acc = {k: pq[k].copy() for k in KEYS} if acc is None else {k: acc[k] + pq[k] for k in KEYS}
+            for k in KEYS:
+                frozen[k].append(pq0[k])
+                learned[k].append(acc[k] / len(adapters))
+            gi = blk[pq0["query_index"]]
+            q_contrib.append(contrib[gi])
+            q_garment.append(garments[gi])
+            n_eligible += len(gi)
         folds_info.append({"fold": f, "test_contributors": sorted(set(contrib[test].tolist())),
-                           "gallery_size": int(len(test)), "eligible_queries": int(len(gi)),
+                           "gallery_size": int(len(test)), "galleries": [int(len(b)) for b in blocks],
+                           "eligible_queries": int(n_eligible),
                            "train_garments": int(len(set(garments[train].tolist())))})
     F = {k: np.concatenate(v) for k, v in frozen.items()}
     L = {k: np.concatenate(v) for k, v in learned.items()}
@@ -118,4 +135,5 @@ def run_study(rows, feats, *, n_folds: int = 5, fold_seed: int = 7, seeds=(0, 1,
             "diff_by_garment": cluster_bootstrap_diff(L[key], F[key], by_g, n_resamples, 0.95, boot_seed),
         }
     return {"n_queries": int(len(by_c)), "n_folds": n_folds, "fold_seed": fold_seed, "seeds": list(seeds),
+            "scope": scope, "shuffle_train_labels": shuffle_train_labels,
             "train": {k: v for k, v in train_kw.items()}, "folds": folds_info, "results": results}
