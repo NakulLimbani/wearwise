@@ -20,3 +20,8 @@ Expected-vs-observed rule: this file never contains numbers that you did not obs
 - CPU latency (laptop, 4 threads, 16 smoke-val images, unoptimized fp32): p50 505 ms, p95 539 ms; first call ~7.7 s (model load). Eval of 394 images took 33 min under unknown machine load.
 - YOLO export of the final split: 6331 garments, 2276 multi-component, polygon-vs-mask IoU mean 0.927 / p05 0.550 / min 0.250.
 - Malhar setup (2026-11-18): hash verified, Kaggle 2x T4 (one used), Ultralytics 8.4.215, yolo26n-seg smoke run OK (3.06M params, 6.6 MB checkpoint).
+
+## Retrieval mini-set and label ceiling (observed by Nakul, 2026-11-21)
+- Contributor C01: 32 photos, 8 garments (3 tops, 2 trousers, knitwear, outerwear, shorts), all status ok; mean segmenter score worn 0.950 / hanger 0.941 / flat 0.874.
+- Frozen DINOv2-S/14 (CLS): all->all R@1 / mAP: raw 0.719 / 0.468, masked-neutral 0.875 / 0.697, masked-mean 0.844 / 0.699. 1 contributor; pipeline check, not a conclusion.
+- Label ceiling (calibration, 826 GT): 343 multi-component (41.5%), polygon-vs-mask IoU mean 0.898; outerwear 64% multi-part / IoU 0.772; knitwear 46% / 0.857; skirts 18% / 0.992.

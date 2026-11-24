@@ -247,6 +247,19 @@ def cmd_retr_prepare(args) -> int:
     print(json.dumps(summary, indent=2))
     return 0
 
+def cmd_privacy_audit(args) -> int:
+    from wearwise_nakul.privacy.audit import run_face_audit
+
+    return run_face_audit(gt_json=Path(args.gt), images_root=Path(args.images), model_path=Path(args.model),
+                          out_dir=Path(args.out_dir), min_score=args.min_score, threads=args.threads)
+
+
+def cmd_privacy_redact(args) -> int:
+    from wearwise_nakul.privacy.audit import run_redact
+
+    return run_redact(images_dir=Path(args.images), out_dir=Path(args.out), model_path=Path(args.model),
+                      mode=args.mode, pad=args.pad, min_score=args.min_score)
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(prog="wearwise-nakul")
@@ -365,6 +378,24 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out-dir", default=None)
     p.add_argument("--threshold", type=float, default=0.3)
     p.set_defaults(fn=cmd_retr_prepare)
+
+    priv = top.add_parser("privacy").add_subparsers(dest="cmd", required=True)
+    p = priv.add_parser("audit")
+    p.add_argument("--gt", required=True)
+    p.add_argument("--images", required=True)
+    p.add_argument("--model", required=True)
+    p.add_argument("--out-dir", required=True)
+    p.add_argument("--min-score", type=float, default=0.3)
+    p.add_argument("--threads", type=int, default=4)
+    p.set_defaults(fn=cmd_privacy_audit)
+    p = priv.add_parser("redact")
+    p.add_argument("--images", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--model", required=True)
+    p.add_argument("--mode", choices=["blur", "pixelate"], default="blur")
+    p.add_argument("--pad", type=float, default=0.2)
+    p.add_argument("--min-score", type=float, default=0.6)
+    p.set_defaults(fn=cmd_privacy_redact)
 
     args = ap.parse_args(argv)
     try:
