@@ -3,11 +3,11 @@
 | Phase | Status | Verified by you? |
 |---|---|---|
 | 1 Foundation, contracts, Fashionpedia prep | code delivered | **not executed** |
-| 2 RF-DETR-Seg gate/training/eval | pending | - |
-| 3 Retrieval + personal data tools | pending | - |
-| 4 YuNet audit | pending | - |
+| 2 RF-DETR-Seg gate/training/eval | final_eval complete once; scores recorded below | verified |
+| 3 Retrieval + personal data tools | experiments and demo pipeline complete | verified |
+| 4 YuNet audit | assisted-reference scores complete; independent audit pending | verified (assisted only) |
 | 5 Backend/worker/storage | pending | - |
-| 6 Notebooks/report scaffold | pending | - |
+| 6 Notebooks/report scaffold | report draft regenerated and executed; final team review pending | verified (draft) |
 
 ## Phase 1 verification
 
@@ -74,3 +74,10 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 |---|---|---|---:|
 | YOLO26n | 640, multi-part labels | `5246a304be192a4bc756e935162b7985e385d6078e84b4cbe4451ce5a715aae1` | 0.4624 |
 | YOLO26s | 640 | `4cf19da754168f83d6c393fcef9b9eb0c27f388496879719582b7e7ae2f3d2c` | 0.4326 |
+
+## RF-DETR final evaluation (observed by Nakul, 2026-11-25)
+
+- Run once on the frozen RF-DETR-Seg Small checkpoint against all 1,158 final-evaluation images (2,031 GT garments); zero size-mismatch skips. Checkpoint SHA-256: `1f8a8c1a1b0b7325e0943b4d28f5247f2647df3c0bfc62f07a9cfe60a185cf0a`. Manifest SHA-256: `b739878e2a814737970b79a96db6d8efff67ef6fdf689e5f94e7d888b2191ad3`.
+- Mask AP 0.5751 / AP50 0.6792 / AP75 0.6289; box AP 0.5974; class-agnostic mask AP 0.7661. The scorer flagged 1,895 predictions with unknown category IDs.
+- At the frozen score threshold 0.3 and mask-dedupe IoU 0.9: precision 0.7528, recall 0.8050, F1 0.7780; 1,635 TP, 537 FP, 396 FN. FP breakdown: 20 duplicate, 290 wrong-class, 227 spurious.
+- Evidence: `docs/experiments/nakul/rfdetr_eval_final_eval.json`, `rfdetr_scores_final_eval.json`, and `rfdetr_operating_point_final_eval.json`. No tuning was performed on the final split.

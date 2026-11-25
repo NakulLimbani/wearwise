@@ -13,23 +13,23 @@ BUT FINALLY WE HAVE TO SUBMIT A SINGLE REPORT AS A TEAM COMBINED, SO BETTER YOU 
 - Face blur: threshold = highest value with image-leak rate <= 0.05 on the INDEPENDENT annotation; ties -> fewer false-blur images.
 
 ## Tasks
-| # | Task | Owner | Due | Done when | If blocked |
-|---|---|---|---|---|---|
-| 1 | `git status`; push + PR + merge open branches into integration, then integration -> main | Nakul | Nov 27 | CI green on main | send me the CI log |
-| 2 | Send Malhar the message in the chat; ask him for his seed/ceiling/annotation status | Nakul | Nov 27 | he replies | after 24 h without reply, call/text him |
-| 3 | Run the demo pipeline (below) on 20-30 photos; look at index.html | Nakul | Nov 28 | index.html shows overlays, cutouts, suggestions | if the segmenter or YuNet fails: paste the traceback; fall back to `seg demo` + `privacy redact` separately |
-| 4 | Blind face annotation (60 images) -> `scripts/rekey_coco.py` -> `score_faces.py` for YuNet and MediaPipe | Malhar annotates, Nakul scores | Nov 27-29 | scores for both detectors on the independent reference | if late: score YuNet on the assisted file and label it an upper bound |
-| 5 | Choose the face-blur threshold with the fixed rule; write the number down before looking at anything else | Nakul | Nov 29 | threshold in docs/PHASE_LEDGER.md | |
-| 6 | Report sections 1-4 (objectives, attribution, data, methods) in your OWN words | each | Nov 29 | ~4 pages | |
-| 7 | final_eval, RF-DETR (laptop CPU, ~1-2 h, plugged in, nothing else running): see commands below | Nakul | Nov 29-30 | scores_final_eval.json + operating_point_final_eval.json | if it crashes midway: rerun; the ledger counts attempts |
-| 8 | final_eval, YOLO multi-part, same scorer | Malhar | Nov 30 | his scores JSON in a PR | |
-| 9 | Report sections 5-9 with the final numbers; every number copied from a JSON in docs/experiments | each | Dec 2 | notebook runs top to bottom | |
-| 10 | M3 attributes, M4 audit, M5 engine (Malhar's own report) | Malhar | Dec 1-3 | PRs merged | cut the UI first |
-| 11 | FREEZE: tag v1.0-freeze on main; record checkpoint sha256 values in the ledger | Nakul | Dec 3 | tag pushed | |
-| 12 | Slides (3 min each: objective, what I built, how well it worked, what failed) and 3-min video; rehearse with a timer | each | Dec 4-7 | video file | record as screen capture + voice |
-| 13 | Presentations (volunteering earns extra credit) | each | Dec 8/10 | | |
-| 14 | Final polish: restart kernel, run all cells, export notebook + PDF (>= 10 pages incl. figures), re-read the AI-assistance statement | each | Dec 11-13 | both files open correctly | if PDF export fails: print the notebook from the browser to PDF |
-| 15 | Submit, then delete contributor photos by the date promised in the consent form; handle withdrawal requests | each | Dec 14+ | | |
+| # | Task | Owner | Due | Status (2026-11-25) | Done when | If blocked |
+|---|---|---|---|---|---|---|
+| 1 | `git status`; push + PR + merge open branches into integration, then integration -> main | Nakul | Nov 27 | Done: PRs #25 and #26 merged; all checks passed | CI green on main | send me the CI log |
+| 2 | Send Malhar the message in the chat; ask him for his seed/ceiling/annotation status | Nakul | Nov 27 | Not sent from this workspace; no team-chat destination is available | he replies | after 24 h without reply, call/text him |
+| 3 | Run the demo pipeline (below) on 20-30 photos; look at index.html | Nakul | Nov 28 | Done: 20/20 photos, 44 garments, 84 s; index generated | index.html shows overlays, cutouts, suggestions | if the segmenter or YuNet fails: paste the traceback; fall back to `seg demo` + `privacy redact` separately |
+| 4 | Blind face annotation (60 images) -> `scripts/rekey_coco.py` -> `score_faces.py` for YuNet and MediaPipe | Malhar annotates, Nakul scores | Nov 27-29 | Waiting on independent annotation; it is not present in the workspace | scores for both detectors on the independent reference | if late: score YuNet on the assisted file and label it an upper bound |
+| 5 | Choose the face-blur threshold with the fixed rule; write the number down before looking at anything else | Nakul | Nov 29 | Blocked on task 4; assisted-reference threshold remains provisional | threshold in docs/PHASE_LEDGER.md | |
+| 6 | Report sections 1-4 (objectives, attribution, data, methods) in your OWN words | each | Nov 29 | Draft exists; authors' own-words review remains | ~4 pages | |
+| 7 | final_eval, RF-DETR (laptop CPU, ~1-2 h, plugged in, nothing else running): see commands below | Nakul | Nov 29-30 | Done 2026-11-25: 1,158/1,158 images; final score and operating-point JSONs saved; do not rerun | scores_final_eval.json + operating_point_final_eval.json | if it crashes midway: rerun; the ledger counts attempts |
+| 8 | final_eval, YOLO multi-part, same scorer | Malhar | Nov 30 | Pending Malhar's run and PR | his scores JSON in a PR | |
+| 9 | Report sections 5-9 with the final numbers; every number copied from a JSON in docs/experiments | each | Dec 2 | In progress: 12 notebook code cells executed without errors; RF-DETR final evidence added; YOLO final numbers and independent face results remain pending | notebook runs top to bottom | |
+| 10 | M3 attributes, M4 audit, M5 engine (Malhar's own report) | Malhar | Dec 1-3 | Pending Malhar | PRs merged | cut the UI first |
+| 11 | FREEZE: tag v1.0-freeze on main; record checkpoint sha256 values in the ledger | Nakul | Dec 3 | Pending final team freeze and remaining model result | tag pushed | |
+| 12 | Slides (3 min each: objective, what I built, how well it worked, what failed) and 3-min video; rehearse with a timer | each | Dec 4-7 | Pending | video file | record as screen capture + voice |
+| 13 | Presentations (volunteering earns extra credit) | each | Dec 8/10 | Pending | | |
+| 14 | Final polish: restart kernel, run all cells, export notebook + PDF (>= 10 pages incl. figures), re-read the AI-assistance statement | each | Dec 11-13 | Pending final report evidence | both files open correctly | if PDF export fails: print the notebook from the browser to PDF |
+| 15 | Submit, then delete contributor photos by the date promised in the consent form; handle withdrawal requests | each | Dec 14+ | Pending | | |
 
 ### final_eval commands (task 7)
 ```
