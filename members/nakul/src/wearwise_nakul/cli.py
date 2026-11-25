@@ -378,6 +378,15 @@ def cmd_retr_controlled(args) -> int:
     print(f"wrote {out}")
     return 0
 
+def cmd_pipeline_run(args) -> int:
+    from wearwise_nakul.pipeline.demo import run_pipeline
+
+    return run_pipeline(images_dir=Path(args.images), out_dir=Path(args.out), checkpoint=Path(args.checkpoint),
+                        yunet_model=Path(args.yunet_model), encoder_name=args.encoder,
+                        score_threshold=args.threshold, dedupe_iou=args.dedupe_iou,
+                        face_threshold=args.face_threshold, k=args.k, max_images=args.max_images,
+                        device=args.device)
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(prog="wearwise-nakul")
@@ -582,6 +591,21 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rank", type=int, default=32)
     p.add_argument("--steps", type=int, default=200)
     p.set_defaults(fn=cmd_retr_controlled)
+
+    pipe = top.add_parser("pipeline").add_subparsers(dest="cmd", required=True)
+    p = pipe.add_parser("run")
+    p.add_argument("--images", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--checkpoint", required=True)
+    p.add_argument("--yunet-model", required=True)
+    p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
+    p.add_argument("--threshold", type=float, default=0.3)
+    p.add_argument("--dedupe-iou", type=float, default=0.9)
+    p.add_argument("--face-threshold", type=float, default=0.3)
+    p.add_argument("--k", type=int, default=3)
+    p.add_argument("--max-images", type=int, default=None)
+    p.add_argument("--device", default=None)
+    p.set_defaults(fn=cmd_pipeline_run)
 
     args = ap.parse_args(argv)
     try:
