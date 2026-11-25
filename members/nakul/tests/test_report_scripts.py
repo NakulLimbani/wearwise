@@ -89,10 +89,15 @@ def test_report_notebook_uses_committed_results_and_shows_operating_points():
     mod = _load("make_report_notebook")
     nb = mod.build("Test")
     code = "\n".join("".join(cell["source"]) for cell in nb["cells"] if cell["cell_type"] == "code")
+    markdown = "\n".join("".join(cell["source"]) for cell in nb["cells"] if cell["cell_type"] == "markdown")
     assert "docs/experiments/nakul/rfdetr_scores_calibration.json" in code
+    assert "docs/experiments/nakul/rfdetr_scores_final_eval.json" in code
+    assert "docs/experiments/nakul/rfdetr_operating_point_final_eval.json" in code
     assert "docs/experiments/malhar/yolo26s_seg_640_e60_s0/scores_calibration.json" in code
     assert "docs/experiments/nakul/controlled_neutral_peruser.json" in code
     assert "operating_point_calibration_dedupe.json" in code
+    assert "final evaluation split is not used" not in markdown
+    assert "evaluated once on the 1,158-image final split" in markdown
     assert "proposal-assisted" in code
     assert "artifacts/runs/nakul/retrieval/" not in code
     assert "find_repo_root()" in code
