@@ -70,3 +70,30 @@ def test_report_notebook_is_valid_and_code_cells_compile(tmp_path):
     for cell in nb["cells"]:
         if cell["cell_type"] == "code":
             compile("".join(cell["source"]), "<cell>", "exec")
+    markdown = "\n".join("".join(cell["source"]) for cell in nb["cells"] if cell["cell_type"] == "markdown")
+    assert "Write this section yourself" not in markdown
+    assert "617 predictions" in markdown
+    assert "Copilot assistance" in markdown
+
+
+def test_report_helpers_find_repository_from_nested_notebook_directory(monkeypatch):
+    mod = _load("make_report_notebook")
+    repo = SCRIPTS.parent.resolve()
+    monkeypatch.chdir(repo / "docs" / "reports" / "nakul")
+    namespace = {}
+    exec(compile(mod.HELPERS, "<report helpers>", "exec"), namespace)
+    assert namespace["REPO"] == repo
+
+
+def test_report_notebook_uses_committed_results_and_shows_operating_points():
+    mod = _load("make_report_notebook")
+    nb = mod.build("Test")
+    code = "\n".join("".join(cell["source"]) for cell in nb["cells"] if cell["cell_type"] == "code")
+    assert "docs/experiments/nakul/rfdetr_scores_calibration.json" in code
+    assert "docs/experiments/malhar/yolo26s_seg_640_e60_s0/scores_calibration.json" in code
+    assert "docs/experiments/nakul/controlled_neutral_peruser.json" in code
+    assert "operating_point_calibration_dedupe.json" in code
+    assert "proposal-assisted" in code
+    assert "artifacts/runs/nakul/retrieval/" not in code
+    assert "find_repo_root()" in code
+    assert "Write this section yourself" not in code
