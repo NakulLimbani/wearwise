@@ -73,7 +73,7 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 | Model | Configuration | SHA-256 | Mask AP |
 |---|---|---|---:|
 | YOLO26n | 640, multi-part labels | `5246a304be192a4bc756e935162b7985e385d6078e84b4cbe4451ce5a715aae1` | 0.4624 |
-| YOLO26s | 640 | `4cf19da754168f83d6c393fcef9b9eb0c27f388496879719582b7e7ae2f3d2c` | 0.4326 |
+| YOLO26s | 640 | `4cf19da754168f83d6ec393fcef9b9eb0c27f388496879719582b7e7ae2f3d2c` | 0.4326 |
 
 ## RF-DETR final evaluation (observed by Nakul, 2026-11-25)
 
