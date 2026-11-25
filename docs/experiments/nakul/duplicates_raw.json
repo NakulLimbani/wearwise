@@ -1,0 +1,93 @@
+{
+ "min_precision_target": 0.9,
+ "n_folds": 5,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "frozen": {
+  "tp": 4,
+  "fp_wrong_match": 4,
+  "fp_new_item": 4,
+  "n_present": 354,
+  "n_absent": 354,
+  "precision": 0.3333333333333333,
+  "recall": 0.011299435028248588,
+  "new_item_false_proposal_rate": 0.011299435028248588,
+  "thresholds": [
+   0.9546306133270264,
+   null,
+   null,
+   0.9448741674423218,
+   null
+  ]
+ },
+ "learned": {
+  "per_seed": [
+   {
+    "seed": 0,
+    "tp": 71,
+    "fp_wrong_match": 10,
+    "fp_new_item": 14,
+    "n_present": 354,
+    "n_absent": 354,
+    "precision": 0.7473684210526316,
+    "recall": 0.20056497175141244,
+    "new_item_false_proposal_rate": 0.03954802259887006,
+    "thresholds": [
+     0.9073078036308289,
+     0.9667356610298157,
+     null,
+     0.8272337317466736,
+     0.9682136178016663
+    ]
+   },
+   {
+    "seed": 1,
+    "tp": 40,
+    "fp_wrong_match": 6,
+    "fp_new_item": 10,
+    "n_present": 354,
+    "n_absent": 354,
+    "precision": 0.7142857142857143,
+    "recall": 0.11299435028248588,
+    "new_item_false_proposal_rate": 0.02824858757062147,
+    "thresholds": [
+     0.9825814366340637,
+     0.9648654460906982,
+     null,
+     0.8380780816078186,
+     null
+    ]
+   },
+   {
+    "seed": 2,
+    "tp": 33,
+    "fp_wrong_match": 5,
+    "fp_new_item": 8,
+    "n_present": 354,
+    "n_absent": 354,
+    "precision": 0.717391304347826,
+    "recall": 0.09322033898305085,
+    "new_item_false_proposal_rate": 0.022598870056497175,
+    "thresholds": [
+     0.9112312197685242,
+     0.9720486402511597,
+     null,
+     0.8979331851005554,
+     0.9881066679954529
+    ]
+   }
+  ],
+  "mean": {
+   "precision": 0.7263484798953906,
+   "recall": 0.13559322033898305,
+   "new_item_false_proposal_rate": 0.030131826741996232
+  }
+ },
+ "note": "threshold fit on validation contributors only; adapter trained on a disjoint third group",
+ "instances_file": "instances_candidate.csv",
+ "encoder": "dinov2_vits14",
+ "mode": "raw_crop"
+}
