@@ -35,3 +35,42 @@ Expected-vs-observed rule: this file never contains numbers that you did not obs
 - 354 reviewed photos / 90 garments / 10 contributors, frozen DINOv2-S/14 all->all R@1 [95% garment-cluster CI]: raw 0.370 [0.305, 0.434]; masked-neutral 0.636 [0.575, 0.692]; masked-mean 0.630 [0.573, 0.685]. mAP 0.203 / 0.373 / 0.373.
 - Label ceiling (calibration): overall 0.7529, outerwear 0.4107, knitwear 0.5763 (YOLO 0.403/0.172/0.230; RF-DETR 0.610/0.541/0.476).
 - YuNet 2026may (OpenCV 5.0.0.93), 60 public images / 97 faces: thr 0.6 recall 0.804, image leak 0.137; thr 0.3 recall 0.969, coverage 0.990, image leak 0.020, false-blur images 0.250. p50 28.9 ms / p95 43.5 ms (60 imgs, 4 threads).
+
+## Calibration operating points and YOLO re-scores (observed by Nakul, 2026-11-25)
+
+Calibration operating points: 394 images, 826 ground-truth garments. FP counts are split into duplicate, wrong-class, and spurious proposals.
+
+**Without deduplication**
+
+| Threshold | Precision | Recall | F1 | Proposals/image | TP | FP | FN | FP duplicate | FP wrong class | FP spurious |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.2 | 0.538 | 0.805 | 0.645 | 3.140 | 665 | 572 | 161 | 41 | 354 | 177 |
+| 0.3 | 0.643 | 0.758 | 0.696 | 2.470 | 626 | 347 | 200 | 13 | 236 | 98 |
+| 0.4 | 0.701 | 0.708 | 0.705 | 2.117 | 585 | 249 | 241 | 5 | 180 | 64 |
+| 0.5 | 0.748 | 0.650 | 0.696 | 1.822 | 537 | 181 | 289 | 0 | 136 | 45 |
+| 0.6 | 0.788 | 0.576 | 0.666 | 1.533 | 476 | 128 | 350 | 0 | 96 | 32 |
+| 0.7 | 0.826 | 0.522 | 0.639 | 1.325 | 431 | 91 | 395 | 0 | 74 | 17 |
+| 0.8 | 0.866 | 0.455 | 0.597 | 1.102 | 376 | 58 | 450 | 0 | 48 | 10 |
+
+Best tested F1: 0.705 at threshold 0.4.
+
+**With deduplication at IoU 0.9**
+
+| Threshold | Precision | Recall | F1 | Proposals/image | TP | FP | FN | FP duplicate | FP wrong class | FP spurious |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.2 | 0.645 | 0.734 | 0.686 | 2.386 | 606 | 334 | 220 | 13 | 179 | 142 |
+| 0.3 | 0.698 | 0.714 | 0.706 | 2.145 | 590 | 255 | 236 | 4 | 160 | 91 |
+| 0.4 | 0.732 | 0.682 | 0.706 | 1.952 | 563 | 206 | 263 | 1 | 142 | 63 |
+| 0.5 | 0.758 | 0.644 | 0.696 | 1.782 | 532 | 170 | 294 | 0 | 125 | 45 |
+| 0.6 | 0.787 | 0.574 | 0.664 | 1.528 | 474 | 128 | 352 | 0 | 96 | 32 |
+| 0.7 | 0.826 | 0.522 | 0.639 | 1.325 | 431 | 91 | 395 | 0 | 74 | 17 |
+| 0.8 | 0.866 | 0.455 | 0.597 | 1.102 | 376 | 58 | 450 | 0 | 48 | 10 |
+
+Best tested F1: 0.706 at threshold 0.3.
+
+Malhar's calibration re-scores (SHA-256 hashes matched):
+
+| Model | Configuration | SHA-256 | Mask AP |
+|---|---|---|---:|
+| YOLO26n | 640, multi-part labels | `5246a304be192a4bc756e935162b7985e385d6078e84b4cbe4451ce5a715aae1` | 0.4624 |
+| YOLO26s | 640 | `4cf19da754168f83d6c393fcef9b9eb0c27f388496879719582b7e7ae2f3d2c` | 0.4326 |
