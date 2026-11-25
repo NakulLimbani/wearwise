@@ -1,0 +1,80 @@
+import importlib.util
+import json
+from pathlib import Path
+
+from test_report_scripts import _gt
+
+SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, SCRIPTS / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+SEGJ = {"gt": "x/calibration.coco.json", "images_in_gt": 394, "n_gt_instances": 826,
+        "segm": {"AP": 0.6104, "AP50": 0.7272, "AP75": 0.6643}, "bbox": {"AP": 0.6391},
+        "segm_class_agnostic": {"AP": 0.7121}, "segm_per_category_AP": {"tops": 0.5427},
+        "gt_instances_per_class": {"tops": 216}}
+
+
+def _write(root, rel, obj):
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj), encoding="utf-8")
+
+
+def test_collect_records_missing_as_null_and_finds_malhar_scores(tmp_path):
+    mod = _load("build_numbers")
+    _write(tmp_path, "docs/experiments/nakul/rfdetr_scores_calibration.json", SEGJ)
+    _write(tmp_path, "docs/experiments/malhar/yolo_a/scores_calibration.json", SEGJ)
+    data = mod.collect(tmp_path)
+    assert data["segmentation"]["rfdetr_calibration"]["mask_AP"] == 0.6104
+    assert data["segmentation"]["rfdetr_final_eval"] is None
+    assert list(data["malhar_scores_found"]) == ["docs/experiments/malhar/yolo_a/scores_calibration.json"]
+    assert "segmentation.rfdetr_final_eval" in mod.missing(data)
+    assert "0.6104" in mod.to_markdown(data) and "missing" in mod.to_markdown(data)
+
+
+def test_check_flags_numbers_that_are_not_in_the_evidence(tmp_path):
+    mod = _load("build_numbers")
+    _write(tmp_path, "docs/experiments/nakul/rfdetr_scores_calibration.json", SEGJ)
+    known = list(mod.floats(mod.collect(tmp_path)))
+    bad = mod.check_text("Mask AP was 0.6104 (0.610) but 0.999 and 0.7272 hold.", known)
+    assert [t for _, t, _ in bad] == ["0.999"]
+
+
+def test_check_main_returns_nonzero_when_unmatched(tmp_path):
+    mod = _load("build_numbers")
+    _write(tmp_path, "docs/experiments/nakul/rfdetr_scores_calibration.json", SEGJ)
+    f = tmp_path / "t.md"
+    f.write_text("AP 0.6104 and 0.4242.", encoding="utf-8")
+    assert mod.main(["--root", str(tmp_path), "--check", str(f)]) == 1
+    f.write_text("AP 0.6104.", encoding="utf-8")
+    assert mod.main(["--root", str(tmp_path), "--check", str(f)]) == 0
+
+
+def test_sections_init_status_build(tmp_path):
+    mod = _load("report_sections")
+    d = tmp_path / "s"
+    created = mod.init(d)
+    assert len(created) == len(mod.SECTIONS) and mod.init(d) == []
+    assert all(r["todo"] for r in mod.status(d))
+    (d / "01_overview.md").write_text("<!-- owner -->\n## Overview\n\nOne two three four five.\n", encoding="utf-8")
+    assert next(r for r in mod.status(d) if r["id"] == "01_overview")["words"] == 6
+    text, problems = mod.build(d)
+    assert any("still has TODO" in p for p in problems)
+    text, problems = mod.build(d, allow_todo=True)
+    assert not problems and "owner:" not in text and "## Overview" in text
+
+
+def test_confusion_reports_wrong_class(tmp_path):
+    mod = _load("confusion")
+    p, res = _gt(tmp_path)
+    right = mod.confusion(p, res, thr=0.5)
+    assert right["a"]["a"] == 1 and right["b"]["b"] == 1
+    only_wrong = [r for r in res if r["score"] == 0.8]  # class b predicted on garment a's mask
+    wrong = mod.confusion(p, only_wrong, thr=0.5)
+    assert wrong["a"] == {"b": 1} and wrong["b"] == {"none": 1}
