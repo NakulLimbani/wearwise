@@ -3,6 +3,8 @@
 Rules: never fabricate results ("not executed" until real output exists); each student writes their own report prose;
 edit only your own member folder; final_eval is used ONCE per frozen model; no photos, weights or .env in Git.
 
+BUT FINALLY WE HAVE TO SUBMIT A SINGLE REPORT AS A TEAM COMBINED, SO BETTER YOU CAN INCLUDE BOTH TEAM MEMBERS CONTENT IN REPORT CONSISTENTLY TO PREVENT DOUBLE WORK AT END.
+
 ## Fixed decisions (made before final_eval was run)
 - Segmentation: RF-DETR-Seg Small, checkpoint_best_total.pth of full_fashionpedia-v1_e20_seed0; operating point: score >= 0.3 with mask-dedupe IoU 0.9
   (max-F1 rule on calibration). YOLO final model = multi-part-label variant (highest dev AP among variants).
