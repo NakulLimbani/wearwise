@@ -21,7 +21,17 @@ Expected-vs-observed rule: this file never contains numbers that you did not obs
 - YOLO export of the final split: 6331 garments, 2276 multi-component, polygon-vs-mask IoU mean 0.927 / p05 0.550 / min 0.250.
 - Malhar setup (2026-11-18): hash verified, Kaggle 2x T4 (one used), Ultralytics 8.4.215, yolo26n-seg smoke run OK (3.06M params, 6.6 MB checkpoint).
 
+## Retrieval mini-set and label ceiling (observed by Nakul, 2026-11-21)
+- Contributor C01: 32 photos, 8 garments (3 tops, 2 trousers, knitwear, outerwear, shorts), all status ok; mean segmenter score worn 0.950 / hanger 0.941 / flat 0.874.
+- Frozen DINOv2-S/14 (CLS): all->all R@1 / mAP: raw 0.719 / 0.468, masked-neutral 0.875 / 0.697, masked-mean 0.844 / 0.699. 1 contributor; pipeline check, not a conclusion.
+- Label ceiling (calibration, 826 GT): 343 multi-component (41.5%), polygon-vs-mask IoU mean 0.898; outerwear 64% multi-part / IoU 0.772; knitwear 46% / 0.857; skirts 18% / 0.992.
+
 ## YOLO26n-seg first scores (reported by Malhar 2026-11-19; not yet re-scored by Nakul)
 - Calibration (394 imgs, 826 GT, scripts/score_results.py): mask AP 0.4027 / AP50 0.5386 / AP75 0.4298; box AP 0.3967; class-agnostic mask AP 0.5195. Per class: tops 0.402, knitwear 0.230, outerwear 0.172, trousers 0.608, shorts 0.559, skirts 0.484, dresses 0.499, jumpsuits 0.267. Dev mask AP 0.4611 (optimistic).
 - Run: yolo26n-seg.pt, full 3207 train imgs, seed 0, 60 epochs (best epoch 48 on dev), AdamW lr0 0.001, batch 16, imgsz 640, Ultralytics 8.4.215, 1x T4, ~58 s/epoch, 4.3 GB peak. CPU latency not yet measured.
 - Gap vs RF-DETR-Seg Small (0.610): -0.207 mask AP; class-agnostic gap -0.192. Confounded: params 3.06M vs 33.4M, imgsz 640 vs 384, epochs 60 vs 20, YOLO labels keep only the largest part per garment.
+
+## Retrieval (10 contributors) and face audit (observed by Nakul, 2026-11-23)
+- 354 reviewed photos / 90 garments / 10 contributors, frozen DINOv2-S/14 all->all R@1 [95% garment-cluster CI]: raw 0.370 [0.305, 0.434]; masked-neutral 0.636 [0.575, 0.692]; masked-mean 0.630 [0.573, 0.685]. mAP 0.203 / 0.373 / 0.373.
+- Label ceiling (calibration): overall 0.7529, outerwear 0.4107, knitwear 0.5763 (YOLO 0.403/0.172/0.230; RF-DETR 0.610/0.541/0.476).
+- YuNet 2026may (OpenCV 5.0.0.93), 60 public images / 97 faces: thr 0.6 recall 0.804, image leak 0.137; thr 0.3 recall 0.969, coverage 0.990, image leak 0.020, false-blur images 0.250. p50 28.9 ms / p95 43.5 ms (60 imgs, 4 threads).

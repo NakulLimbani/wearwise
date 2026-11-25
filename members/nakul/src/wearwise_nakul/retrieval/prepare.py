@@ -86,7 +86,8 @@ def prepare_photos(
     rows: list[dict] = []
     skipped: list[dict] = []
     photos = sorted(p for p in root_r.rglob("*")
-                    if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES and out not in p.resolve().parents)
+                    if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES
+                    and p.parent.name not in {"masks", "overlays"} and out not in p.resolve().parents)
     for p in photos:
         rel = p.relative_to(root_r).as_posix()
         info = parse_photo_name(p.name)

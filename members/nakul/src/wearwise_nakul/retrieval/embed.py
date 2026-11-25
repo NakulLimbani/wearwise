@@ -22,14 +22,23 @@ def build_crops(rows: list[Instance], root: Path, mode: str, size: int = 224) ->
         crops.append(make_crop(image, mask, mode, size=size))
     return crops
 
+def _file_sig(root: Path, rel: str | None) -> list:
+    if not rel:
+        return []
+    st = (root / rel).stat()
+    return [rel, st.st_size, st.st_mtime_ns]
 
 def embed_instances(rows, root, encoder, mode, *, batch_size=32, size=224, cache_dir=None) -> np.ndarray:
     mode = EmbeddingInputMode(mode)
     cache_path = None
     if cache_dir is not None:
-        key = hashlib.sha256(json.dumps(
+        """key = hashlib.sha256(json.dumps(
             [encoder.cache_id, mode.value, PREPROCESSING_VERSION, [r.instance_id for r in rows]]
-        ).encode("utf-8")).hexdigest()[:16]
+        ).encode("utf-8")).hexdigest()[:16]"""
+        key = hashlib.sha256(json.dumps([
+            encoder.cache_id, mode.value, PREPROCESSING_VERSION, str(Path(root).resolve()),
+            [[r.instance_id, _file_sig(Path(root), r.photo_path), _file_sig(Path(root), r.mask_path)] for r in rows],
+        ]).encode("utf-8")).hexdigest()[:16]
         cache_path = Path(cache_dir) / f"emb_{encoder.cache_id}_{mode.value}_{key}.npy"
         if cache_path.is_file():
             return np.load(cache_path)
