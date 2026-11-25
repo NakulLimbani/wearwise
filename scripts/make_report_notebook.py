@@ -94,6 +94,21 @@ OPERATING_POINT = r'''for label, rel in (
         print("Best tested threshold:", best["threshold"], "| F1:", f3(best["f1"]))
 '''
 
+FINAL_EVAL = r'''e = load_json("docs/experiments/nakul/rfdetr_eval_final_eval.json")
+s = load_json("docs/experiments/nakul/rfdetr_scores_final_eval.json")
+op = load_json("docs/experiments/nakul/rfdetr_operating_point_final_eval.json")
+print("RF-DETR-Seg Small final_eval | images:", s["images_in_gt"], "| GT garments:", s["n_gt_instances"])
+print("Checkpoint SHA-256:", e["checkpoint_sha256"], "| manifest SHA-256:", e["manifest_content_sha256"])
+md_table(["mask AP", "AP50", "AP75", "box AP", "class-agnostic mask AP"],
+         [(f3(s["segm"]["AP"]), f3(s["segm"]["AP50"]), f3(s["segm"]["AP75"]),
+           f3(s["bbox"]["AP"]), f3(s["segm_class_agnostic"]["AP"]))])
+md_table(["threshold", "dedupe IoU", "precision", "recall", "F1", "TP", "FP", "FN",
+          "FP duplicate", "FP wrong class", "FP spurious"],
+         [(f3(r["threshold"]), f3(op["dedupe_iou"]), f3(r["precision"]), f3(r["recall"]),
+           f3(r["f1"]), r["tp"], r["fp"], r["fn"], r["fp_duplicate"], r["fp_wrong_class"],
+           r["fp_spurious"]) for r in op["rows"]])
+'''
+
 CURVE = r'''p = REPO / "artifacts/runs/nakul/rfdetr_seg_small/full_fashionpedia-v1_e20_seed0/rfdetr_output/metrics.csv"
 if p.is_file():
     with p.open(newline="", encoding="utf-8") as f:
@@ -213,23 +228,23 @@ The repository's ownership notes assign data preparation, RF-DETR-Seg, retrieval
 **AI assistance.** Copilot assisted with code, tests, and this report draft. The authors should review the final wording and disclose the assistance in the format required by the course.
 """.strip()),
     ("3. Data", """
-Segmentation uses the committed, non-provisional `fashionpedia-v1` split manifest. It records 3,207 training images, 394 calibration images, and 399 development images across eight garment classes. The manifest hash and class counts are printed in the next cell. The calibration ground truth used here contains 826 garments. The final evaluation split is not used in the results in this notebook.
+Segmentation uses the committed, non-provisional `fashionpedia-v1` split manifest. It records 3,207 training images, 394 calibration images, and 399 development images across eight garment classes. The manifest hash and class counts are printed in the next cell. The calibration ground truth used here contains 826 garments. RF-DETR was evaluated once on the 1,158-image final split after its checkpoint and operating point were fixed; YOLO's final evaluation is still pending.
 
 The retrieval and assisted face audit use an in-project set of 354 reviewed photographs, 90 garments, and 10 contributors. The report presents aggregate results only: it includes no personal photographs, per-contributor rows, or filenames. The project provenance register says written consent is required and kept separate from product uploads; confirm the actual consent record and its publication scope before submission.
 """.strip()),
 ]
 AFTER_DATA = [
     ("4. Methods", """
-**Segmentation.** The RF-DETR-Seg Small run used seed 0, 20 epochs, batch size 4, gradient accumulation 4, and learning rate 1e-4. The development split was used for checkpoint selection; the reported model scores below are on calibration. Malhar's YOLO26 runs used seed 0, 60 epochs, batch size 16, AdamW, and learning rate 1e-3. The variants change model size, input resolution, or polygon-label handling. All five result files were re-scored against the same committed calibration ground truth.
+**Segmentation.** The RF-DETR-Seg Small run used seed 0, 20 epochs, batch size 4, gradient accumulation 4, and learning rate 1e-4. The development split was used for checkpoint selection. The five-model comparison below uses calibration; RF-DETR was additionally evaluated once on final_eval after the checkpoint and operating point were fixed. Malhar's YOLO26 runs used seed 0, 60 epochs, batch size 16, AdamW, and learning rate 1e-3. The variants change model size, input resolution, or polygon-label handling. All five calibration result files were re-scored against the same committed ground truth.
 
 **Retrieval.** The encoder is DINOv2 ViT-S/14 with CLS pooling. The controlled studies evaluate 354 queries under contributor or fold scope, with frozen, centered, ABTT, learned, and shuffled-label methods. The learned projection uses rank 32 and 200 training steps; runs use seeds 0, 1, and 2, five folds, and fold seed 7. The bootstrap intervals in the result files are contributor-level intervals.
 
 **Duplicate proposals and privacy.** Duplicate proposals are assessed against a minimum precision target of 0.90. YuNet is scored at several thresholds using the current visually reviewed reference. That reference was assisted by YuNet proposals, so it cannot serve as an independent detector evaluation.
 """.strip()),
     ("5.1 Segmentation results", """
-The table reports mask AP, AP50, AP75, box AP, and class-agnostic mask AP on the 394-image calibration split. These are calibration measurements, not an untouched test result. RF-DETR's file records 617 predictions with categories outside the configured garment taxonomy; that diagnostic is shown explicitly and makes an unqualified cross-model ranking inappropriate.
+The comparison table reports mask AP, AP50, AP75, box AP, and class-agnostic mask AP on the 394-image calibration split. RF-DETR's calibration file records 617 predictions with categories outside the configured garment taxonomy; that diagnostic is shown explicitly and makes an unqualified cross-model ranking inappropriate. The separate final-evaluation cell reports RF-DETR's one-time score on all 1,158 held-out images; no YOLO final-evaluation score is included yet.
 
-The two operating-point tables below report each system's best tested F1 threshold, once without deduplication and once with deduplication at IoU 0.9. They include precision, recall, proposals per image, and the false-positive breakdown. The thresholds are selected on calibration and should not be described as final until the evaluation protocol is frozen.
+The two calibration operating-point tables report each system's best tested F1 threshold, once without deduplication and once with deduplication at IoU 0.9. The frozen score threshold of 0.3 and dedupe IoU of 0.9 were applied to RF-DETR's final evaluation without retuning; the final counts are shown separately.
 """.strip()),
 ]
 
@@ -248,7 +263,8 @@ def build(author: str) -> dict:
                 "Evidence checked: 25 November 2026.\n\n"
                 "This draft was prepared with Copilot assistance. The authors should verify the final account and use the course's required AI-disclosure wording."), code(HELPERS)]
     cells += [section(*s) for s in SECTIONS] + [code(DATA)]
-    cells += [section(*s) for s in AFTER_DATA] + [code(SEG), code(OPERATING_POINT), code(CURVE), code(CEIL)]
+    cells += [section(*s) for s in AFTER_DATA] + [code(SEG), code(OPERATING_POINT), code(FINAL_EVAL),
+                                                  code(CURVE), code(CEIL)]
     cells += [section("5.2 Retrieval results", """
 The tables show all five methods for each protocol and the paired contributor-level differences for R@1 and mAP. In the masked-neutral per-contributor study, the learned method reached R@1 0.971 and mAP 0.952. Its difference from shuffled labels was +0.099 R@1 (95% CI [0.071, 0.130]) and +0.165 mAP ([0.120, 0.213]); its difference from ABTT was +0.070 R@1 ([0.038, 0.105]) and +0.111 mAP ([0.067, 0.163]). Both intervals are above zero.
 
@@ -264,14 +280,14 @@ At threshold 0.30, the assisted-reference run has recall 0.969 and an image-leak
 On the recorded Windows CPU host (four threads, 16 images), RF-DETR latency was about 505 ms p50 and 539 ms p95. The attempted `optimize_for_inference` call failed because the model object has no such method; the second timing must not be presented as a successful optimized run. YuNet's separate 60-image measurement was 28.9 ms p50 and 43.5 ms p95 on four threads with OpenCV 5.0.0. These timings are machine- and workload-specific.
 """), code(RUNTIME)]
     cells += [section("6. Failure analysis", """
-Several errors are visible in the evidence. The RF-DETR score file contains 617 out-of-taxonomy predictions. At the deduplicated operating point, the remaining false positives include 160 wrong-class and 91 spurious proposals; deduplication alone does not resolve classification errors. The polygon-to-mask comparison is weakest for outerwear (mean IoU 0.772, with 64% multi-component instances), which is consistent with the risk of losing disconnected garment regions when masks are simplified to polygons. For face blurring, raising the threshold above 0.30 sharply increases image leakage on the assisted reference. These findings point to label handling, category calibration, and independent privacy annotation as separate issues rather than one general model failure.
+Several errors are visible in the evidence. The RF-DETR calibration score file contains 617 out-of-taxonomy predictions. On final_eval, the mask AP was 0.5751; at the frozen deduplicated operating point, 290 of 537 false positives were wrong-class and 227 were spurious. Deduplication alone does not resolve classification errors. The polygon-to-mask comparison is weakest for outerwear (mean IoU 0.772, with 64% multi-component instances), which is consistent with the risk of losing disconnected garment regions when masks are simplified to polygons. For face blurring, raising the threshold above 0.30 sharply increases image leakage on the assisted reference. These findings point to label handling, category calibration, and independent privacy annotation as separate issues rather than one general model failure.
 
 The overlay cell uses Fashionpedia examples only. No personal-photo thumbnails are embedded in this report.
 """), code(FIGS)]
     cells += [section("7. Limitations and ethics", """
-The segmentation comparisons use one training seed per run and differ in architecture, image size, and label representation; they are practical system comparisons, not a controlled architecture ablation. Thresholds were selected on calibration, and the final evaluation split remains unused. The retrieval sample contains 10 contributors and 354 photographs, so contributor-level intervals do not establish population-wide performance. Duplicate proposals miss the 0.90 precision target. The current face reference is not independent; blind annotation is required before making a privacy-safety claim.
+The segmentation comparisons use one training seed per run and differ in architecture, image size, and label representation; they are practical system comparisons, not a controlled architecture ablation. RF-DETR has one final-evaluation result; the YOLO final evaluation and independent face annotation are still pending. The retrieval sample contains 10 contributors and 354 photographs, so contributor-level intervals do not establish population-wide performance. Duplicate proposals miss the 0.90 precision target. The current face reference is not independent; blind annotation is required before making a privacy-safety claim.
 
-The project attribution register still calls for licence review of model checkpoints, DINOv2 weights, YuNet, and the source images. No raw contributor data is committed here. Confirm consent scope before any publication beyond these aggregate results, and run final evaluation only after the threshold and checkpoint are frozen.
+The project attribution register still calls for licence review of model checkpoints, DINOv2 weights, YuNet, and the source images. No raw contributor data is committed here. Confirm consent scope before any publication beyond these aggregate results. The RF-DETR checkpoint and operating point were frozen before its single final evaluation; no tuning was done on that split.
 """),
               section("8. Individual contributions", """
 The repository ownership record assigns data preparation, RF-DETR-Seg, retrieval, and the privacy audit to Nakul; YOLO26-seg, attributes, calibration, UI, and outfit work to Malhar; and the versioned contracts to shared review. The report and operating-point tooling in this branch support the analysis of those workstreams. The authors should check this summary against their actual commits and describe any work that was shared or reassigned.
