@@ -344,6 +344,40 @@ def cmd_retr_duplicates(args) -> int:
     print(f"wrote {out}")
     return 0
 
+def cmd_retr_controlled(args) -> int:
+    from wearwise_nakul.retrieval.controls import run_controlled_study
+    from wearwise_nakul.retrieval.dataset import load_instances_csv, validate_instances
+    from wearwise_nakul.retrieval.embed import embed_instances
+    from wearwise_nakul.retrieval.encoders import FrozenEncoder
+
+    rows = load_instances_csv(Path(args.instances))
+    problems = validate_instances(rows)
+    if problems:
+        for p in problems:
+            print("PROBLEM:", p)
+        return 2
+    enc = FrozenEncoder(args.encoder, device=args.device, pool="cls")
+    feats = embed_instances(rows, Path(args.root), enc, args.mode, batch_size=32,
+                            cache_dir=Path(args.cache_dir) if args.cache_dir else None)
+    res = run_controlled_study(rows, feats, n_folds=args.folds, fold_seed=args.fold_seed,
+                               seeds=tuple(range(args.seeds)), scope=args.scope, abtt_components=args.abtt,
+                               n_resamples=args.resamples, rank=args.rank, steps=args.steps)
+    res.update(instances_file=args.instances, encoder=args.encoder, mode=args.mode)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(f"{res['n_queries']} queries | scope {args.scope} | mode {args.mode}")
+    print(f"{'method':<10}" + "".join(f"{n:>10}" for n in ("recall@1", "recall@3", "recall@5", "mAP")))
+    for m, v in res["methods"].items():
+        print(f"{m:<10}" + "".join(f"{v[n]:10.3f}" for n in ("recall@1", "recall@3", "recall@5", "mAP")))
+    for key in ("learned_vs_frozen", "learned_vs_shuffled", "learned_vs_abtt", "shuffled_vs_frozen",
+                "abtt_vs_frozen"):
+        for n in ("recall@1", "mAP"):
+            d = res["comparisons"][key][n]
+            print(f"{key:<20}{n:<10}{d['estimate']:+.3f} [{d['ci_low']:+.3f}, {d['ci_high']:+.3f}]")
+    print(f"wrote {out}")
+    return 0
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(prog="wearwise-nakul")
@@ -529,6 +563,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rank", type=int, default=32)
     p.add_argument("--steps", type=int, default=200)
     p.set_defaults(fn=cmd_retr_duplicates)
+
+    p = retr.add_parser("controlled-study")
+    p.add_argument("--instances", required=True)
+    p.add_argument("--root", required=True)
+    p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
+    p.add_argument("--mode", default="masked_neutral_fill",
+                   choices=["raw_crop", "masked_neutral_fill", "masked_mean_fill"])
+    p.add_argument("--out", required=True)
+    p.add_argument("--cache-dir", default=None)
+    p.add_argument("--device", default=None)
+    p.add_argument("--folds", type=int, default=5)
+    p.add_argument("--fold-seed", type=int, default=7)
+    p.add_argument("--seeds", type=int, default=3)
+    p.add_argument("--scope", choices=["fold", "contributor"], default="contributor")
+    p.add_argument("--abtt", type=int, default=5)
+    p.add_argument("--resamples", type=int, default=10000)
+    p.add_argument("--rank", type=int, default=32)
+    p.add_argument("--steps", type=int, default=200)
+    p.set_defaults(fn=cmd_retr_controlled)
 
     args = ap.parse_args(argv)
     try:
