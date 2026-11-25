@@ -1,0 +1,149 @@
+{
+ "n_queries": 354,
+ "n_folds": 5,
+ "fold_seed": 7,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "train": {
+  "rank": 32,
+  "steps": 200,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "margin": 0.2,
+  "p": 16,
+  "k": 4
+ },
+ "folds": [
+  {
+   "fold": 0,
+   "test_contributors": [
+    "C07",
+    "C09"
+   ],
+   "gallery_size": 70,
+   "eligible_queries": 70,
+   "train_garments": 72
+  },
+  {
+   "fold": 1,
+   "test_contributors": [
+    "C01",
+    "C03"
+   ],
+   "gallery_size": 68,
+   "eligible_queries": 68,
+   "train_garments": 73
+  },
+  {
+   "fold": 2,
+   "test_contributors": [
+    "C05",
+    "C08"
+   ],
+   "gallery_size": 71,
+   "eligible_queries": 71,
+   "train_garments": 72
+  },
+  {
+   "fold": 3,
+   "test_contributors": [
+    "C02",
+    "C06"
+   ],
+   "gallery_size": 69,
+   "eligible_queries": 69,
+   "train_garments": 72
+  },
+  {
+   "fold": 4,
+   "test_contributors": [
+    "C04",
+    "C10"
+   ],
+   "gallery_size": 76,
+   "eligible_queries": 76,
+   "train_garments": 71
+  }
+ ],
+ "results": {
+  "recall@1": {
+   "frozen": 0.8163841807909604,
+   "learned": 0.9538606403013183,
+   "diff_by_contributor": {
+    "estimate": 0.13747645951035778,
+    "ci_low": 0.10219675262655205,
+    "ci_high": 0.17270194986072424,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "diff_by_garment": {
+    "estimate": 0.13747645951035778,
+    "ci_low": 0.09442870632672332,
+    "ci_high": 0.18138862358060062,
+    "n_clusters": 90,
+    "n_resamples": 10000
+   }
+  },
+  "recall@3": {
+   "frozen": 0.96045197740113,
+   "learned": 0.9915254237288136,
+   "diff_by_contributor": {
+    "estimate": 0.031073446327683617,
+    "ci_low": 0.017045454545454544,
+    "ci_high": 0.04610951008645533,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "diff_by_garment": {
+    "estimate": 0.031073446327683617,
+    "ci_low": 0.012172284644194755,
+    "ci_high": 0.05397727272727273,
+    "n_clusters": 90,
+    "n_resamples": 10000
+   }
+  },
+  "recall@5": {
+   "frozen": 0.980225988700565,
+   "learned": 1.0,
+   "diff_by_contributor": {
+    "estimate": 0.01977401129943503,
+    "ci_low": 0.008595988538681949,
+    "ci_high": 0.03142857142857143,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "diff_by_garment": {
+    "estimate": 0.01977401129943503,
+    "ci_low": 0.0056334071846811246,
+    "ci_high": 0.037142857142857144,
+    "n_clusters": 90,
+    "n_resamples": 10000
+   }
+  },
+  "mAP": {
+   "frozen": 0.6130445158352018,
+   "learned": 0.9238518038423876,
+   "diff_by_contributor": {
+    "estimate": 0.3108072880071859,
+    "ci_low": 0.26463058642364823,
+    "ci_high": 0.36168559135234,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "diff_by_garment": {
+    "estimate": 0.3108072880071859,
+    "ci_low": 0.27516851415375226,
+    "ci_high": 0.3472904566476273,
+    "n_clusters": 90,
+    "n_resamples": 10000
+   }
+  }
+ },
+ "instances_file": "instances_candidate.csv",
+ "encoder": "dinov2_vits14",
+ "pool": "cls",
+ "mode": "masked_neutral_fill"
+}

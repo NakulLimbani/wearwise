@@ -14,6 +14,7 @@ Grading: report 70%, presentation/video 20%. Experiments, data work and honest a
 5. One virtualenv per student; install `packages/wearwise_core` first, then your own member package. Do not mix opencv-python and opencv-python-headless.
 6. Tune on train/dev only; calibration split for thresholds/calibration; `final_eval` is used once after the Dec 3 freeze.
 7. Privacy: face blur never guarantees anonymity; research-photo consent is separate from product uploads.
+8. Read docs/TASKS.md first; do not draft report prose; do not invent numbers.
 
 ## Map
 - packages/wearwise_core: pydantic contracts, taxonomy (8 classes), Protocols for components. No ML deps.

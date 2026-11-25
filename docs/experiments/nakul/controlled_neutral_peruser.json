@@ -1,0 +1,263 @@
+{
+ "n_queries": 354,
+ "scope": "contributor",
+ "n_folds": 5,
+ "fold_seed": 7,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "abtt_components": 5,
+ "train": {
+  "rank": 32,
+  "steps": 200
+ },
+ "methods": {
+  "frozen": {
+   "recall@1": 0.8559322033898306,
+   "recall@3": 0.9858757062146892,
+   "recall@5": 0.9915254237288136,
+   "mAP": 0.7238961289808746
+  },
+  "centered": {
+   "recall@1": 0.8728813559322034,
+   "recall@3": 0.9830508474576272,
+   "recall@5": 0.9858757062146892,
+   "mAP": 0.7230555864965138
+  },
+  "abtt": {
+   "recall@1": 0.9011299435028248,
+   "recall@3": 0.980225988700565,
+   "recall@5": 0.9943502824858758,
+   "mAP": 0.8403737450145147
+  },
+  "learned": {
+   "recall@1": 0.9708097928436911,
+   "recall@3": 0.9990583804143125,
+   "recall@5": 1.0,
+   "mAP": 0.9515693084902126
+  },
+  "shuffled": {
+   "recall@1": 0.8719397363465161,
+   "recall@3": 0.9858757062146892,
+   "recall@5": 0.9905838041431261,
+   "mAP": 0.7864915101171348
+  }
+ },
+ "comparisons": {
+  "learned_vs_frozen": {
+   "recall@1": {
+    "estimate": 0.11487758945386063,
+    "ci_low": 0.08712121212121211,
+    "ci_high": 0.14636449480642114,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@3": {
+    "estimate": 0.013182674199623351,
+    "ci_low": 0.0,
+    "ci_high": 0.027619047619047616,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@5": {
+    "estimate": 0.00847457627118644,
+    "ci_low": 0.0,
+    "ci_high": 0.022727272727272728,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "mAP": {
+    "estimate": 0.2276731795093377,
+    "ci_low": 0.17573352256356584,
+    "ci_high": 0.2858189561477235,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   }
+  },
+  "centered_vs_frozen": {
+   "recall@1": {
+    "estimate": 0.01694915254237288,
+    "ci_low": 0.005746714751506772,
+    "ci_high": 0.028409090909090908,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@3": {
+    "estimate": -0.002824858757062147,
+    "ci_low": -0.008547008547008548,
+    "ci_high": 0.0,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@5": {
+    "estimate": -0.005649717514124294,
+    "ci_low": -0.013966480446927373,
+    "ci_high": 0.0,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "mAP": {
+    "estimate": -0.0008405424843610316,
+    "ci_low": -0.006593955537650346,
+    "ci_high": 0.004075148021507367,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   }
+  },
+  "abtt_vs_frozen": {
+   "recall@1": {
+    "estimate": 0.04519774011299435,
+    "ci_low": 0.025493950160848912,
+    "ci_high": 0.0664819944598338,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@3": {
+    "estimate": -0.005649717514124294,
+    "ci_low": -0.022857142857142857,
+    "ci_high": 0.011528210424613937,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@5": {
+    "estimate": 0.002824858757062147,
+    "ci_low": 0.0,
+    "ci_high": 0.008670520231213872,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "mAP": {
+    "estimate": 0.11647761603363999,
+    "ci_low": 0.09847534141468442,
+    "ci_high": 0.13696577303843147,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   }
+  },
+  "shuffled_vs_frozen": {
+   "recall@1": {
+    "estimate": 0.0160075329566855,
+    "ci_low": 0.0009442870632672318,
+    "ci_high": 0.030389363722697054,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@3": {
+    "estimate": 0.0,
+    "ci_low": -0.01234656084656084,
+    "ci_high": 0.015281757402101241,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@5": {
+    "estimate": -0.0009416195856873824,
+    "ci_low": -0.0084985835694051,
+    "ci_high": 0.005649717514124294,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "mAP": {
+    "estimate": 0.06259538113626015,
+    "ci_low": 0.04004043614866523,
+    "ci_high": 0.08817218699618819,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   }
+  },
+  "learned_vs_centered": {
+   "recall@1": {
+    "estimate": 0.09792843691148775,
+    "ci_low": 0.06912792579152874,
+    "ci_high": 0.12849162011173185,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@3": {
+    "estimate": 0.016007532956685496,
+    "ci_low": 0.004480286738351254,
+    "ci_high": 0.03003875968992248,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@5": {
+    "estimate": 0.014124293785310734,
+    "ci_low": 0.0028246598233468627,
+    "ci_high": 0.028011204481792718,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "mAP": {
+    "estimate": 0.2285137219936987,
+    "ci_low": 0.1810297386684419,
+    "ci_high": 0.2827387119108127,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   }
+  },
+  "learned_vs_abtt": {
+   "recall@1": {
+    "estimate": 0.06967984934086628,
+    "ci_low": 0.038175046554934824,
+    "ci_high": 0.10465255903313002,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@3": {
+    "estimate": 0.018832391713747645,
+    "ci_low": 0.0,
+    "ci_high": 0.04154589371980676,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@5": {
+    "estimate": 0.005649717514124294,
+    "ci_low": 0.0,
+    "ci_high": 0.014326647564469915,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "mAP": {
+    "estimate": 0.1111955634756977,
+    "ci_low": 0.06691598246577914,
+    "ci_high": 0.1632493468311251,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   }
+  },
+  "learned_vs_shuffled": {
+   "recall@1": {
+    "estimate": 0.09887005649717515,
+    "ci_low": 0.0707063471390119,
+    "ci_high": 0.13047619047619047,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@3": {
+    "estimate": 0.013182674199623351,
+    "ci_low": 0.002754631731904461,
+    "ci_high": 0.027001862197392926,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "recall@5": {
+    "estimate": 0.009416195856873824,
+    "ci_low": 0.0,
+    "ci_high": 0.022988505747126436,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   },
+   "mAP": {
+    "estimate": 0.16507779837307757,
+    "ci_low": 0.12026028759891251,
+    "ci_high": 0.2128897077753499,
+    "n_clusters": 10,
+    "n_resamples": 10000
+   }
+  }
+ },
+ "instances_file": "instances_candidate.csv",
+ "encoder": "dinov2_vits14",
+ "mode": "masked_neutral_fill"
+}
