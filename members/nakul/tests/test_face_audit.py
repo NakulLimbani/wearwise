@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from wearwise_nakul.privacy.redact import redact
 from wearwise_nakul.privacy.yunet import YuNetDetector
@@ -36,6 +37,17 @@ def test_scorer_counts_and_thresholds(tmp_path):
     assert r["coverage_recall"] == 0.5 and r["recall_by_size"]["medium"] == 1.0 and r["recall_by_size"]["small"] == 0.0
     r2 = out["rows"][1]
     assert r2["tp"] == 0 and r2["precision"] is None and r2["recall"] == 0.0
+
+
+def test_scorer_dumps_misses_at_selected_threshold(tmp_path):
+    mod = _mod()
+    res = [{"image_id": 1, "bbox": [10, 10, 40, 40], "score": 0.9}]
+    out = mod.score(_gt(tmp_path), res, thresholds=(0.5, 0.95), dump_at=0.5)
+    assert out["misses"] == [
+        {"image_id": 1, "file_name": None, "bbox": [100.0, 10.0, 20.0, 20.0], "size": "small"}
+    ]
+    with pytest.raises(ValueError, match="dump_at must be one of the thresholds"):
+        mod.score(_gt(tmp_path), res, thresholds=(0.5,), dump_at=0.95)
 
 
 def test_loose_box_fails_iou_but_still_covers_the_face(tmp_path):
