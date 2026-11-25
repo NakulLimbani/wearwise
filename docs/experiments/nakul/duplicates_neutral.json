@@ -1,0 +1,93 @@
+{
+ "min_precision_target": 0.9,
+ "n_folds": 5,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "frozen": {
+  "tp": 54,
+  "fp_wrong_match": 3,
+  "fp_new_item": 10,
+  "n_present": 354,
+  "n_absent": 354,
+  "precision": 0.8059701492537313,
+  "recall": 0.15254237288135594,
+  "new_item_false_proposal_rate": 0.02824858757062147,
+  "thresholds": [
+   0.950127899646759,
+   0.9867409467697144,
+   0.9715822339057922,
+   0.9170457720756531,
+   0.9732115268707275
+  ]
+ },
+ "learned": {
+  "per_seed": [
+   {
+    "seed": 0,
+    "tp": 171,
+    "fp_wrong_match": 8,
+    "fp_new_item": 23,
+    "n_present": 354,
+    "n_absent": 354,
+    "precision": 0.8465346534653465,
+    "recall": 0.4830508474576271,
+    "new_item_false_proposal_rate": 0.06497175141242938,
+    "thresholds": [
+     0.8849582076072693,
+     0.9219444394111633,
+     0.8396926522254944,
+     0.7913221716880798,
+     0.963081419467926
+    ]
+   },
+   {
+    "seed": 1,
+    "tp": 168,
+    "fp_wrong_match": 7,
+    "fp_new_item": 27,
+    "n_present": 354,
+    "n_absent": 354,
+    "precision": 0.8316831683168316,
+    "recall": 0.4745762711864407,
+    "new_item_false_proposal_rate": 0.07627118644067797,
+    "thresholds": [
+     0.8944749236106873,
+     0.8961558938026428,
+     0.8311009407043457,
+     0.7928078174591064,
+     0.9509023427963257
+    ]
+   },
+   {
+    "seed": 2,
+    "tp": 162,
+    "fp_wrong_match": 9,
+    "fp_new_item": 24,
+    "n_present": 354,
+    "n_absent": 354,
+    "precision": 0.8307692307692308,
+    "recall": 0.4576271186440678,
+    "new_item_false_proposal_rate": 0.06779661016949153,
+    "thresholds": [
+     0.8966317176818848,
+     0.9114258289337158,
+     0.8543790578842163,
+     0.8126729130744934,
+     0.9589606523513794
+    ]
+   }
+  ],
+  "mean": {
+   "precision": 0.8363290175171363,
+   "recall": 0.4717514124293785,
+   "new_item_false_proposal_rate": 0.0696798493408663
+  }
+ },
+ "note": "threshold fit on validation contributors only; adapter trained on a disjoint third group",
+ "instances_file": "instances_candidate.csv",
+ "encoder": "dinov2_vits14",
+ "mode": "masked_neutral_fill"
+}
