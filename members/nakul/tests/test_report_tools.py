@@ -70,6 +70,28 @@ def test_sections_init_status_build(tmp_path):
     assert not problems and "owner:" not in text and "## Overview" in text
 
 
+def test_sections_build_can_filter_by_owner(tmp_path):
+    mod = _load("report_sections")
+    d = tmp_path / "s"
+    mod.init(d)
+    for sid, title, owner, *_ in mod.SECTIONS:
+        (d / f"{sid}.md").write_text(f"## {title}\n\nDrafted by {owner}.\n", encoding="utf-8")
+
+    team_text, team_problems = mod.build(d)
+    text, problems = mod.build(d, owner="Nakul")
+
+    assert not team_problems and "Drafted by Malhar." in team_text
+    assert not problems
+    assert "Drafted by Nakul." in text
+    assert "Drafted by Malhar." not in text
+    assert "TODO" not in text
+
+    out = tmp_path / "nakul.md"
+    assert mod.main(["build", "--dir", str(d), "--out", str(out), "--owner", "Nakul"]) == 0
+    assert "Drafted by Nakul." in out.read_text(encoding="utf-8")
+    assert "Drafted by Malhar." not in out.read_text(encoding="utf-8")
+
+
 def test_confusion_reports_wrong_class(tmp_path):
     mod = _load("confusion")
     p, res = _gt(tmp_path)
@@ -78,3 +100,14 @@ def test_confusion_reports_wrong_class(tmp_path):
     only_wrong = [r for r in res if r["score"] == 0.8]  # class b predicted on garment a's mask
     wrong = mod.confusion(p, only_wrong, thr=0.5)
     assert wrong["a"] == {"b": 1} and wrong["b"] == {"none": 1}
+
+def test_confusion_problems_flag_bad_row_sums(tmp_path):
+    mod = _load("build_numbers")
+    seg = dict(SEGJ)
+    seg["gt_instances_per_class"] = {"tops": 10, "knitwear": 5}
+    _write(tmp_path, "docs/experiments/nakul/rfdetr_scores_calibration.json", seg)
+    _write(tmp_path, "docs/experiments/nakul/rfdetr_confusion_calibration.json",
+           {"tops": {"tops": 8, "none": 2}, "knitwear": {"knitwear": 4, "tops": 2}})
+    data = mod.collect(tmp_path)
+    assert mod.confusion_problems(data) == ["confusion[calibration][knitwear]: row sums to 6, ground truth has 5"]
+    assert "PROBLEM" in mod.to_markdown(data)

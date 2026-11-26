@@ -71,8 +71,8 @@ def status(directory: Path) -> list[dict]:
     return rows
 
 
-def build(directory: Path, allow_todo: bool = False) -> tuple[str, list[str]]:
-    st = status(directory)
+def build(directory: Path, allow_todo: bool = False, owner: str | None = None) -> tuple[str, list[str]]:
+    st = [r for r in status(directory) if owner in (None, r["owner"])]
     problems = [f"{r['id']}: missing" for r in st if not r["exists"]]
     if not allow_todo:
         problems += [f"{r['id']}: still has TODO" for r in st if r["todo"]]
@@ -89,6 +89,7 @@ def main(argv=None) -> int:
     ap.add_argument("--dir", type=Path, default=Path("docs/reports/sections"))
     ap.add_argument("--out", type=Path, default=Path("docs/reports/team_report.md"))
     ap.add_argument("--allow-todo", action="store_true")
+    ap.add_argument("--owner", default=None)
     a = ap.parse_args(argv)
     if a.cmd == "init":
         print("created:", init(a.dir) or "nothing (all stubs exist)")
@@ -103,7 +104,7 @@ def main(argv=None) -> int:
             total_b += r["budget_pages"]
         print(f"total {total_w} words (about {total_w / 450:.1f} text pages) against a budget of {total_b} pages")
         return 0
-    text, problems = build(a.dir, a.allow_todo)
+    text, problems = build(a.dir, a.allow_todo, owner=a.owner)
     if problems:
         print("NOT BUILT:\n  " + "\n  ".join(problems))
         return 1
