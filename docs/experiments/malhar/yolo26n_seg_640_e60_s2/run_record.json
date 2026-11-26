@@ -1,0 +1,23 @@
+{
+  "run": "yolo26n_seg_640_e60_s2",
+  "ablation": "seed repeat of the primary configuration; only change vs yolo26n_seg_640_e60_s0 is the seed",
+  "seed": 2,
+  "imgsz": 640,
+  "epochs_requested": 60,
+  "patience": 20,
+  "batch": 16,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "weights_init": "yolo26n-seg.pt",
+  "ultralytics": "8.4.215",
+  "torch": "2.11.0+cu130",
+  "hardware": "Tesla T4",
+  "epochs_run": 60,
+  "best_epoch_mask_mAP50-95": 40,
+  "best_mask_mAP50-95_dev_ultralytics": 0.5152,
+  "sec_per_epoch_median": 58.6,
+  "wall_clock_seconds": 3532.8,
+  "peak_gpu_mem_allocated_gb": 4.29,
+  "parameters_loaded": 3086608,
+  "checkpoint_bytes": 6592221
+}
