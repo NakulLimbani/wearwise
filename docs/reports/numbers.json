@@ -1,0 +1,772 @@
+{
+ "segmentation": {
+  "rfdetr_calibration": {
+   "gt": "artifacts\\exports\\canonical\\fashionpedia-v1\\calibration.coco.json",
+   "n_images": 394,
+   "n_garments": 826,
+   "mask_AP": 0.610409646437014,
+   "mask_AP50": 0.727204758413104,
+   "mask_AP75": 0.6643397590720982,
+   "box_AP": 0.6390666407720251,
+   "class_agnostic_mask_AP": 0.7120793379894261,
+   "per_class_AP": {
+    "tops": 0.542734077323956,
+    "knitwear": 0.4762179421681008,
+    "outerwear": 0.5413863424942424,
+    "trousers": 0.7576853466368466,
+    "shorts": 0.6955494134958667,
+    "skirts": 0.6549376701964925,
+    "dresses": 0.6981239211546655,
+    "jumpsuits": 0.5166424580259411
+   },
+   "garments_per_class": {
+    "skirts": 74,
+    "outerwear": 135,
+    "tops": 216,
+    "trousers": 114,
+    "dresses": 123,
+    "shorts": 60,
+    "knitwear": 72,
+    "jumpsuits": 32
+   }
+  },
+  "rfdetr_final_eval": {
+   "gt": "data_manifests\\fashionpedia-v1\\canonical\\final_eval.coco.json",
+   "n_images": 1158,
+   "n_garments": 2031,
+   "mask_AP": 0.5750778894443342,
+   "mask_AP50": 0.6791589058602567,
+   "mask_AP75": 0.6289366111099733,
+   "box_AP": 0.5973674774973623,
+   "class_agnostic_mask_AP": 0.7660697068976349,
+   "per_class_AP": {
+    "tops": 0.6260423771561361,
+    "knitwear": 0.2743370148256846,
+    "outerwear": 0.6609782898775552,
+    "trousers": 0.7967047092598072,
+    "shorts": 0.6718270301342482,
+    "skirts": 0.630462378909179,
+    "dresses": 0.8216594922989403,
+    "jumpsuits": 0.11861182309312394
+   },
+   "garments_per_class": {
+    "outerwear": 314,
+    "tops": 575,
+    "dresses": 508,
+    "trousers": 314,
+    "shorts": 105,
+    "skirts": 161,
+    "jumpsuits": 21,
+    "knitwear": 33
+   }
+  }
+ },
+ "operating_point_thr0.3": {
+  "calibration_no_dedupe": {
+   "dedupe_iou": null,
+   "threshold": 0.3,
+   "tp": 626,
+   "fp": 347,
+   "fn": 200,
+   "precision": 0.6433710174717369,
+   "recall": 0.7578692493946732,
+   "f1": 0.6959421901056143,
+   "class_agnostic_recall": 0.8789346246973365,
+   "proposals_per_image": 2.469543147208122,
+   "fp_duplicate": 13,
+   "fp_wrong_class": 236,
+   "fp_spurious": 98
+  },
+  "calibration_dedupe": {
+   "dedupe_iou": 0.9,
+   "threshold": 0.3,
+   "tp": 590,
+   "fp": 255,
+   "fn": 236,
+   "precision": 0.6982248520710059,
+   "recall": 0.7142857142857143,
+   "f1": 0.706163973668462,
+   "class_agnostic_recall": 0.8789346246973365,
+   "proposals_per_image": 2.1446700507614214,
+   "fp_duplicate": 4,
+   "fp_wrong_class": 160,
+   "fp_spurious": 91
+  },
+  "final_eval_dedupe": {
+   "dedupe_iou": 0.9,
+   "threshold": 0.3,
+   "tp": 1635,
+   "fp": 537,
+   "fn": 396,
+   "precision": 0.7527624309392266,
+   "recall": 0.8050221565731167,
+   "f1": 0.7780157030692363,
+   "class_agnostic_recall": 0.9261447562776958,
+   "proposals_per_image": 1.8756476683937824,
+   "fp_duplicate": 20,
+   "fp_wrong_class": 290,
+   "fp_spurious": 227
+  }
+ },
+ "retrieval_controlled": {
+  "neutral_peruser": {
+   "n_queries": 354,
+   "scope": "contributor",
+   "mode": "masked_neutral_fill",
+   "methods": {
+    "frozen": {
+     "recall@1": 0.8559322033898306,
+     "recall@3": 0.9858757062146892,
+     "recall@5": 0.9915254237288136,
+     "mAP": 0.7238961289808746
+    },
+    "centered": {
+     "recall@1": 0.8728813559322034,
+     "recall@3": 0.9830508474576272,
+     "recall@5": 0.9858757062146892,
+     "mAP": 0.7230555864965138
+    },
+    "abtt": {
+     "recall@1": 0.9011299435028248,
+     "recall@3": 0.980225988700565,
+     "recall@5": 0.9943502824858758,
+     "mAP": 0.8403737450145147
+    },
+    "learned": {
+     "recall@1": 0.9708097928436911,
+     "recall@3": 0.9990583804143125,
+     "recall@5": 1.0,
+     "mAP": 0.9515693084902126
+    },
+    "shuffled": {
+     "recall@1": 0.8719397363465161,
+     "recall@3": 0.9858757062146892,
+     "recall@5": 0.9905838041431261,
+     "mAP": 0.7864915101171348
+    }
+   },
+   "comparisons": {
+    "learned_vs_frozen": {
+     "recall@1": {
+      "estimate": 0.11487758945386063,
+      "ci_low": 0.08712121212121211,
+      "ci_high": 0.14636449480642114
+     },
+     "mAP": {
+      "estimate": 0.2276731795093377,
+      "ci_low": 0.17573352256356584,
+      "ci_high": 0.2858189561477235
+     }
+    },
+    "learned_vs_shuffled": {
+     "recall@1": {
+      "estimate": 0.09887005649717515,
+      "ci_low": 0.0707063471390119,
+      "ci_high": 0.13047619047619047
+     },
+     "mAP": {
+      "estimate": 0.16507779837307757,
+      "ci_low": 0.12026028759891251,
+      "ci_high": 0.2128897077753499
+     }
+    },
+    "learned_vs_abtt": {
+     "recall@1": {
+      "estimate": 0.06967984934086628,
+      "ci_low": 0.038175046554934824,
+      "ci_high": 0.10465255903313002
+     },
+     "mAP": {
+      "estimate": 0.1111955634756977,
+      "ci_low": 0.06691598246577914,
+      "ci_high": 0.1632493468311251
+     }
+    },
+    "shuffled_vs_frozen": {
+     "recall@1": {
+      "estimate": 0.0160075329566855,
+      "ci_low": 0.0009442870632672318,
+      "ci_high": 0.030389363722697054
+     },
+     "mAP": {
+      "estimate": 0.06259538113626015,
+      "ci_low": 0.04004043614866523,
+      "ci_high": 0.08817218699618819
+     }
+    },
+    "abtt_vs_frozen": {
+     "recall@1": {
+      "estimate": 0.04519774011299435,
+      "ci_low": 0.025493950160848912,
+      "ci_high": 0.0664819944598338
+     },
+     "mAP": {
+      "estimate": 0.11647761603363999,
+      "ci_low": 0.09847534141468442,
+      "ci_high": 0.13696577303843147
+     }
+    }
+   }
+  },
+  "raw_peruser": {
+   "n_queries": 354,
+   "scope": "contributor",
+   "mode": "raw_crop",
+   "methods": {
+    "frozen": {
+     "recall@1": 0.672316384180791,
+     "recall@3": 0.9519774011299436,
+     "recall@5": 0.980225988700565,
+     "mAP": 0.4607198778979999
+    },
+    "centered": {
+     "recall@1": 0.6751412429378532,
+     "recall@3": 0.96045197740113,
+     "recall@5": 0.980225988700565,
+     "mAP": 0.4624498629692069
+    },
+    "abtt": {
+     "recall@1": 0.6638418079096046,
+     "recall@3": 0.9265536723163842,
+     "recall@5": 0.96045197740113,
+     "mAP": 0.6460082224232132
+    },
+    "learned": {
+     "recall@1": 0.8898305084745762,
+     "recall@3": 0.9877589453860639,
+     "recall@5": 0.9971751412429378,
+     "mAP": 0.8580895966173449
+    },
+    "shuffled": {
+     "recall@1": 0.6534839924670433,
+     "recall@3": 0.9397363465160075,
+     "recall@5": 0.9764595103578155,
+     "mAP": 0.6216913458133881
+    }
+   },
+   "comparisons": {
+    "learned_vs_frozen": {
+     "recall@1": {
+      "estimate": 0.2175141242937853,
+      "ci_low": 0.1756361302850151,
+      "ci_high": 0.2608286252354049
+     },
+     "mAP": {
+      "estimate": 0.39736971871934496,
+      "ci_low": 0.3630833514386207,
+      "ci_high": 0.4251663303831805
+     }
+    },
+    "learned_vs_shuffled": {
+     "recall@1": {
+      "estimate": 0.23634651600753298,
+      "ci_low": 0.18840375010234992,
+      "ci_high": 0.28488372093023256
+     },
+     "mAP": {
+      "estimate": 0.23639825080395668,
+      "ci_low": 0.19253691389158645,
+      "ci_high": 0.282900441691013
+     }
+    },
+    "learned_vs_abtt": {
+     "recall@1": {
+      "estimate": 0.22598870056497175,
+      "ci_low": 0.1657142857142857,
+      "ci_high": 0.29166666666666663
+     },
+     "mAP": {
+      "estimate": 0.21208137419413153,
+      "ci_low": 0.15401334797101526,
+      "ci_high": 0.27225565867037493
+     }
+    },
+    "shuffled_vs_frozen": {
+     "recall@1": {
+      "estimate": -0.018832391713747648,
+      "ci_low": -0.038986354775828465,
+      "ci_high": -2.5371134663914826e-18
+     },
+     "mAP": {
+      "estimate": 0.1609714679153883,
+      "ci_low": 0.12249587625941963,
+      "ci_high": 0.20244658139610833
+     }
+    },
+    "abtt_vs_frozen": {
+     "recall@1": {
+      "estimate": -0.00847457627118644,
+      "ci_low": -0.05172413793103448,
+      "ci_high": 0.032434629751702894
+     },
+     "mAP": {
+      "estimate": 0.1852883445252135,
+      "ci_low": 0.13493959550435358,
+      "ci_high": 0.2344705500005781
+     }
+    }
+   }
+  },
+  "neutral_fold": {
+   "n_queries": 354,
+   "scope": "fold",
+   "mode": "masked_neutral_fill",
+   "methods": {
+    "frozen": {
+     "recall@1": 0.8163841807909604,
+     "recall@3": 0.96045197740113,
+     "recall@5": 0.980225988700565,
+     "mAP": 0.6130445158352018
+    },
+    "centered": {
+     "recall@1": 0.8192090395480226,
+     "recall@3": 0.96045197740113,
+     "recall@5": 0.9745762711864406,
+     "mAP": 0.6115952523378689
+    },
+    "abtt": {
+     "recall@1": 0.864406779661017,
+     "recall@3": 0.96045197740113,
+     "recall@5": 0.9774011299435028,
+     "mAP": 0.7610633308423549
+    },
+    "learned": {
+     "recall@1": 0.9538606403013183,
+     "recall@3": 0.9915254237288136,
+     "recall@5": 1.0,
+     "mAP": 0.9238518038423876
+    },
+    "shuffled": {
+     "recall@1": 0.832391713747646,
+     "recall@3": 0.9670433145009416,
+     "recall@5": 0.9849340866290017,
+     "mAP": 0.7038404172861369
+    }
+   },
+   "comparisons": {
+    "learned_vs_frozen": {
+     "recall@1": {
+      "estimate": 0.13747645951035778,
+      "ci_low": 0.10219675262655205,
+      "ci_high": 0.17270194986072424
+     },
+     "mAP": {
+      "estimate": 0.3108072880071859,
+      "ci_low": 0.26463058642364823,
+      "ci_high": 0.36168559135234
+     }
+    },
+    "learned_vs_shuffled": {
+     "recall@1": {
+      "estimate": 0.12146892655367232,
+      "ci_low": 0.09031610398252646,
+      "ci_high": 0.15599087059429692
+     },
+     "mAP": {
+      "estimate": 0.22001138655625077,
+      "ci_low": 0.1790225846794607,
+      "ci_high": 0.26205906323274786
+     }
+    },
+    "learned_vs_abtt": {
+     "recall@1": {
+      "estimate": 0.08945386064030131,
+      "ci_low": 0.05849293654165947,
+      "ci_high": 0.12062773861687938
+     },
+     "mAP": {
+      "estimate": 0.16278847300003277,
+      "ci_low": 0.11106393320646808,
+      "ci_high": 0.21735642672978184
+     }
+    },
+    "shuffled_vs_frozen": {
+     "recall@1": {
+      "estimate": 0.016007532956685496,
+      "ci_low": -0.0046435035940450425,
+      "ci_high": 0.03508771929824561
+     },
+     "mAP": {
+      "estimate": 0.09079590145093513,
+      "ci_low": 0.07023635195794331,
+      "ci_high": 0.11467561737158159
+     }
+    },
+    "abtt_vs_frozen": {
+     "recall@1": {
+      "estimate": 0.0480225988700565,
+      "ci_low": 0.00884890681936492,
+      "ci_high": 0.08033240997229917
+     },
+     "mAP": {
+      "estimate": 0.14801881500715308,
+      "ci_low": 0.12025148720484115,
+      "ci_high": 0.1730588548423994
+     }
+    }
+   }
+  }
+ },
+ "face_audit_assisted_reference": {
+  "n_images": 60,
+  "n_faces": 97,
+  "faces_by_size": {
+   "medium": 52,
+   "large": 18,
+   "small": 27
+  },
+  "rows": [
+   {
+    "threshold": 0.3,
+    "tp": 94,
+    "fp": 36,
+    "fn": 3,
+    "precision": 0.7230769230769231,
+    "recall": 0.9690721649484536,
+    "f1": 0.8281938325991189,
+    "image_miss_rate": 0.058823529411764705,
+    "false_redaction_image_rate": 0.25,
+    "coverage_recall": 0.9896907216494846,
+    "image_leak_rate": 0.0196078431372549,
+    "recall_by_size": {
+     "small": 1.0,
+     "medium": 1.0,
+     "large": 0.8333333333333334
+    }
+   },
+   {
+    "threshold": 0.6,
+    "tp": 78,
+    "fp": 2,
+    "fn": 19,
+    "precision": 0.975,
+    "recall": 0.8041237113402062,
+    "f1": 0.8813559322033899,
+    "image_miss_rate": 0.17647058823529413,
+    "false_redaction_image_rate": 0.03333333333333333,
+    "coverage_recall": 0.8247422680412371,
+    "image_leak_rate": 0.13725490196078433,
+    "recall_by_size": {
+     "small": 0.5925925925925926,
+     "medium": 0.9038461538461539,
+     "large": 0.8333333333333334
+    }
+   }
+  ]
+ },
+ "yunet_latency": {
+  "model": {
+   "name": "yunet",
+   "version": "face_detection_yunet_2026may",
+   "framework": "opencv-dnn",
+   "checkpoint_sha256": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+   "taxonomy_version": null,
+   "license_note": "OpenCV Zoo YuNet; verify the model licence before any product use"
+  },
+  "min_score": 0.3,
+  "images_timed": 60,
+  "size_mismatch_skipped": [],
+  "p50_ms": 28.869350004242733,
+  "p95_ms": 43.480424987501465,
+  "mean_ms": 31.419274999643676,
+  "threads": 4,
+  "cv2": "5.0.0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ },
+ "label_ceiling_calibration": {
+  "gt": "D:\\CODER\\Columbia\\wearwise\\artifacts\\exports\\canonical\\fashionpedia-v1\\calibration.coco.json",
+  "n_instances": 826,
+  "n_skipped_no_polygon": 0,
+  "n_multi_component": 343,
+  "polygon_epsilon": 0.5,
+  "polygon_vs_mask_iou": {
+   "mean": 0.8980874912568755,
+   "p05": 0.5191438713961367,
+   "min": 0.263865015610201
+  },
+  "by_category": {
+   "dresses": {
+    "n": 123,
+    "multi_component_share": 0.42276422764227645,
+    "mean_polygon_iou": 0.9401213006256738
+   },
+   "jumpsuits": {
+    "n": 32,
+    "multi_component_share": 0.3125,
+    "mean_polygon_iou": 0.9382166480871665
+   },
+   "knitwear": {
+    "n": 72,
+    "multi_component_share": 0.4583333333333333,
+    "mean_polygon_iou": 0.8571271536803273
+   },
+   "outerwear": {
+    "n": 135,
+    "multi_component_share": 0.6370370370370371,
+    "mean_polygon_iou": 0.7724007815034345
+   },
+   "shorts": {
+    "n": 60,
+    "multi_component_share": 0.18333333333333332,
+    "mean_polygon_iou": 0.9679185761606776
+   },
+   "skirts": {
+    "n": 74,
+    "multi_component_share": 0.17567567567567569,
+    "mean_polygon_iou": 0.9922880430635173
+   },
+   "tops": {
+    "n": 216,
+    "multi_component_share": 0.5046296296296297,
+    "mean_polygon_iou": 0.8992903473943732
+   },
+   "trousers": {
+    "n": 114,
+    "multi_component_share": 0.2543859649122807,
+    "mean_polygon_iou": 0.9160000850961341
+   }
+  }
+ },
+ "malhar_scores_found": {
+  "docs/experiments/malhar/yolo26n_seg_384_e60_s0/scores_calibration.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/calibration.coco.json",
+   "n_images": 394,
+   "n_garments": 826,
+   "mask_AP": 0.38888348314156423,
+   "mask_AP50": 0.5405015111727502,
+   "mask_AP75": 0.40612821264138804,
+   "box_AP": 0.3990243040815249,
+   "class_agnostic_mask_AP": 0.5003876579000687,
+   "per_class_AP": {
+    "tops": 0.3721287513347353,
+    "knitwear": 0.20234568376539577,
+    "outerwear": 0.16172234310974173,
+    "trousers": 0.5600064123191867,
+    "shorts": 0.5283624508836444,
+    "skirts": 0.4595653341546068,
+    "dresses": 0.5001851458774582,
+    "jumpsuits": 0.32675174368774484
+   },
+   "garments_per_class": {
+    "skirts": 74,
+    "outerwear": 135,
+    "tops": 216,
+    "trousers": 114,
+    "dresses": 123,
+    "shorts": 60,
+    "knitwear": 72,
+    "jumpsuits": 32
+   }
+  },
+  "docs/experiments/malhar/yolo26n_seg_384_e60_s0/scores_dev.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/dev.coco.json",
+   "n_images": 399,
+   "n_garments": 825,
+   "mask_AP": 0.41991175296081895,
+   "mask_AP50": 0.5693777282595254,
+   "mask_AP75": 0.45368878375449223,
+   "box_AP": 0.43426463369755103,
+   "class_agnostic_mask_AP": 0.5237512033442153,
+   "per_class_AP": {
+    "tops": 0.42070056435358866,
+    "knitwear": 0.24666463283551934,
+    "outerwear": 0.24356040341558527,
+    "trousers": 0.5874103110909824,
+    "shorts": 0.5333229165421866,
+    "skirts": 0.4513861953625205,
+    "dresses": 0.543221652435398,
+    "jumpsuits": 0.3330273476507711
+   },
+   "garments_per_class": {
+    "outerwear": 134,
+    "dresses": 123,
+    "jumpsuits": 33,
+    "trousers": 114,
+    "tops": 214,
+    "knitwear": 73,
+    "skirts": 74,
+    "shorts": 60
+   }
+  },
+  "docs/experiments/malhar/yolo26n_seg_640_e60_s0/scores_calibration.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/calibration.coco.json",
+   "n_images": 394,
+   "n_garments": 826,
+   "mask_AP": 0.4027210737061388,
+   "mask_AP50": 0.5386120042184679,
+   "mask_AP75": 0.42975247518313425,
+   "box_AP": 0.3967455789033766,
+   "class_agnostic_mask_AP": 0.5194655787886894,
+   "per_class_AP": {
+    "tops": 0.40160948380330297,
+    "knitwear": 0.2298143207877081,
+    "outerwear": 0.17241237054466516,
+    "trousers": 0.607892885612408,
+    "shorts": 0.5593768551991382,
+    "skirts": 0.4843060941882662,
+    "dresses": 0.49926798054453136,
+    "jumpsuits": 0.2670885989690898
+   },
+   "garments_per_class": {
+    "skirts": 74,
+    "outerwear": 135,
+    "tops": 216,
+    "trousers": 114,
+    "dresses": 123,
+    "shorts": 60,
+    "knitwear": 72,
+    "jumpsuits": 32
+   }
+  },
+  "docs/experiments/malhar/yolo26n_seg_640_e60_s0/scores_dev.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/dev.coco.json",
+   "n_images": 399,
+   "n_garments": 825,
+   "mask_AP": 0.4611393573027265,
+   "mask_AP50": 0.5947410362178709,
+   "mask_AP75": 0.49443593705152994,
+   "box_AP": 0.46152956040581206,
+   "class_agnostic_mask_AP": 0.5475731430888797,
+   "per_class_AP": {
+    "tops": 0.45686471776095394,
+    "knitwear": 0.2624967175280258,
+    "outerwear": 0.24334613881584238,
+    "trousers": 0.6261920005635906,
+    "shorts": 0.5877697102415183,
+    "skirts": 0.5447378533963855,
+    "dresses": 0.5347064674905772,
+    "jumpsuits": 0.433001252624918
+   },
+   "garments_per_class": {
+    "outerwear": 134,
+    "dresses": 123,
+    "jumpsuits": 33,
+    "trousers": 114,
+    "tops": 214,
+    "knitwear": 73,
+    "skirts": 74,
+    "shorts": 60
+   }
+  },
+  "docs/experiments/malhar/yolo26n_seg_640_multipart_e60_s0/scores_calibration.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/calibration.coco.json",
+   "n_images": 394,
+   "n_garments": 826,
+   "mask_AP": 0.46243618597539826,
+   "mask_AP50": 0.5913640866352297,
+   "mask_AP75": 0.5004670743929927,
+   "box_AP": 0.49112818613718245,
+   "class_agnostic_mask_AP": 0.6110213204039311,
+   "per_class_AP": {
+    "tops": 0.4076603185792633,
+    "knitwear": 0.27153791327324756,
+    "outerwear": 0.36573064833095686,
+    "trousers": 0.6631719939543053,
+    "shorts": 0.6117593943721225,
+    "skirts": 0.5704880069110606,
+    "dresses": 0.527925859522666,
+    "jumpsuits": 0.28121535285956445
+   },
+   "garments_per_class": {
+    "skirts": 74,
+    "outerwear": 135,
+    "tops": 216,
+    "trousers": 114,
+    "dresses": 123,
+    "shorts": 60,
+    "knitwear": 72,
+    "jumpsuits": 32
+   }
+  },
+  "docs/experiments/malhar/yolo26n_seg_640_multipart_e60_s0/scores_dev.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/dev.coco.json",
+   "n_images": 399,
+   "n_garments": 825,
+   "mask_AP": 0.4841217256712995,
+   "mask_AP50": 0.6052163424118706,
+   "mask_AP75": 0.524878406572483,
+   "box_AP": 0.5117140601548803,
+   "class_agnostic_mask_AP": 0.6114720337802518,
+   "per_class_AP": {
+    "tops": 0.44514231251404157,
+    "knitwear": 0.3429501354187428,
+    "outerwear": 0.45481833599543003,
+    "trousers": 0.6253051168409078,
+    "shorts": 0.5692361996702219,
+    "skirts": 0.5601709019903689,
+    "dresses": 0.5570584028046406,
+    "jumpsuits": 0.3182924001360426
+   },
+   "garments_per_class": {
+    "outerwear": 134,
+    "dresses": 123,
+    "jumpsuits": 33,
+    "trousers": 114,
+    "tops": 214,
+    "knitwear": 73,
+    "skirts": 74,
+    "shorts": 60
+   }
+  },
+  "docs/experiments/malhar/yolo26s_seg_640_e60_s0/scores_calibration.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/calibration.coco.json",
+   "n_images": 394,
+   "n_garments": 826,
+   "mask_AP": 0.4325845616790543,
+   "mask_AP50": 0.5797104750744416,
+   "mask_AP75": 0.45858573651467865,
+   "box_AP": 0.41817452908776265,
+   "class_agnostic_mask_AP": 0.541967673439824,
+   "per_class_AP": {
+    "tops": 0.4215055228642719,
+    "knitwear": 0.19274252129520833,
+    "outerwear": 0.21095158296147737,
+    "trousers": 0.6097049381997189,
+    "shorts": 0.6223252449348967,
+    "skirts": 0.5009386013745492,
+    "dresses": 0.533425094897657,
+    "jumpsuits": 0.3690829869046549
+   },
+   "garments_per_class": {
+    "skirts": 74,
+    "outerwear": 135,
+    "tops": 216,
+    "trousers": 114,
+    "dresses": 123,
+    "shorts": 60,
+    "knitwear": 72,
+    "jumpsuits": 32
+   }
+  },
+  "docs/experiments/malhar/yolo26s_seg_640_e60_s0/scores_dev.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/dev.coco.json",
+   "n_images": 399,
+   "n_garments": 825,
+   "mask_AP": 0.45579592462981583,
+   "mask_AP50": 0.5877050621737581,
+   "mask_AP75": 0.48200739641518375,
+   "box_AP": 0.4487169091150945,
+   "class_agnostic_mask_AP": 0.5771084804460221,
+   "per_class_AP": {
+    "tops": 0.4719917449367375,
+    "knitwear": 0.22012161566950247,
+    "outerwear": 0.26356243412505953,
+    "trousers": 0.6322526228105233,
+    "shorts": 0.5584360901137844,
+    "skirts": 0.5230998283374251,
+    "dresses": 0.5562559850666493,
+    "jumpsuits": 0.4206470759788452
+   },
+   "garments_per_class": {
+    "outerwear": 134,
+    "dresses": 123,
+    "jumpsuits": 33,
+    "trousers": 114,
+    "tops": 214,
+    "knitwear": 73,
+    "skirts": 74,
+    "shorts": 60
+   }
+  }
+ }
+}

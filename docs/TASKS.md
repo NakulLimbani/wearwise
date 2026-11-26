@@ -3,7 +3,11 @@
 Rules: never fabricate results ("not executed" until real output exists); each student writes their own report prose;
 edit only your own member folder; final_eval is used ONCE per frozen model; no photos, weights or .env in Git.
 
-BUT FINALLY WE HAVE TO SUBMIT A SINGLE REPORT AS A TEAM COMBINED, SO BETTER YOU CAN INCLUDE BOTH TEAM MEMBERS CONTENT IN REPORT CONSISTENTLY TO PREVENT DOUBLE WORK AT END.
+## Report format (CONFIRM FIRST: blocks tasks 6 and 9)
+Our notes say each student submits an individual >= 10-page report (notebook + PDF); a teammate note says one team report.
+Check the assignment text; if unclear, ask the TA (draft email in the chat). Until confirmed: write sections as files in
+docs/reports/sections/ (python scripts/report_sections.py status), each with one owner; every number comes from docs/reports/numbers.md;
+run python scripts/build_numbers.py --check <file> before sharing a draft.
 
 ## Fixed decisions (made before final_eval was run)
 - Segmentation: RF-DETR-Seg Small, checkpoint_best_total.pth of full_fashionpedia-v1_e20_seed0; operating point: score >= 0.3 with mask-dedupe IoU 0.9
@@ -21,6 +25,7 @@ BUT FINALLY WE HAVE TO SUBMIT A SINGLE REPORT AS A TEAM COMBINED, SO BETTER YOU 
 | 4 | Blind face annotation (60 images) -> `scripts/rekey_coco.py` -> `score_faces.py` for YuNet and MediaPipe | Malhar annotates, Nakul scores | Nov 27-29 | Waiting on independent annotation; it is not present in the workspace | scores for both detectors on the independent reference | if late: score YuNet on the assisted file and label it an upper bound |
 | 5 | Choose the face-blur threshold with the fixed rule; write the number down before looking at anything else | Nakul | Nov 29 | Blocked on task 4; assisted-reference threshold remains provisional | threshold in docs/PHASE_LEDGER.md | |
 | 6 | Report sections 1-4 (objectives, attribution, data, methods) in your OWN words | each | Nov 29 | Draft exists; authors' own-words review remains | ~4 pages | |
+| 6b | Confirm report format with the assignment text / TA | Nakul | Nov 26 | | answer recorded in this file | |
 | 7 | final_eval, RF-DETR (laptop CPU, ~1-2 h, plugged in, nothing else running): see commands below | Nakul | Nov 29-30 | Done 2026-11-25: 1,158/1,158 images; final score and operating-point JSONs saved; do not rerun | scores_final_eval.json + operating_point_final_eval.json | if it crashes midway: rerun; the ledger counts attempts |
 | 8 | final_eval, YOLO multi-part, same scorer | Malhar | Nov 30 | Pending Malhar's run and PR | his scores JSON in a PR | |
 | 9 | Report sections 5-9 with the final numbers; every number copied from a JSON in docs/experiments | each | Dec 2 | In progress: 12 notebook code cells executed without errors; RF-DETR final evidence added; YOLO final numbers and independent face results remain pending | notebook runs top to bottom | |
