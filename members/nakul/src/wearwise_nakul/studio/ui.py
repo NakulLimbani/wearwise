@@ -25,7 +25,7 @@ main{padding:20px 24px;max-width:1240px;margin:auto}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc)}
 .cut{height:120px;max-width:100%;object-fit:contain;background:repeating-conic-gradient(#0000000d 0% 25%,#0000 0% 50%) 50%/16px 16px;border-radius:8px}
 .thumb{height:72px;border:2px solid transparent;border-radius:8px;cursor:pointer;background:repeating-conic-gradient(#0000000d 0% 25%,#0000 0% 50%) 50%/12px 12px}
-.thumb.on{border-color:var(--acc)}.mini{height:34px;border-radius:4px}
+.thumb.on{border-color:var(--acc)}.mini{height:34px;border-radius:4px}.thumb.partial{outline:2px dashed var(--warn);outline-offset:-2px}
 .ov{max-height:260px;border-radius:8px}.manq{background:var(--card);border:1px solid var(--line);border-radius:12px}
 .look{cursor:pointer}.look:hover{border-color:var(--acc)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -48,7 +48,7 @@ const SLOTS = [["outer", "Outerwear"], ["top", "Top"], ["bottom", "Bottom"], ["f
 const FIT = {tops: [152, 84, 200], knitwear: [160, 84, 214], outerwear: [178, 80, 236], trousers: [110, 246, 272], shorts: [112, 246, 132], skirts: [118, 246, 190], dresses: [144, 84, 330], jumpsuits: [152, 84, 430]};
 let S = null, tab = "review", busy = false, lookTitle = "", lookOcc = "", sel = {}, editingLook = null, editingDay = null, afResult = null;
 let cal = new Date(); cal.setDate(1);
-const af = {start: "", end: "", mode: "empty", source: "generate", seed: 1, repeat_look_days: 4, repeat_garment_days: 2, outerwear_every: 0, weekday_occasion: "", weekend_occasion: "", pool: null};
+const af = {start: "", end: "", mode: "empty", source: "generate", seed: 1, repeat_look_days: 4, repeat_garment_days: 2, outerwear_every: 0, weekday_occasion: "", weekend_occasion: "", pool: null, includePartial: false};
 const pending = {}, own = {};
 
 function h(tag, attrs, ...kids) {
@@ -160,7 +160,7 @@ function viewWardrobe(m) {
     h("p", {class: "mut"}, "Each garment shows its most complete view (flat-lay, then hanger, then worn)."));
   if (!S.wardrobe.length) m.append(h("p", {class: "mut"}, "Empty: confirm some garments first."));
   m.append(h("div", {class: "grid"}, S.wardrobe.map((g) => h("div", {class: "card"}, cut(g.display),
-    h("b", {}, g.classes.join(" / ")), h("div", {class: "mut"}, g.members.length + " photo" + (g.members.length > 1 ? "s" : ""))))));
+    h("b", {}, g.classes.join(" / ")), h("div", {class: "mut"}, g.members.length + " photo" + (g.members.length > 1 ? "s" : "")), g.partial ? h("span", {class: "chip bad"}, "worn view only: may be cut off") : null))));
 }
 
 // ---- mannequin: garments are scaled to the body and anchored, not stuck on --------------------------
@@ -226,7 +226,7 @@ function pickSlot(slot, gid) {
 }
 function randomLook() {
   const by = {top: [], bottom: [], outer: [], full: []};
-  for (const g of S.wardrobe) { const s = SLOT_OF[g.classes[0]]; if (s) by[s].push(g.group_id); }
+  for (const g of S.wardrobe) { if (g.partial && !af.includePartial) continue; const s = SLOT_OF[g.classes[0]]; if (s) by[s].push(g.group_id); }
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const canSep = by.top.length && by.bottom.length, canFull = by.full.length;
   if (!canSep && !canFull) { toast("Confirm a top and a bottom (or a dress) first", true); return; }
@@ -263,7 +263,7 @@ function viewPlayground(m) {
   const pickers = SLOTS.map(([slot, label]) => {
     const opts = S.wardrobe.filter((g) => SLOT_OF[g.classes[0]] === slot);
     return h("div", {class: "card"}, h("b", {}, label + " (" + opts.length + ")"),
-      h("div", {class: "row"}, opts.length ? opts.map((g) => h("img", {class: "thumb" + (sel[slot] === g.group_id ? " on" : ""),
+      h("div", {class: "row"}, opts.length ? opts.map((g) => h("img", {class: "thumb" + (sel[slot] === g.group_id ? " on" : "") + (g.partial ? " partial" : ""),
         src: "/files/" + g.display, title: g.classes.join(" / "), onclick: () => pickSlot(slot, g.group_id)})) : h("span", {class: "mut"}, "none confirmed yet")));
   });
   const title = h("input", {type: "text", placeholder: "name this look", value: lookTitle, oninput: (e) => { lookTitle = e.target.value; }});
@@ -305,7 +305,7 @@ function preset(name) {
 }
 const afBody = (apply) => ({start: af.start, end: af.end, mode: af.mode, source: af.source, seed: af.seed, repeat_look_days: af.repeat_look_days,
   repeat_garment_days: af.repeat_garment_days, outerwear_every: af.outerwear_every, weekday_occasion: af.weekday_occasion,
-  weekend_occasion: af.weekend_occasion, pool: af.pool, apply: apply});
+  weekend_occasion: af.weekend_occasion, pool: af.pool, include_partial: af.includePartial, apply: apply});
 async function runAutofill(apply) {
   if (busy) return;
   if (!af.start || !af.end) { toast("choose a date range first", true); return; }
@@ -334,9 +334,9 @@ function afPanel() {
   const dsel = (key, opts) => h("select", {onchange: (e) => { af[key] = e.target.value; afResult = null; }}, opts.map(([v, t]) => h("option", {value: v, selected: af[key] === v}, t)));
   const occOpts = [["", "any"]].concat(S.occasions.map((o) => [o, o]));
   const presets = [["next7", "Next 7 days"], ["thisweek", "This week"], ["nextweek", "Next week"], ["thismonth", "This month"], ["nextmonth", "Next month"], ["restyear", "Rest of year"], ["year", "Next 12 months"]];
-  const cur = new Set(af.pool === null ? S.wardrobe.map((g) => g.group_id) : af.pool);
+  const cur = new Set(af.pool === null ? S.wardrobe.filter((g) => af.includePartial || !g.partial).map((g) => g.group_id) : af.pool);
   const toggle = (id) => { const s = new Set(cur); if (s.has(id)) s.delete(id); else s.add(id); af.pool = [...s]; afResult = null; render(); };
-  const chips = S.wardrobe.map((g) => h("img", {class: "thumb" + (cur.has(g.group_id) ? " on" : ""), src: "/files/" + g.display, title: g.classes.join(" / "), onclick: () => toggle(g.group_id)}));
+  const chips = S.wardrobe.map((g) => h("img", {class: "thumb" + (cur.has(g.group_id) ? " on" : "") + (g.partial ? " partial" : ""), src: "/files/" + g.display, title: g.classes.join(" / "), onclick: () => toggle(g.group_id)}));
   return h("div", {class: "card"}, h("b", {}, "Autofill the plan"),
     h("div", {class: "row"}, presets.map(([k, t]) => h("button", {class: "btn", onclick: () => preset(k)}, t))),
     h("div", {class: "row"}, "from ", h("input", {type: "date", value: af.start, onchange: (e) => { af.start = e.target.value; afResult = null; }}),
@@ -346,7 +346,7 @@ function afPanel() {
     h("div", {class: "row"}, "weekdays ", dsel("weekday_occasion", occOpts), " weekends ", dsel("weekend_occasion", occOpts),
       " | same look not within ", num("repeat_look_days"), " days | same garment not within ", num("repeat_garment_days"),
       " days | outerwear every ", num("outerwear_every"), " days (0 = never)"),
-    h("div", {class: "mut"}, "Garments used by autofill (click to include or exclude):"), h("div", {class: "row"}, chips),
+    h("div", {class: "mut"}, "Occasion tags only filter your saved looks; generated looks are labeled with the tag but chosen by the rotation rules, not by style."), h("label", {class: "mut"}, h("input", {type: "checkbox", checked: af.includePartial, onchange: (e) => { af.includePartial = e.target.checked; afResult = null; render(); }}), " include garments seen only while worn (dashed outline: may be cut off)"), h("div", {class: "mut"}, "Garments used by autofill (click to include or exclude):"), h("div", {class: "row"}, chips),
     h("div", {class: "row"}, h("button", {class: "btn", onclick: () => { af.pool = null; afResult = null; render(); }}, "all garments"),
       h("button", {class: "btn", onclick: () => runAutofill(false)}, "Preview"),
       h("button", {class: "btn", onclick: () => { af.seed += 1; runAutofill(false); }}, "Reshuffle"),

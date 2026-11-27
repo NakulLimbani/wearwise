@@ -1,3 +1,4 @@
+import json
 import sqlite3
 from collections import Counter
 
@@ -102,3 +103,28 @@ def test_autofill_preview_and_apply(tmp_path):
     assert app.autofill({**body, "apply": True})["filled"] == 0
     with pytest.raises(ValueError):
         app.autofill({**body, "mode": "everything"})
+
+def _named_batch(tmp_path):
+    (tmp_path / "cutouts").mkdir()
+    rows = [("C01_G01_worn_s1_001-i00", "tops"), ("C01_G01_flat_s1_001-i00", "tops"),
+            ("C01_G02_worn_s1_001-i00", "trousers")]
+    items = [{"item_id": i, "photo_id": i.rsplit("-", 1)[0], "garment_class": c, "score": 0.9,
+              "cutout": f"cutouts/{i}.png", "alternatives": [], "suggestions": []} for i, c in rows]
+    (tmp_path / "items.json").write_text(json.dumps(items))
+    return tmp_path
+
+
+def test_worn_only_garments_are_flagged_partial_and_left_out_of_autofill(tmp_path):
+    app = StudioApp(_named_batch(tmp_path))
+    for i in ("C01_G01_worn_s1_001-i00", "C01_G01_flat_s1_001-i00", "C01_G02_worn_s1_001-i00"):
+        app.store.review(i, "accept", None, True)
+    app.store.duplicate("C01_G01_worn_s1_001-i00", "C01_G01_flat_s1_001-i00", "same")
+    groups = {g["group_id"]: g for g in app.state()["wardrobe"]}
+    assert groups["C01_G01_flat_s1_001-i00"]["partial"] is False
+    assert groups["C01_G02_worn_s1_001-i00"]["partial"] is True
+    body = {"start": "2099-01-01", "end": "2099-01-01", "source": "generate",
+            "repeat_look_days": 0, "repeat_garment_days": 0}
+    assert app.autofill(body)["filled"] == 0
+    assert app.autofill({**body, "include_partial": True})["filled"] == 1
+    app.autofill({**body, "include_partial": True, "apply": True})
+    assert app.store.looks()[0]["title"] == "tops + trousers"
