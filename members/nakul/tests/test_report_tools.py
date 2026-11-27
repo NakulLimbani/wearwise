@@ -70,6 +70,27 @@ def test_sections_init_status_build(tmp_path):
     assert not problems and "owner:" not in text and "## Overview" in text
 
 
+def test_sections_build_can_filter_by_owner(tmp_path):
+    mod = _load("report_sections")
+    d = tmp_path / "s"
+    mod.init(d)
+    for sid, title, owner, *_ in mod.SECTIONS:
+        (d / f"{sid}.md").write_text(f"## {title}\n\nDrafted by {owner}.\n", encoding="utf-8")
+
+    team_text, team_problems = mod.build(d)
+    text, problems = mod.build(d, owner="Nakul")
+
+    assert not team_problems and "Drafted by Malhar." in team_text
+    assert not problems
+    assert "Drafted by Nakul." in text
+    assert "Drafted by Malhar." not in text
+    assert "TODO" not in text
+
+    out = tmp_path / "nakul.md"
+    assert mod.main(["build", "--dir", str(d), "--out", str(out), "--owner", "Nakul"]) == 0
+    assert "Drafted by Nakul." in out.read_text(encoding="utf-8")
+    assert "Drafted by Malhar." not in out.read_text(encoding="utf-8")
+
 def test_confusion_reports_wrong_class(tmp_path):
     mod = _load("confusion")
     p, res = _gt(tmp_path)
@@ -78,3 +99,40 @@ def test_confusion_reports_wrong_class(tmp_path):
     only_wrong = [r for r in res if r["score"] == 0.8]  # class b predicted on garment a's mask
     wrong = mod.confusion(p, only_wrong, thr=0.5)
     assert wrong["a"] == {"b": 1} and wrong["b"] == {"none": 1}
+
+def test_confusion_problems_flag_bad_row_sums(tmp_path):
+    mod = _load("build_numbers")
+    seg = dict(SEGJ)
+    seg["gt_instances_per_class"] = {"tops": 10, "knitwear": 5}
+    _write(tmp_path, "docs/experiments/nakul/rfdetr_scores_calibration.json", seg)
+    _write(tmp_path, "docs/experiments/nakul/rfdetr_confusion_calibration.json",
+           {"tops": {"tops": 8, "none": 2}, "knitwear": {"knitwear": 4, "tops": 2}})
+    data = mod.collect(tmp_path)
+    assert mod.confusion_problems(data) == ["confusion[calibration][knitwear]: row sums to 6, ground truth has 5"]
+    assert "PROBLEM" in mod.to_markdown(data)
+
+def test_studio_metrics_compute():
+    mod = _load("studio_metrics")
+
+    def ev(ts, item, dec):
+        return {"ts": ts, "kind": "review", "payload": {"item_id": item, "decision": dec}}
+
+    export = {"reviews": [{"item_id": "a", "decision": "accepted"}, {"item_id": "b", "decision": "rejected"},
+                          {"item_id": "c", "decision": "relabeled"}, {"item_id": "d", "decision": "accepted"}],
+              "duplicates": [{"decision": "same"}, {"decision": "different"}],
+              "events": [ev("2026-11-26T10:00:00+00:00", "a", "accepted"), ev("2026-11-26T10:00:10+00:00", "a", "accepted"),
+                         ev("2026-11-26T10:00:20+00:00", "b", "rejected"), ev("2026-11-26T10:00:30+00:00", "c", "relabeled"),
+                         ev("2026-11-26T10:05:30+00:00", "d", "accepted")]}
+    r = mod.compute(export)
+    assert r["items_decided"] == 4 and r["correction_rate"] == 0.5 and r["review_events_total"] == 5
+    assert r["median_seconds_between_decisions"] == 15.0 and r["gaps_used"] == 2
+
+
+def test_false_blur_summary():
+    mod = _load("garment_only_blur")
+    rows = [(100, 100, [(10, 10, 30, 30, 0.9)]), (100, 100, [(10, 10, 30, 30, 0.4), (50, 50, 60, 60, 0.95)]),
+            (100, 100, [])]
+    low, high = mod.summarize(rows, thresholds=(0.3, 0.5))
+    assert (low["photos_with_false_blur"], low["blurred_regions"]) == (2, 3)
+    assert (high["photos_with_false_blur"], high["blurred_regions"]) == (2, 2)
+    assert 0 < low["mean_blurred_area_share"] < 0.2
