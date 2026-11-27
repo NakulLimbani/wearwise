@@ -6,6 +6,7 @@ pauses longer than --idle seconds. Small samples: report counts next to every ra
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import sqlite3
 from collections import Counter
@@ -28,7 +29,7 @@ def compute(export: dict, idle_s: float = 60.0) -> dict:
         if p.get("decision") in ("accepted", "relabeled", "rejected") and p["item_id"] not in first:
             first[p["item_id"]] = datetime.fromisoformat(e["ts"])
     times = sorted(first.values())
-    active = [g for g in ((b - a).total_seconds() for a, b in zip(times, times[1:], strict=False)) if g <= idle_s]
+    active = [g for g in ((b - a).total_seconds() for a, b in itertools.pairwise(times)) if g <= idle_s]
     dups = Counter(d["decision"] for d in export.get("duplicates", []))
 
     def rate(k):

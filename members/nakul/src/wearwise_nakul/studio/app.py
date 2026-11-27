@@ -45,6 +45,12 @@ def load_engine(spec: str):
     return getattr(mod, func)
 
 
+def _is_partial(members: list[str]) -> bool:
+    """True when every known view of the garment is a worn photo (it may be cut off or occluded)."""
+    types = {t.group(1) for t in (re.search(r"_(flat|hanger|worn)_", m) for m in members) if t}
+    return bool(types) and not (types & {"flat", "hanger"})
+
+
 def display_cutout(members: list[str], by_id: dict) -> str:
     """The most complete-looking view of a garment: flat-lay, then hanger, then worn; ties by detector score."""
     def key(m):
@@ -85,7 +91,7 @@ class StudioApp:
         return [{"group_id": members[0], "members": members,
                  "classes": sorted({by_id[m]["final_class"] for m in members}),
                  "cutouts": [by_id[m]["cutout"] for m in members],
-                 "display": display_cutout(members, by_id)} for members in self.store.groups()]
+                 "display": display_cutout(members, by_id), "partial": _is_partial(members)} for members in self.store.groups()]
 
     def state(self) -> dict:
         items = self._items_view()
@@ -188,6 +194,7 @@ class StudioApp:
 
         rl, rg, oe = num("repeat_look_days", 4, 0, 30), num("repeat_garment_days", 2, 0, 14), num("outerwear_every", 0, 0, 14)
         seed = int(body.get("seed", 0))
+        include_partial = bool(body.get("include_partial"))
         items = self._items_view()
         wardrobe = self._wardrobe({i["item_id"]: i for i in items})
         by_group = {g["group_id"]: g for g in wardrobe}
@@ -214,7 +221,7 @@ class StudioApp:
                 look_uses.setdefault(tuple(sorted(gids)), []).append(o)
         pool_ids = body.get("pool")
         if pool_ids is None:
-            chosen_ids = set(by_group)
+            chosen_ids = {g["group_id"] for g in wardrobe if include_partial or not g["partial"]}
         else:
             chosen_ids = {m2g.get(p, p) for p in pool_ids}
         pool = [{"group_id": g["group_id"], "classes": g["classes"]} for g in wardrobe if g["group_id"] in chosen_ids]
@@ -246,7 +253,7 @@ class StudioApp:
                 if p.get("look_id") is not None:
                     entries.append({"day": p["day"], "look_id": p["look_id"]})
                 else:
-                    entries.append({"day": p["day"], "new_look": {"title": f"Auto {p['day']}",
+                    entries.append({"day": p["day"], "new_look": {"title": " + ".join(p["classes"]) or f"Auto {p['day']}",
                                                                   "item_ids": p["group_ids"],
                                                                   "occasion": p.get("occasion", "")}})
             self.store.apply_plan(entries)
