@@ -106,3 +106,29 @@
 |---|---|---|---|---|---|
 | 0.3 | 0.7231 | 0.9691 | 0.0196 | 0.2500 | 0.9897 |
 | 0.6 | 0.9750 | 0.8041 | 0.1373 | 0.0333 | 0.8247 |
+
+## Class confusion at score >= 0.3 (calibration; descriptive only)
+
+| GT class | n | dresses | jumpsuits | knitwear | none | outerwear | shorts | skirts | tops | trousers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tops | 216 | 5 | 0 | 4 | 37 | 9 | 0 | 0 | 161 | 0 |
+| knitwear | 72 | 1 | 0 | 29 | 3 | 9 | 0 | 2 | 28 | 0 |
+| outerwear | 135 | 4 | 0 | 1 | 25 | 93 | 0 | 3 | 9 | 0 |
+| trousers | 114 | 0 | 0 | 0 | 10 | 1 | 2 | 0 | 0 | 101 |
+| shorts | 60 | 0 | 0 | 0 | 7 | 0 | 49 | 4 | 0 | 0 |
+| skirts | 74 | 6 | 0 | 0 | 9 | 0 | 3 | 52 | 0 | 4 |
+| dresses | 123 | 86 | 5 | 0 | 8 | 2 | 1 | 8 | 12 | 1 |
+| jumpsuits | 32 | 7 | 12 | 0 | 1 | 0 | 3 | 0 | 1 | 8 |
+
+## Class confusion at score >= 0.3 (final_eval; descriptive only)
+
+| GT class | n | dresses | jumpsuits | knitwear | none | outerwear | shorts | skirts | tops | trousers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tops | 575 | 6 | 4 | 7 | 77 | 13 | 0 | 1 | 467 | 0 |
+| knitwear | 33 | 0 | 0 | 8 | 3 | 7 | 0 | 0 | 15 | 0 |
+| outerwear | 314 | 5 | 7 | 7 | 20 | 239 | 0 | 1 | 35 | 0 |
+| trousers | 314 | 0 | 6 | 0 | 22 | 0 | 0 | 16 | 0 | 270 |
+| shorts | 105 | 0 | 2 | 0 | 13 | 0 | 83 | 4 | 0 | 3 |
+| skirts | 161 | 17 | 1 | 0 | 7 | 1 | 9 | 120 | 0 | 6 |
+| dresses | 508 | 424 | 15 | 1 | 8 | 11 | 2 | 28 | 18 | 1 |
+| jumpsuits | 21 | 5 | 8 | 0 | 0 | 1 | 1 | 0 | 2 | 4 |

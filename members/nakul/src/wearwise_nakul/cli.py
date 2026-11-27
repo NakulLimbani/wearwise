@@ -387,6 +387,22 @@ def cmd_pipeline_run(args) -> int:
                         face_threshold=args.face_threshold, k=args.k, max_images=args.max_images,
                         device=args.device)
 
+def cmd_studio_serve(args) -> int:
+    from wearwise_nakul.studio.app import StudioApp, load_engine, make_server
+
+    engine = load_engine(args.outfit_engine) if args.outfit_engine else None
+    app = StudioApp(Path(args.batch), db_path=Path(args.db) if args.db else None,
+                    numbers_path=Path(args.numbers) if args.numbers else None, outfit_engine=engine)
+    srv = make_server(app, args.port)
+    print(f"WearWise Studio: http://127.0.0.1:{srv.server_address[1]}  (Ctrl+C to stop)")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+    return 0
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(prog="wearwise-nakul")
@@ -606,6 +622,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-images", type=int, default=None)
     p.add_argument("--device", default=None)
     p.set_defaults(fn=cmd_pipeline_run)
+
+    stu = top.add_parser("studio").add_subparsers(dest="cmd", required=True)
+    p = stu.add_parser("serve")
+    p.add_argument("--batch", required=True)
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--db", default=None)
+    p.add_argument("--numbers", default=None)
+    p.add_argument("--outfit-engine", default=None)
+    p.set_defaults(fn=cmd_studio_serve)
 
     args = ap.parse_args(argv)
     try:

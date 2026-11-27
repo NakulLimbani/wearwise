@@ -1,0 +1,42 @@
+[
+ {
+  "threshold": 0.3,
+  "photos": 180,
+  "photos_with_false_blur": 37,
+  "share_of_photos": 0.20555555555555555,
+  "blurred_regions": 70,
+  "mean_blurred_area_share": 0.03916879546957672
+ },
+ {
+  "threshold": 0.5,
+  "photos": 180,
+  "photos_with_false_blur": 13,
+  "share_of_photos": 0.07222222222222222,
+  "blurred_regions": 18,
+  "mean_blurred_area_share": 0.009072064112103175
+ },
+ {
+  "threshold": 0.6,
+  "photos": 180,
+  "photos_with_false_blur": 6,
+  "share_of_photos": 0.03333333333333333,
+  "blurred_regions": 9,
+  "mean_blurred_area_share": 0.00023349661044973544
+ },
+ {
+  "threshold": 0.8,
+  "photos": 180,
+  "photos_with_false_blur": 0,
+  "share_of_photos": 0.0,
+  "blurred_regions": 0,
+  "mean_blurred_area_share": 0.0
+ },
+ {
+  "threshold": 0.9,
+  "photos": 180,
+  "photos_with_false_blur": 0,
+  "share_of_photos": 0.0,
+  "blurred_regions": 0,
+  "mean_blurred_area_share": 0.0
+ }
+]

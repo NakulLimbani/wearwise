@@ -527,6 +527,136 @@
    }
   }
  },
+ "confusion": {
+  "calibration": {
+   "tops": {
+    "none": 37,
+    "tops": 161,
+    "knitwear": 4,
+    "dresses": 5,
+    "outerwear": 9
+   },
+   "knitwear": {
+    "none": 3,
+    "tops": 28,
+    "outerwear": 9,
+    "knitwear": 29,
+    "dresses": 1,
+    "skirts": 2
+   },
+   "outerwear": {
+    "tops": 9,
+    "none": 25,
+    "outerwear": 93,
+    "skirts": 3,
+    "dresses": 4,
+    "knitwear": 1
+   },
+   "trousers": {
+    "trousers": 101,
+    "none": 10,
+    "shorts": 2,
+    "outerwear": 1
+   },
+   "shorts": {
+    "shorts": 49,
+    "none": 7,
+    "skirts": 4
+   },
+   "skirts": {
+    "dresses": 6,
+    "skirts": 52,
+    "trousers": 4,
+    "none": 9,
+    "shorts": 3
+   },
+   "dresses": {
+    "dresses": 86,
+    "jumpsuits": 5,
+    "tops": 12,
+    "none": 8,
+    "outerwear": 2,
+    "skirts": 8,
+    "trousers": 1,
+    "shorts": 1
+   },
+   "jumpsuits": {
+    "trousers": 8,
+    "shorts": 3,
+    "dresses": 7,
+    "jumpsuits": 12,
+    "none": 1,
+    "tops": 1
+   }
+  },
+  "final_eval": {
+   "tops": {
+    "tops": 467,
+    "outerwear": 13,
+    "none": 77,
+    "dresses": 6,
+    "knitwear": 7,
+    "jumpsuits": 4,
+    "skirts": 1
+   },
+   "knitwear": {
+    "knitwear": 8,
+    "none": 3,
+    "outerwear": 7,
+    "tops": 15
+   },
+   "outerwear": {
+    "outerwear": 239,
+    "tops": 35,
+    "jumpsuits": 7,
+    "none": 20,
+    "skirts": 1,
+    "knitwear": 7,
+    "dresses": 5
+   },
+   "trousers": {
+    "trousers": 270,
+    "none": 22,
+    "skirts": 16,
+    "jumpsuits": 6
+   },
+   "shorts": {
+    "shorts": 83,
+    "trousers": 3,
+    "none": 13,
+    "skirts": 4,
+    "jumpsuits": 2
+   },
+   "skirts": {
+    "skirts": 120,
+    "jumpsuits": 1,
+    "dresses": 17,
+    "none": 7,
+    "shorts": 9,
+    "trousers": 6,
+    "outerwear": 1
+   },
+   "dresses": {
+    "dresses": 424,
+    "jumpsuits": 15,
+    "tops": 18,
+    "skirts": 28,
+    "outerwear": 11,
+    "shorts": 2,
+    "none": 8,
+    "knitwear": 1,
+    "trousers": 1
+   },
+   "jumpsuits": {
+    "jumpsuits": 8,
+    "dresses": 5,
+    "outerwear": 1,
+    "trousers": 4,
+    "tops": 2,
+    "shorts": 1
+   }
+  }
+ },
  "malhar_scores_found": {
   "docs/experiments/malhar/yolo26n_seg_384_e60_s0/scores_calibration.json": {
    "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/calibration.coco.json",
