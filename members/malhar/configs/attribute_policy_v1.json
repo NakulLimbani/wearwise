@@ -1,0 +1,373 @@
+{
+  "version": "attribute_policy_v1",
+  "frozen_before": "any attribute model training and any dev/calibration attribute metric",
+  "statistics": "train split only (data_manifests/fashionpedia-v1/canonical/train.coco.json)",
+  "applicability_threshold": 0.05,
+  "train_garments_per_class": {
+    "jumpsuits": 187,
+    "dresses": 979,
+    "tops": 1709,
+    "skirts": 475,
+    "outerwear": 760,
+    "trousers": 794,
+    "shorts": 324,
+    "knitwear": 278
+  },
+  "label_rule": {
+    "applicable_present": "positive (1)",
+    "applicable_absent": "negative (0), but Fashionpedia labels are not exhaustive: some negatives are missing labels",
+    "not_applicable": "masked out of the loss; predicted as UNKNOWN (never ABSENT)"
+  },
+  "crop_spec": {
+    "source": "garment mask (ground truth for training; predicted mask for deployment crops)",
+    "box": "tight bounding box of the mask",
+    "outside_mask": "neutral grey (128, 128, 128)",
+    "padding": "pad to a square, centred, with the same grey",
+    "size": "224 x 224, bilinear resize"
+  },
+  "predicted_crops": {
+    "filter": "score >= 0.3",
+    "match": "mask IoU >= 0.5 to a GT garment; ONE crop per GT garment (highest IoU)",
+    "labels": "attribute labels of the matched GT garment",
+    "support": "reported as distinct garments",
+    "rows_with_equal_prominence": [
+      "oracle class applicability (GT class)",
+      "predicted class applicability (deployment)"
+    ]
+  },
+  "calibration": "cross-fitting inside the calibration split, 5 folds by image; no calibrated metric on the images used to fit",
+  "final_eval": "used once, after the Dec 3 freeze",
+  "evaluation": {
+    "data_roles": {
+      "train": "model fitting",
+      "dev": "hyper-parameters only (learning rate, epochs, fine-tuning depth)",
+      "calibration": "headline metrics, cross-fitted: calibrate on 4 folds, evaluate on the held-out fold (5 folds by image)",
+      "final_eval": "one run after the freeze"
+    },
+    "min_support": {
+      "n": 20,
+      "rule": "an (attribute, class) cell is reported only if it has at least 20 distinct test garments with the attribute present AND at least 20 with it absent (applicable cells only); the pooled per-attribute row follows the same rule; otherwise the cell is labelled 'insufficient support' and only its counts are printed"
+    },
+    "unknown_scoring": {
+      "rule": "UNKNOWN pairs are excluded from precision, recall, F1 and AP and reported as a separate coverage number (share of garment-attribute pairs with a non-UNKNOWN output); in the predicted-class row also report how many pairs that are applicable under the GT class became UNKNOWN because the predicted class was wrong"
+    },
+    "headline_threshold": "5% (sensitivity checks at 2% and 10% are reported separately and never replace the headline)"
+  },
+  "freeze": {
+    "policy_commit": "a0f7097",
+    "amendments": [
+      {
+        "added": [
+          "evaluation.data_roles",
+          "evaluation.min_support",
+          "evaluation.unknown_scoring"
+        ],
+        "reason": "review comments on the pull request, made before any attribute model was trained or any attribute metric computed"
+      }
+    ]
+  },
+  "attributes": [
+    {
+      "id": 146,
+      "name": "above-the-hip (length)",
+      "output_index": 0,
+      "share_of_class_train": {
+        "tops": 0.6121,
+        "knitwear": 0.2842,
+        "outerwear": 0.3132,
+        "trousers": 0.0,
+        "shorts": 0.0,
+        "skirts": 0.0,
+        "dresses": 0.0,
+        "jumpsuits": 0.0
+      },
+      "applicable_classes": [
+        "tops",
+        "knitwear",
+        "outerwear"
+      ]
+    },
+    {
+      "id": 147,
+      "name": "hip (length)",
+      "output_index": 1,
+      "share_of_class_train": {
+        "tops": 0.2054,
+        "knitwear": 0.4604,
+        "outerwear": 0.3368,
+        "trousers": 0.0,
+        "shorts": 0.0,
+        "skirts": 0.0,
+        "dresses": 0.002,
+        "jumpsuits": 0.0053
+      },
+      "applicable_classes": [
+        "tops",
+        "knitwear",
+        "outerwear"
+      ]
+    },
+    {
+      "id": 149,
+      "name": "mini (length)",
+      "output_index": 2,
+      "share_of_class_train": {
+        "tops": 0.0135,
+        "knitwear": 0.0935,
+        "outerwear": 0.1039,
+        "trousers": 0.0013,
+        "shorts": 0.534,
+        "skirts": 0.3158,
+        "dresses": 0.2421,
+        "jumpsuits": 0.2246
+      },
+      "applicable_classes": [
+        "knitwear",
+        "outerwear",
+        "shorts",
+        "skirts",
+        "dresses",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 225,
+      "name": "single breasted",
+      "output_index": 3,
+      "share_of_class_train": {
+        "tops": 0.2329,
+        "knitwear": 0.2518,
+        "outerwear": 0.4421,
+        "trousers": 0.0025,
+        "shorts": 0.0,
+        "skirts": 0.0189,
+        "dresses": 0.0358,
+        "jumpsuits": 0.1604
+      },
+      "applicable_classes": [
+        "tops",
+        "knitwear",
+        "outerwear",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 230,
+      "name": "fly (opening)",
+      "output_index": 4,
+      "share_of_class_train": {
+        "tops": 0.0,
+        "knitwear": 0.0,
+        "outerwear": 0.0,
+        "trousers": 0.5945,
+        "shorts": 0.5062,
+        "skirts": 0.0211,
+        "dresses": 0.0,
+        "jumpsuits": 0.0267
+      },
+      "applicable_classes": [
+        "trousers",
+        "shorts"
+      ]
+    },
+    {
+      "id": 136,
+      "name": "regular (fit)",
+      "output_index": 5,
+      "share_of_class_train": {
+        "tops": 0.4857,
+        "knitwear": 0.3453,
+        "outerwear": 0.4776,
+        "trousers": 0.4509,
+        "shorts": 0.4506,
+        "skirts": 0.0,
+        "dresses": 0.0,
+        "jumpsuits": 0.2888
+      },
+      "applicable_classes": [
+        "tops",
+        "knitwear",
+        "outerwear",
+        "trousers",
+        "shorts",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 135,
+      "name": "tight (fit)",
+      "output_index": 6,
+      "share_of_class_train": {
+        "tops": 0.2978,
+        "knitwear": 0.1439,
+        "outerwear": 0.1763,
+        "trousers": 0.2531,
+        "shorts": 0.3333,
+        "skirts": 0.0,
+        "dresses": 0.0,
+        "jumpsuits": 0.123
+      },
+      "applicable_classes": [
+        "tops",
+        "knitwear",
+        "outerwear",
+        "trousers",
+        "shorts",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 128,
+      "name": "straight",
+      "output_index": 7,
+      "share_of_class_train": {
+        "tops": 0.0,
+        "knitwear": 0.0,
+        "outerwear": 0.0013,
+        "trousers": 0.2317,
+        "shorts": 0.0,
+        "skirts": 0.2316,
+        "dresses": 0.1604,
+        "jumpsuits": 0.0749
+      },
+      "applicable_classes": [
+        "trousers",
+        "skirts",
+        "dresses",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 301,
+      "name": "printed",
+      "output_index": 8,
+      "share_of_class_train": {
+        "tops": 0.1872,
+        "knitwear": 0.0791,
+        "outerwear": 0.0658,
+        "trousers": 0.0239,
+        "shorts": 0.0525,
+        "skirts": 0.1137,
+        "dresses": 0.094,
+        "jumpsuits": 0.1016
+      },
+      "applicable_classes": [
+        "tops",
+        "knitwear",
+        "outerwear",
+        "shorts",
+        "skirts",
+        "dresses",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 317,
+      "name": "plain (pattern)",
+      "output_index": 9,
+      "share_of_class_train": {
+        "tops": 0.7127,
+        "knitwear": 0.6835,
+        "outerwear": 0.8566,
+        "trousers": 0.9257,
+        "shorts": 0.8549,
+        "skirts": 0.6674,
+        "dresses": 0.6956,
+        "jumpsuits": 0.6417
+      },
+      "applicable_classes": [
+        "tops",
+        "knitwear",
+        "outerwear",
+        "trousers",
+        "shorts",
+        "skirts",
+        "dresses",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 325,
+      "name": "floral",
+      "output_index": 10,
+      "share_of_class_train": {
+        "tops": 0.0357,
+        "knitwear": 0.0144,
+        "outerwear": 0.0237,
+        "trousers": 0.0126,
+        "shorts": 0.0278,
+        "skirts": 0.0674,
+        "dresses": 0.093,
+        "jumpsuits": 0.123
+      },
+      "applicable_classes": [
+        "skirts",
+        "dresses",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 328,
+      "name": "stripe",
+      "output_index": 11,
+      "share_of_class_train": {
+        "tops": 0.0509,
+        "knitwear": 0.0899,
+        "outerwear": 0.0316,
+        "trousers": 0.0126,
+        "shorts": 0.0093,
+        "skirts": 0.0379,
+        "dresses": 0.0419,
+        "jumpsuits": 0.0588
+      },
+      "applicable_classes": [
+        "tops",
+        "knitwear",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 141,
+      "name": "high waist",
+      "output_index": 12,
+      "share_of_class_train": {
+        "tops": 0.0965,
+        "knitwear": 0.0216,
+        "outerwear": 0.0355,
+        "trousers": 0.0605,
+        "shorts": 0.0586,
+        "skirts": 0.2737,
+        "dresses": 0.3422,
+        "jumpsuits": 0.4011
+      },
+      "applicable_classes": [
+        "tops",
+        "trousers",
+        "shorts",
+        "skirts",
+        "dresses",
+        "jumpsuits"
+      ]
+    },
+    {
+      "id": 143,
+      "name": "low waist",
+      "output_index": 13,
+      "share_of_class_train": {
+        "tops": 0.0,
+        "knitwear": 0.0,
+        "outerwear": 0.0,
+        "trousers": 0.1965,
+        "shorts": 0.2994,
+        "skirts": 0.0737,
+        "dresses": 0.0092,
+        "jumpsuits": 0.0321
+      },
+      "applicable_classes": [
+        "trousers",
+        "shorts",
+        "skirts"
+      ]
+    }
+  ]
+}
