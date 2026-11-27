@@ -106,3 +106,60 @@ def test_outfit_engine_output_is_validated(tmp_path):
     app.store.review("p1-i00", "accept", None, True)
     out = app.outfits()
     assert out["status"] == "available" and len(out["outfits"]) == 1 and out["dropped_invalid"] == 1
+
+def test_review_and_duplicate_are_idempotent(tmp_path):
+    s = Store(tmp_path / "s.db", CLASSES, {i["item_id"]: i for i in _items()})
+    s.review("p1-i00", "accept", None, True)
+    assert s.review("p1-i00", "accept", None, True)["noop"] is True
+    s.review("p2-i00", "accept", None, True)
+    s.duplicate("p1-i00", "p2-i00", "same")
+    assert s.duplicate("p1-i00", "p2-i00", "same")["noop"] is True
+    assert s.review("p3-i00", "reset")["noop"] is True
+    assert len(s.events()) == 3
+
+
+def test_look_problems():
+    from wearwise_nakul.studio.app import look_problems
+
+    assert look_problems([["tops"], ["trousers"]]) == []
+    assert look_problems([["dresses"], ["outerwear"]]) == []
+    assert look_problems([["knitwear"], ["skirts"], ["outerwear"]]) == []
+    assert "more than one top" in look_problems([["tops"], ["knitwear"], ["trousers"]])[0]
+    assert look_problems([["dresses"], ["tops"]])
+    assert look_problems([["tops"]])
+
+
+def test_plan_and_worn_rules(tmp_path):
+    s = Store(tmp_path / "s.db", CLASSES, {i["item_id"]: i for i in _items()})
+    lid = s.add_look("Casual", ["p1-i00", "p1-i01"])["look_id"]
+    assert s.looks()[0]["item_ids"] == ["p1-i00", "p1-i01"]
+    with pytest.raises(ValueError):
+        s.set_plan("26-11-2026", lid)
+    with pytest.raises(KeyError):
+        s.set_plan("2026-11-27", 999)
+    s.set_plan("2026-11-27", lid)
+    assert s.plan() == {"2026-11-27": {"look_id": lid, "note": ""}}
+    with pytest.raises(ValueError):
+        s.log_worn("2099-01-01", lid)
+    s.log_worn("2026-11-20", lid)
+    assert s.worn()[0]["day"] == "2026-11-20"
+    s.delete_look(lid)
+    assert s.plan() == {} and s.looks() == []
+
+
+def test_save_look_validates_against_the_wardrobe(tmp_path):
+    _batch(tmp_path)
+    app = StudioApp(tmp_path)
+    for i in ("p1-i00", "p1-i01", "p2-i00"):
+        app.store.review(i, "accept", None, True)
+    with pytest.raises(Conflict):
+        app.save_look("x", ["p1-i00", "p3-i00"])
+    with pytest.raises(ValueError, match="more than one top"):
+        app.save_look("x", ["p1-i00", "p2-i00", "p1-i01"])
+    with pytest.raises(ValueError, match="needs"):
+        app.save_look("x", ["p1-i00"])
+    assert app.save_look("  ", ["p1-i00", "p1-i01"])["look_id"] == 1
+    st = app.state()
+    assert st["looks"][0]["title"] == "Untitled look" and st["looks"][0]["valid"] is True
+    app.store.review("p1-i01", "reject")
+    assert app.state()["looks"][0]["valid"] is False
