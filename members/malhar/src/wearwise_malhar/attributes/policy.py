@@ -12,6 +12,8 @@ CONFIG = REPO / "members" / "malhar" / "configs"
 OUT = CONFIG / "attribute_policy_v1.json"
 CLASSES = ["tops", "knitwear", "outerwear", "trousers", "shorts", "skirts", "dresses", "jumpsuits"]
 THRESHOLD = 0.05      # an attribute applies to a class if >= 5% of that class's TRAIN garments carry it
+FREEZE_COMMIT = "a0f7097"   # first commit of attribute_policy_v1.json; the amendments below came before any metric
+MIN_SUPPORT = 20
 
 
 def build():
@@ -53,6 +55,33 @@ def build():
         },
         "calibration": "cross-fitting inside the calibration split, 5 folds by image; no calibrated metric on the images used to fit",
         "final_eval": "used once, after the Dec 3 freeze",
+        "evaluation": {
+            "data_roles": {
+                "train": "model fitting",
+                "dev": "hyper-parameters only (learning rate, epochs, fine-tuning depth)",
+                "calibration": "headline metrics, cross-fitted: calibrate on 4 folds, evaluate on the held-out fold (5 folds by image)",
+                "final_eval": "one run after the freeze",
+            },
+            "min_support": {
+                "n": MIN_SUPPORT,
+                "rule": "an (attribute, class) cell is reported only if it has at least 20 distinct test garments with the "
+                        "attribute present AND at least 20 with it absent (applicable cells only); the pooled per-attribute row "
+                        "follows the same rule; otherwise the cell is labelled 'insufficient support' and only its counts are printed",
+            },
+            "unknown_scoring": {
+                "rule": "UNKNOWN pairs are excluded from precision, recall, F1 and AP and reported as a separate coverage number "
+                        "(share of garment-attribute pairs with a non-UNKNOWN output); in the predicted-class row also report how many "
+                        "pairs that are applicable under the GT class became UNKNOWN because the predicted class was wrong",
+            },
+            "headline_threshold": "5% (sensitivity checks at 2% and 10% are reported separately and never replace the headline)",
+        },
+        "freeze": {
+            "policy_commit": FREEZE_COMMIT,
+            "amendments": [{
+                "added": ["evaluation.data_roles", "evaluation.min_support", "evaluation.unknown_scoring"],
+                "reason": "review comments on the pull request, made before any attribute model was trained or any attribute metric computed",
+            }],
+        },
         "attributes": rows,
     }
 
