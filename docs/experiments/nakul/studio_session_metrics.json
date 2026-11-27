@@ -1,0 +1,14 @@
+{
+ "items_decided": 52,
+ "accepted_as_proposed": 49,
+ "relabeled": 1,
+ "rejected": 2,
+ "correction_rate": 0.057692307692307696,
+ "relabel_rate": 0.019230769230769232,
+ "reject_rate": 0.038461538461538464,
+ "duplicate_same": 12,
+ "duplicate_different": 6,
+ "review_events_total": 56,
+ "median_seconds_between_decisions": 3.0,
+ "gaps_used": 50
+}

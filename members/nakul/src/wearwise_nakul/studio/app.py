@@ -39,6 +39,24 @@ def load_engine(spec: str):
         mod = importlib.import_module(target)
     return getattr(mod, func)
 
+SLOT_OF = {"tops": "top", "knitwear": "top", "outerwear": "outer", "trousers": "bottom", "shorts": "bottom",
+           "skirts": "bottom", "dresses": "full", "jumpsuits": "full"}
+
+def look_problems(classes: list[list[str]]) -> list[str]:
+    """Structural rules for a look. classes: for each chosen garment, the list of its classes."""
+    slots = []
+    for cs in classes:
+        slot = SLOT_OF.get(cs[0]) if cs else None
+        if slot is None:
+            return ["unknown garment class"]
+        slots.append(slot)
+    problems = [f"more than one {s}" for s in sorted(set(slots)) if slots.count(s) > 1]
+    present = set(slots)
+    if "full" in present and ({"top", "bottom"} & present):
+        problems.append("a dress or jumpsuit cannot be combined with a separate top or bottom")
+    if not ("full" in present or {"top", "bottom"} <= present):
+        problems.append("a look needs a dress/jumpsuit or a top and a bottom")
+    return problems
 
 class StudioApp:
     def __init__(self, batch_dir, *, db_path=None, numbers_path=None, outfit_engine=None) -> None:
@@ -88,11 +106,16 @@ class StudioApp:
                 suggestions.append({"pair_id": pid, "a": i["item_id"], "b": j, "similarity": s["similarity"],
                                     "status": dups.get(pid)})
         suggestions.sort(key=lambda s: -s["similarity"])
-        wardrobe = []
-        for members in self.store.groups():
-            wardrobe.append({"group_id": members[0], "members": members,
-                             "classes": sorted({by_id[m]["final_class"] for m in members}),
-                             "cutouts": [by_id[m]["cutout"] for m in members]})
+        wardrobe = self._wardrobe(by_id)
+        by_group = {g["group_id"]: g for g in wardrobe}
+        m2g = {m: g["group_id"] for g in wardrobe for m in g["members"]}
+        looks = []
+        for lk in self.store.looks():
+            gids = [m2g.get(r) for r in lk["item_ids"]]
+            ok = all(gids) and len(set(gids)) == len(gids)
+            looks.append({"look_id": lk["look_id"], "title": lk["title"], "created_utc": lk["created_utc"],
+                          "valid": bool(ok), "group_ids": [g for g in gids if g],
+                          "cutouts": [by_group[g]["cutouts"][0] for g in gids if g]})
         stats = {
             "pending": sum(1 for i in items if i["decision"] == "pending"),
             "accepted": len(accepted),
@@ -107,7 +130,7 @@ class StudioApp:
             "faces_blurred": sum(int(p.get("faces_redacted") or 0) for p in self.photos),
         }
         return {"batch": self.batch.name, "photos": self.photos, "items": items, "classes": self.classes,
-                "suggestions": suggestions, "wardrobe": wardrobe, "stats": stats,
+                "suggestions": suggestions, "wardrobe": wardrobe, "stats": stats, "looks": looks, "plan": self.store.plan(), "worn": self.store.worn(200),
                 "evidence": self.evidence(), "events": self.store.events(40)}
 
     def evidence(self) -> list[dict]:
@@ -176,6 +199,28 @@ class StudioApp:
                 dropped += 1
         return {"status": "available", "outfits": valid, "dropped_invalid": dropped, "wardrobe_size": len(wardrobe)}
 
+    def _wardrobe(self, by_id: dict) -> list[dict]:
+        return [{"group_id": members[0], "members": members,
+                 "classes": sorted({by_id[m]["final_class"] for m in members}),
+                 "cutouts": [by_id[m]["cutout"] for m in members]} for members in self.store.groups()]
+
+    def save_look(self, title, item_ids) -> dict:
+        items = self._items_view()
+        wardrobe = self._wardrobe({i["item_id"]: i for i in items})
+        member_to_group = {m: g for g in wardrobe for m in g["members"]}
+        chosen: list[dict] = []
+        for ref in item_ids or []:
+            g = member_to_group.get(ref)
+            if g is None:
+                raise Conflict(f"{ref!r} is not a confirmed wardrobe garment")
+            if all(g["group_id"] != c["group_id"] for c in chosen):
+                chosen.append(g)
+        problems = look_problems([g["classes"] for g in chosen])
+        if problems:
+            raise ValueError("; ".join(problems))
+        name = (str(title or "").strip() or "Untitled look")[:60]
+        return self.store.add_look(name, [g["group_id"] for g in chosen])
+
 
 def make_handler(app: StudioApp):
     class Handler(BaseHTTPRequestHandler):
@@ -238,13 +283,22 @@ def make_handler(app: StudioApp):
                                            bool(body.get("ownership_confirmed")))
                 elif path == "/api/duplicate":
                     out = app.store.duplicate(body.get("item_a"), body.get("item_b"), body.get("decision"))
+                elif path == "/api/look":
+                    if body.get("action") == "delete":
+                        out = app.store.delete_look(int(body.get("look_id")))
+                    else:
+                        out = app.save_look(body.get("title"), body.get("item_ids"))
+                elif path == "/api/plan":
+                    out = app.store.set_plan(body.get("day"), body.get("look_id"), body.get("note", ""))
+                elif path == "/api/worn":
+                    out = app.store.log_worn(body.get("day"), body.get("look_id"))
                 else:
                     return self._json(404, {"error": "not found"})
             except KeyError as exc:
                 return self._json(404, {"error": str(exc.args[0])})
             except Conflict as exc:
                 return self._json(409, {"error": str(exc)})
-            except ValueError as exc:
+            except (ValueError, TypeError) as exc:
                 return self._json(400, {"error": str(exc)})
             self._json(200, {"ok": True, "result": out})
 
