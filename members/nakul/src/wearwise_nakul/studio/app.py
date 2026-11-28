@@ -304,14 +304,14 @@ class StudioApp:
         except (KeyError, TypeError, ValueError):
             pass
         try:
-            f = _dig(d, "face_audit_assisted_reference")
-            row = next((x for x in f["rows"] if abs(x["threshold"] - 0.3) < 1e-9), None) if f else None
+            f = _dig(d, "face_audit_adjudicated_reference") or _dig(d, "face_audit_assisted_reference")
+            row = next((x for x in f["rows"] if abs(x["threshold"] - 0.5) < 1e-9), None) if f else None
             if row:
-                out.append({"title": "Face blurring (detector threshold 0.3)",
+                out.append({"title": "Face blurring (detector threshold 0.5)",
                             "value": f"{row['recall']:.3f} of faces found | {row['image_leak_rate']:.3f} of photos "
                                      f"leak a face | {row['false_redaction_image_rate']:.3f} get a false blur",
                             "note": f"{f['n_faces']} faces in {f['n_images']} public images; reference boxes were "
-                                    "detector-assisted (an upper bound)"})
+                                    "adjudicated by two raters (uncertain boxes excluded)"})
         except (KeyError, TypeError, ValueError, StopIteration):
             pass
         return out
