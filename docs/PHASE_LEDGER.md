@@ -5,7 +5,7 @@
 | 1 Foundation, contracts, Fashionpedia prep | code delivered | **not executed** |
 | 2 RF-DETR-Seg gate/training/eval | final_eval complete once; scores recorded below | verified |
 | 3 Retrieval + personal data tools | experiments and demo pipeline complete | verified |
-| 4 YuNet audit | assisted-reference scores complete; independent audit pending | verified (assisted only) |
+| 4 YuNet audit | independent audit scored; fallback threshold 0.05 recorded below | verified |
 | 5 Backend/worker/storage | pending | - |
 | 6 Notebooks/report scaffold | report draft regenerated and executed; final team review pending | verified (draft) |
 
@@ -35,6 +35,11 @@ Expected-vs-observed rule: this file never contains numbers that you did not obs
 - 354 reviewed photos / 90 garments / 10 contributors, frozen DINOv2-S/14 all->all R@1 [95% garment-cluster CI]: raw 0.370 [0.305, 0.434]; masked-neutral 0.636 [0.575, 0.692]; masked-mean 0.630 [0.573, 0.685]. mAP 0.203 / 0.373 / 0.373.
 - Label ceiling (calibration): overall 0.7529, outerwear 0.4107, knitwear 0.5763 (YOLO 0.403/0.172/0.230; RF-DETR 0.610/0.541/0.476).
 - YuNet 2026may (OpenCV 5.0.0.93), 60 public images / 97 faces: thr 0.6 recall 0.804, image leak 0.137; thr 0.3 recall 0.969, coverage 0.990, image leak 0.020, false-blur images 0.250. p50 28.9 ms / p95 43.5 ms (60 imgs, 4 threads).
+
+## Independent YuNet face audit (observed by Nakul, 2026-11-27)
+- Malhar's blind annotations re-keyed to the shared reference: 60 images, 55 faces (44 images with faces); no reference images missing. `uncertain.txt` is empty, so the certain subset is unchanged at 60 images.
+- No tested threshold (0.05–0.8) met the fixed image-leak ceiling of 0.05. Per the pre-set fallback, threshold 0.05 is selected; at that value precision was 0.031, recall 0.800, image-miss rate 0.227, false-redaction image rate 0.967, coverage recall 0.836, and image-leak rate 0.182.
+- The fallback does not meet the privacy target and has severe garment-only false blurring: at 0.05, 176/180 photos had false detections, with 4,738 regions and mean blurred-area share 0.712. The CLI and demo defaults follow the specified fallback, but 0.05 must not be presented as meeting the 5% leakage criterion.
 
 ## Calibration operating points and YOLO re-scores (observed by Nakul, 2026-11-25)
 
