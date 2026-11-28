@@ -70,6 +70,9 @@ def collect(root) -> dict:
         "yunet_latency": _read(root, f"{EXP}/yunet_latency.json"),
         "label_ceiling_calibration": _read(root, f"{EXP}/label_ceiling_calibration_summary.json"),
         "confusion": {k: _read(root, f"{EXP}/rfdetr_confusion_{k}.json") for k in ("calibration", "final_eval")},
+        "face_audit_blind_reference": _faces(_read(root, f"{EXP}/yunet_scores_blind.json"), (0.05, 0.3, 0.5, 0.8)),
+        "face_audit_adjudicated_reference": _faces(_read(root, f"{EXP}/yunet_scores_adjudicated.json"), (0.05, 0.3, 0.5, 0.8, 0.9)),
+        "garment_only_blur": _read(root, f"{EXP}/garment_only_blur.json"),
     }
     found = {}
     base = root / "docs/experiments/malhar"
@@ -172,6 +175,24 @@ def to_markdown(d: dict) -> str:
             L.append(f"| {r['threshold']} | {_f(r['precision'])} | {_f(r['recall'])} | {_f(r['image_leak_rate'])} | "
                      f"{_f(r['false_redaction_image_rate'])} | {_f(r['coverage_recall'])} |")
 
+    for key, title in (("face_audit_blind_reference", "independent blind reference"),
+                       ("face_audit_adjudicated_reference", "adjudicated reference, disagreements resolved")):
+        fb = d.get(key)
+        if not fb:
+            continue
+        L += ["", f"## Face audit ({title})", "", f"{fb['n_images']} images, {fb['n_faces']} faces {fb['faces_by_size']}", "",
+              "| threshold | precision | recall | image leak | false-blur images | coverage recall |",
+              "|---|---|---|---|---|---|"]
+        for r in fb["rows"]:
+            L.append(f"| {r['threshold']} | {_f(r['precision'])} | {_f(r['recall'])} | {_f(r['image_leak_rate'])} | "
+                     f"{_f(r['false_redaction_image_rate'])} | {_f(r['coverage_recall'])} |")
+    gb = d.get("garment_only_blur")
+    if gb:
+        L += ["", "## False blurs on garment-only photos (flat and hanger; no person assumed)", "",
+              "| threshold | photos | with a false blur | share | regions | mean blurred area |", "|---|---|---|---|---|---|"]
+        for r in gb:
+            L.append(f"| {r['threshold']} | {r['photos']} | {r['photos_with_false_blur']} | {_f(r['share_of_photos'])} | "
+                     f"{r['blurred_regions']} | {_f(r['mean_blurred_area_share'])} |")
     for split, table in (d.get("confusion") or {}).items():
         if table:
             L += _confusion_md(split, table)

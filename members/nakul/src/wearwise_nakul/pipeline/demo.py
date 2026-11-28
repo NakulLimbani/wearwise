@@ -91,7 +91,7 @@ def render_index(photo_log: list[dict], items: list[dict]) -> str:
 
 def run_pipeline(*, images_dir: Path, out_dir: Path, checkpoint: Path, yunet_model: Path,
                  encoder_name: str = "dinov2_vits14", score_threshold: float = 0.3, alt_threshold: float = 0.1,
-                 dedupe_iou: float = 0.9, face_threshold: float = 0.3, k: int = 3, max_images: int | None = None,
+                 dedupe_iou: float = 0.9, face_threshold: float = 0.5, k: int = 3, max_images: int | None = None,
                  device: str | None = None) -> int:
     t_start = time.perf_counter()
     det = YuNetDetector(yunet_model, score_threshold=face_threshold)
