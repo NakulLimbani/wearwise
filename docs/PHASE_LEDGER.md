@@ -5,7 +5,7 @@
 | 1 Foundation, contracts, Fashionpedia prep | code delivered | **not executed** |
 | 2 RF-DETR-Seg gate/training/eval | final_eval complete once; scores recorded below | verified |
 | 3 Retrieval + personal data tools | experiments and demo pipeline complete | verified |
-| 4 YuNet audit | assisted-reference scores complete; independent audit pending | verified (assisted only) |
+| 4 YuNet audit | independent audit scored; fallback threshold 0.05 recorded below | verified |
 | 5 Backend/worker/storage | pending | - |
 | 6 Notebooks/report scaffold | report draft regenerated and executed; final team review pending | verified (draft) |
 
@@ -35,6 +35,11 @@ Expected-vs-observed rule: this file never contains numbers that you did not obs
 - 354 reviewed photos / 90 garments / 10 contributors, frozen DINOv2-S/14 all->all R@1 [95% garment-cluster CI]: raw 0.370 [0.305, 0.434]; masked-neutral 0.636 [0.575, 0.692]; masked-mean 0.630 [0.573, 0.685]. mAP 0.203 / 0.373 / 0.373.
 - Label ceiling (calibration): overall 0.7529, outerwear 0.4107, knitwear 0.5763 (YOLO 0.403/0.172/0.230; RF-DETR 0.610/0.541/0.476).
 - YuNet 2026may (OpenCV 5.0.0.93), 60 public images / 97 faces: thr 0.6 recall 0.804, image leak 0.137; thr 0.3 recall 0.969, coverage 0.990, image leak 0.020, false-blur images 0.250. p50 28.9 ms / p95 43.5 ms (60 imgs, 4 threads).
+
+## Independent YuNet face audit (observed by Nakul, 2026-11-27)
+- Malhar's blind annotations re-keyed to the shared reference: 60 images, 55 faces (44 images with faces); no reference images missing. `uncertain.txt` is empty, so the certain subset is unchanged at 60 images.
+- No tested threshold (0.05–0.8) met the fixed image-leak ceiling of 0.05. Per the pre-set fallback, threshold 0.05 is selected; at that value precision was 0.031, recall 0.800, image-miss rate 0.227, false-redaction image rate 0.967, coverage recall 0.836, and image-leak rate 0.182.
+- The fallback does not meet the privacy target and has severe garment-only false blurring: at 0.05, 176/180 photos had false detections, with 4,738 regions and mean blurred-area share 0.712. The CLI and demo defaults follow the specified fallback, but 0.05 must not be presented as meeting the 5% leakage criterion.
 
 ## Calibration operating points and YOLO re-scores (observed by Nakul, 2026-11-25)
 
@@ -81,3 +86,21 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 - Mask AP 0.5751 / AP50 0.6792 / AP75 0.6289; box AP 0.5974; class-agnostic mask AP 0.7661. The scorer flagged 1,895 predictions with unknown category IDs.
 - At the frozen score threshold 0.3 and mask-dedupe IoU 0.9: precision 0.7528, recall 0.8050, F1 0.7780; 1,635 TP, 537 FP, 396 FN. FP breakdown: 20 duplicate, 290 wrong-class, 227 spurious.
 - Evidence: `docs/experiments/nakul/rfdetr_eval_final_eval.json`, `rfdetr_scores_final_eval.json`, and `rfdetr_operating_point_final_eval.json`. No tuning was performed on the final split.
+
+## Face-blur threshold decision (2026-11-27)
+- Blind reference (Malhar): 60 images, 55 faces (assisted reference: 97). The references agree on 43 boxes at IoU>=0.5 (assisted-vs-blind precision 0.443, recall 0.782).
+- YuNet vs blind reference: recall 0.800 for thr <=0.2 and 0.782 for 0.3-0.8; image leak 0.182 at 0.05 and 0.227 for 0.2-0.8. No threshold reaches leak <= 0.05.
+- Pre-registered rule (highest thr with leak <= 0.05, else lowest tested) therefore selects 0.05. At 0.05 precision is 0.031, 96.7% of public images get a false blur and (reported by the local run) 176/180 garment-only photos are blurred with mean area 71.2%. NOT deployed.
+- Post-hoc rule v2 (written after seeing the blind results): among thresholds whose garment-only false-blur share is <= 0.10, pick the lowest image-leak rate; ties -> lowest threshold. At pad 0.2, eligible thresholds 0.5, 0.6, and 0.7 tie at image leak 0.130, so 0.5 is selected. Garment-only false-blur share: 0.3 -> 0.206, 0.5 -> 0.072, 0.6 -> 0.033, 0.8 -> 0.000. Pipeline and redact score-threshold defaults are 0.5.
+
+## Face redaction padding (observed by Nakul, 2026-11-28)
+- At detector threshold 0.5 on the adjudicated reference (60 images, 46 with faces, 70 faces), padding 0.2 / 0.3 / 0.4 / 0.5 gave image-leak rates 0.130 / 0.065 / 0.043 / 0.022 and face coverage recall 0.914 / 0.957 / 0.971 / 0.986, respectively. Precision (0.738), recall (0.886), image-miss rate (0.174), and false-redaction image rate (0.267) do not change with padding.
+- Select pad 0.4: it is the smallest tested pad meeting the <= 0.05 image-leak target; 0.2 and 0.3 do not. At score threshold 0.5 and pad 0.4, the garment-only run on 180 flat/hanger photos found 13 false-blurred images (0.072), 18 regions, and mean blurred-area share 0.0129.
+
+## Face-blur threshold: result (2026-11-28)
+- DECISION (rule v2): YuNet threshold 0.5. Rule v2 = among thresholds with garment-only false-blur share <= 0.10, the lowest image leak on the adjudicated reference, ties -> lowest threshold. Written after seeing the blind-reference results; the 0.10 guard is a judgment.
+- Adjudicated reference: 60 images, 70 faces (27 large / 35 medium / 8 small), 46 images with faces. 43 agreed boxes plus 66 disputed boxes decided by two raters (differed on 18 of 66): 30 face, 19 not_face, 17 unsure (excluded).
+- YuNet at 0.5: precision 0.738, recall 0.886, image leak 0.130 (6/46), false-blur images 0.267, coverage 0.914. At 0.3: leak 0.109 (5/46) but 20.6% of garment-only photos get a false blur (7.2% at 0.5, 3.3% at 0.6, 0% at 0.8).
+- The 0.05 leak target is not met at any threshold (best 0.065 at thr 0.05, where 96.7% of public images get a false blur).
+- Blind-reference diagnostics: IoU 0.3 lifts recall 0.782 -> 0.836; pad 0.4 lowers leak 0.227 -> 0.136.
+- Pad rule (written before the sweep): smallest pad in {0.2,0.3,0.4,0.5} reaching the minimum adjudicated leak at thr 0.5; ties -> smaller pad.

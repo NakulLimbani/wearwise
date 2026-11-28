@@ -136,3 +136,22 @@ def test_false_blur_summary():
     assert (low["photos_with_false_blur"], low["blurred_regions"]) == (2, 3)
     assert (high["photos_with_false_blur"], high["blurred_regions"]) == (2, 2)
     assert 0 < low["mean_blurred_area_share"] < 0.2
+
+def test_collect_reads_blind_face_audit_and_garment_only_tables(tmp_path):
+    mod = _load("build_numbers")
+    row = {"threshold": 0.3, "precision": 0.3, "recall": 0.78, "image_leak_rate": 0.22,
+           "false_redaction_image_rate": 0.5, "coverage_recall": 0.78}
+    _write(tmp_path, "docs/experiments/nakul/yunet_scores_blind.json",
+           {"n_images": 60, "n_faces": 55, "faces_by_size": {"large": 24}, "rows": [row]})
+    _write(tmp_path, "docs/experiments/nakul/garment_only_blur.json",
+           [{"threshold": 0.3, "photos": 180, "photos_with_false_blur": 37, "share_of_photos": 0.2056,
+             "blurred_regions": 70, "mean_blurred_area_share": 0.0392}])
+    md = mod.to_markdown(mod.collect(tmp_path))
+    assert "independent blind reference" in md and "| 0.3 | 180 | 37 |" in md
+
+def test_false_blur_area_grows_with_padding():
+    mod = _load("garment_only_blur")
+    rows = [(200, 200, [(80, 80, 120, 120, 0.9)])]
+    small = mod.summarize(rows, thresholds=(0.5,), pad=0.2)[0]["mean_blurred_area_share"]
+    large = mod.summarize(rows, thresholds=(0.5,), pad=0.5)[0]["mean_blurred_area_share"]
+    assert large > small > 0

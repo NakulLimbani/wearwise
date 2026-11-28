@@ -10,6 +10,10 @@
 | malhar: docs/experiments/malhar/yolo26n_seg_384_e60_s0/scores_dev.json | 399 | 825 | 0.4199 | 0.5694 | 0.4537 | 0.4343 | 0.5238 |
 | malhar: docs/experiments/malhar/yolo26n_seg_640_e60_s0/scores_calibration.json | 394 | 826 | 0.4027 | 0.5386 | 0.4298 | 0.3967 | 0.5195 |
 | malhar: docs/experiments/malhar/yolo26n_seg_640_e60_s0/scores_dev.json | 399 | 825 | 0.4611 | 0.5947 | 0.4944 | 0.4615 | 0.5476 |
+| malhar: docs/experiments/malhar/yolo26n_seg_640_e60_s1/scores_calibration.json | 394 | 826 | 0.4121 | 0.5412 | 0.4388 | 0.3953 | 0.5295 |
+| malhar: docs/experiments/malhar/yolo26n_seg_640_e60_s1/scores_dev.json | 399 | 825 | 0.4625 | 0.5922 | 0.4912 | 0.4563 | 0.5645 |
+| malhar: docs/experiments/malhar/yolo26n_seg_640_e60_s2/scores_calibration.json | 394 | 826 | 0.4186 | 0.5557 | 0.4385 | 0.4094 | 0.5305 |
+| malhar: docs/experiments/malhar/yolo26n_seg_640_e60_s2/scores_dev.json | 399 | 825 | 0.4496 | 0.5869 | 0.4797 | 0.4420 | 0.5565 |
 | malhar: docs/experiments/malhar/yolo26n_seg_640_multipart_e60_s0/scores_calibration.json | 394 | 826 | 0.4624 | 0.5914 | 0.5005 | 0.4911 | 0.6110 |
 | malhar: docs/experiments/malhar/yolo26n_seg_640_multipart_e60_s0/scores_dev.json | 399 | 825 | 0.4841 | 0.6052 | 0.5249 | 0.5117 | 0.6115 |
 | malhar: docs/experiments/malhar/yolo26s_seg_640_e60_s0/scores_calibration.json | 394 | 826 | 0.4326 | 0.5797 | 0.4586 | 0.4182 | 0.5420 |
@@ -106,6 +110,40 @@
 |---|---|---|---|---|---|
 | 0.3 | 0.7231 | 0.9691 | 0.0196 | 0.2500 | 0.9897 |
 | 0.6 | 0.9750 | 0.8041 | 0.1373 | 0.0333 | 0.8247 |
+
+## Face audit (independent blind reference)
+
+60 images, 55 faces {'medium': 30, 'large': 24, 'small': 1}
+
+| threshold | precision | recall | image leak | false-blur images | coverage recall |
+|---|---|---|---|---|---|
+| 0.05 | 0.0309 | 0.8000 | 0.1818 | 0.9667 | 0.8364 |
+| 0.3 | 0.3308 | 0.7818 | 0.2273 | 0.5500 | 0.7818 |
+| 0.5 | 0.5119 | 0.7818 | 0.2273 | 0.3833 | 0.7818 |
+| 0.8 | 0.6324 | 0.7818 | 0.2273 | 0.3167 | 0.7818 |
+
+## Face audit (adjudicated reference, disagreements resolved)
+
+60 images, 70 faces {'large': 27, 'medium': 35, 'small': 8}
+
+| threshold | precision | recall | image leak | false-blur images | coverage recall |
+|---|---|---|---|---|---|
+| 0.05 | 0.0442 | 0.9000 | 0.0652 | 0.9667 | 0.9571 |
+| 0.3 | 0.4846 | 0.9000 | 0.1087 | 0.4333 | 0.9286 |
+| 0.5 | 0.7381 | 0.8857 | 0.1304 | 0.2667 | 0.9143 |
+| 0.8 | 0.8382 | 0.8143 | 0.2174 | 0.1833 | 0.8429 |
+| 0.9 | 0.8824 | 0.6429 | 0.3043 | 0.1000 | 0.6714 |
+
+## False blurs on garment-only photos (flat and hanger; no person assumed)
+
+| threshold | photos | with a false blur | share | regions | mean blurred area |
+|---|---|---|---|---|---|
+| 0.05 | 180 | 176 | 0.9778 | 4738 | 0.7123 |
+| 0.3 | 180 | 37 | 0.2056 | 70 | 0.0392 |
+| 0.5 | 180 | 13 | 0.0722 | 18 | 0.0091 |
+| 0.6 | 180 | 6 | 0.0333 | 9 | 0.0002 |
+| 0.8 | 180 | 0 | 0.0000 | 0 | 0.0000 |
+| 0.9 | 180 | 0 | 0.0000 | 0 | 0.0000 |
 
 ## Class confusion at score >= 0.3 (calibration; descriptive only)
 

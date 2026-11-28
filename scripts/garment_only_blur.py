@@ -46,6 +46,7 @@ def main(argv=None) -> int:
     ap.add_argument("--model", type=Path, required=True)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--list-thr", type=float, default=None)
+    ap.add_argument("--pad", type=float, default=DEFAULT_PAD)
     a = ap.parse_args(argv)
     det = YuNetDetector(a.model, score_threshold=min(THRESHOLDS))
     av = det.availability()
@@ -62,7 +63,7 @@ def main(argv=None) -> int:
         dets = [(f.box.x1, f.box.y1, f.box.x2, f.box.y2, f.score) for f in det.detect(img)]
         rows.append((w, h, dets))
         names.append(p.name)
-    res = summarize(rows)
+    res = summarize(rows, pad=a.pad)
     if a.list_thr is not None:
         for n, (_, _, dets) in zip(names, rows, strict=True):
             hits = [d[4] for d in dets if d[4] >= a.list_thr]
