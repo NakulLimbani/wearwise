@@ -1,5 +1,13 @@
 [
  {
+  "threshold": 0.05,
+  "photos": 180,
+  "photos_with_false_blur": 176,
+  "share_of_photos": 0.9777777777777777,
+  "blurred_regions": 4738,
+  "mean_blurred_area_share": 0.7123081545552249
+ },
+ {
   "threshold": 0.3,
   "photos": 180,
   "photos_with_false_blur": 37,
