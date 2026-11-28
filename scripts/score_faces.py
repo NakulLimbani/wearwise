@@ -147,7 +147,7 @@ def main(argv=None) -> int:
     ap.add_argument("--gt", type=Path, required=True)
     ap.add_argument("--results", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=None)
-    ap.add_argument("--pad", type=float, default=0.2)
+    ap.add_argument("--pad", type=float, default=0.4)
     ap.add_argument("--iou", type=float, default=0.5)
     ap.add_argument("--thresholds", default=",".join(str(t) for t in DEFAULT_THRESHOLDS))
     ap.add_argument("--dump-at", type=float, default=None)

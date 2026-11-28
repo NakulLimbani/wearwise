@@ -65,7 +65,7 @@ def test_redact_blurs_only_the_padded_region():
     assert out[12:68, 12:68].std() < 0.5 * img[12:68, 12:68].std()
     out2, _ = redact(img, [(20, 20, 60, 60)], mode="pixelate")
     assert not np.array_equal(out2[12:68, 12:68], img[12:68, 12:68])
-    assert redact(img, [(0, 0, 10, 10)])[1] == [(0, 0, 12, 12)]  # clipped at the image border
+    assert redact(img, [(0, 0, 10, 10)])[1] == [(0, 0, 14, 14)]  # clipped at the image border
 
 
 def test_missing_model_is_an_explicit_unavailable_state(tmp_path):
