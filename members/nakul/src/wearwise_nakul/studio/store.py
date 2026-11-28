@@ -98,6 +98,15 @@ class Store:
         self._db.row_factory = sqlite3.Row
         self._db.executescript(SCHEMA)
         self._db.commit()
+        self._migrate()
+
+    def _migrate(self) -> None:
+        cols = {r["name"] for r in self._db.execute("PRAGMA table_info(looks)")}
+        if "occasion" not in cols:
+            self._db.execute("ALTER TABLE looks ADD COLUMN occasion TEXT NOT NULL DEFAULT ''")
+        if "source" not in cols:
+            self._db.execute("ALTER TABLE looks ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'")
+        self._db.commit()
 
     def _log(self, kind: str, payload: dict) -> None:
         self._db.execute("INSERT INTO events(ts, kind, payload) VALUES (?,?,?)", (now(), kind, json.dumps(payload)))
@@ -197,11 +206,12 @@ class Store:
         return result
 
     # looks, plan and wear log ------------------------------------------------------------------
-    def add_look(self, title: str, item_ids: list[str]) -> dict:
+    def add_look(self, title: str, item_ids: list[str], occasion: str = "", source: str = "manual") -> dict:
         with self._lock:
-            cur = self._db.execute("INSERT INTO looks(title, item_ids, created_utc) VALUES (?,?,?)",
-                                   (title, json.dumps(item_ids), now()))
-            self._log("look", {"look_id": cur.lastrowid, "title": title, "item_ids": item_ids})
+            cur = self._db.execute(
+                "INSERT INTO looks(title, item_ids, created_utc, occasion, source) VALUES (?,?,?,?,?)",
+                (title, json.dumps(item_ids), now(), occasion, source))
+            self._log("look", {"look_id": cur.lastrowid, "title": title, "item_ids": item_ids, "occasion": occasion})
             self._db.commit()
             return {"look_id": cur.lastrowid}
 
@@ -219,7 +229,41 @@ class Store:
         with self._lock:
             rows = self._db.execute("SELECT * FROM looks ORDER BY look_id").fetchall()
         return [{"look_id": r["look_id"], "title": r["title"], "item_ids": json.loads(r["item_ids"]),
-                 "created_utc": r["created_utc"]} for r in rows]
+                 "created_utc": r["created_utc"], "occasion": r["occasion"], "source": r["source"]} for r in rows]
+
+    def update_look(self, look_id: int, title: str, item_ids: list[str], occasion: str = "") -> dict:
+        with self._lock:
+            cur = self._db.execute("UPDATE looks SET title=?, item_ids=?, occasion=? WHERE look_id=?",
+                                   (title, json.dumps(item_ids), occasion, look_id))
+            if cur.rowcount == 0:
+                raise KeyError(f"unknown look {look_id!r}")
+            self._log("look_updated", {"look_id": look_id, "title": title, "item_ids": item_ids})
+            self._db.commit()
+        return {"look_id": look_id}
+
+    def apply_plan(self, entries: list[dict]) -> dict:
+        """entries: {"day", "look_id"} or {"day", "new_look": {"title", "item_ids", "occasion"}}; one transaction."""
+        with self._lock:
+            made = 0
+            for e in entries:
+                lid = e.get("look_id")
+                if lid is None:
+                    nl = e["new_look"]
+                    cur = self._db.execute(
+                        "INSERT INTO looks(title, item_ids, created_utc, occasion, source) VALUES (?,?,?,?,?)",
+                        (nl["title"], json.dumps(nl["item_ids"]), now(), nl.get("occasion", ""), "auto"))
+                    lid, made = cur.lastrowid, made + 1
+                self._db.execute("INSERT OR REPLACE INTO plan VALUES (?,?,?,?)", (e["day"], int(lid), "", now()))
+            self._log("autofill", {"days": len(entries), "new_looks": made})
+            self._db.commit()
+        return {"planned": len(entries), "new_looks": made}
+
+    def clear_plan(self, days: list[str]) -> dict:
+        with self._lock:
+            self._db.executemany("DELETE FROM plan WHERE day=?", [(d,) for d in days])
+            self._log("plan_cleared", {"days": len(days)})
+            self._db.commit()
+        return {"cleared": len(days)}
 
     def plan(self) -> dict:
         with self._lock:

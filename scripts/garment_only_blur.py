@@ -45,21 +45,29 @@ def main(argv=None) -> int:
     ap.add_argument("--images", type=Path, required=True)
     ap.add_argument("--model", type=Path, required=True)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--list-thr", type=float, default=None)
     a = ap.parse_args(argv)
     det = YuNetDetector(a.model, score_threshold=min(THRESHOLDS))
     av = det.availability()
     if av.status.value != "available":
         print(f"UNAVAILABLE: {av.reason}")
         return 2
-    rows = []
+    rows, names = [], []
     for p in sorted(a.images.iterdir()):
         info = parse_photo_name(p.name) if p.is_file() else None
         if not info or info["photo_type"] not in ("flat", "hanger"):
             continue
         img = load_rgb(a.images, p.name)
         h, w = img.shape[:2]
-        rows.append((w, h, [(f.box.x1, f.box.y1, f.box.x2, f.box.y2, f.score) for f in det.detect(img)]))
+        dets = [(f.box.x1, f.box.y1, f.box.x2, f.box.y2, f.score) for f in det.detect(img)]
+        rows.append((w, h, dets))
+        names.append(p.name)
     res = summarize(rows)
+    if a.list_thr is not None:
+        for n, (_, _, dets) in zip(names, rows, strict=True):
+            hits = [d[4] for d in dets if d[4] >= a.list_thr]
+            if hits:
+                print(f"  {n}: {len(hits)} detection(s), max score {max(hits):.2f}")
     print(f"{len(rows)} garment-only photos (flat + hanger)")
     print("thr   photos with a false blur   blurred regions   mean blurred area")
     for r in res:
