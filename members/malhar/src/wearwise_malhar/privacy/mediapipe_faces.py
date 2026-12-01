@@ -4,6 +4,9 @@ Needs: pip install mediapipe, and the BlazeFace .tflite model file (MODEL_URL). 
 reports UNAVAILABLE with the reason; it never fakes a detection.
 Audit: python -m wearwise_malhar.privacy.mediapipe_faces --images DIR --list images.txt --ids-from faces.coco.json
        --model blaze_face_short_range.tflite --out results_mediapipe.json --meta meta_mediapipe.json
+Folder mode (private photos, local only): --folder DIR --model ... --out results.json --meta meta.json
+       Records are keyed by file name; boxes are in the EXIF-corrected frame (as a viewer shows the photo); the
+       meta file holds counts and timings only, never file names or pixels.
 """
 from __future__ import annotations
 
@@ -17,7 +20,7 @@ import time
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 from wearwise_core.common import BoxXYXY, ModelInfo
 from wearwise_core.errors import ErrorCode, PipelineError, make_error
 from wearwise_core.image import FaceDetection
@@ -148,35 +151,66 @@ def run_audit(names, id_map, images_dir, detector, warmup: int = 3):
     return results, latencies
 
 
+def run_folder(paths, detector, warmup: int = 3):
+    """Detect faces in a list of photo paths. Returns (results keyed by file name, latencies in ms)."""
+    arrays = []
+    for path in paths:
+        with Image.open(path) as img:
+            arrays.append(np.asarray(ImageOps.exif_transpose(img).convert("RGB")))    # same frame a viewer shows
+    for rgb in arrays[:warmup]:
+        detector.detect(rgb)
+    results, latencies = [], []
+    for path, rgb in zip(paths, arrays):
+        t0 = time.perf_counter()
+        found = detector.detect(rgb)
+        latencies.append((time.perf_counter() - t0) * 1000.0)
+        for d in found:
+            b = d.box
+            results.append({"file_name": Path(path).name, "width": int(rgb.shape[1]), "height": int(rgb.shape[0]),
+                            "bbox": [b.x1, b.y1, b.x2 - b.x1, b.y2 - b.y1], "score": d.score})
+    return results, latencies
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--images", required=True, type=Path, help="folder with the 60 audit images")
-    ap.add_argument("--list", required=True, type=Path, help="images.txt (one file name per line)")
-    ap.add_argument("--ids-from", required=True, type=Path, help="faces.coco.json: only its image ids are read")
+    ap.add_argument("--images", type=Path, help="audit mode: folder with the 60 audit images")
+    ap.add_argument("--list", type=Path, help="audit mode: images.txt (one file name per line)")
+    ap.add_argument("--ids-from", type=Path, help="audit mode: faces.coco.json (only its image ids are read)")
+    ap.add_argument("--folder", type=Path, help="folder mode: every .jpg/.jpeg/.png in this folder (private photos)")
     ap.add_argument("--model", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--meta", required=True, type=Path)
     ap.add_argument("--min-confidence", type=float, default=0.1)
     ap.add_argument("--suppression", type=float, default=0.3)
     a = ap.parse_args()
-    names = [n.strip() for n in a.list.read_text(encoding="utf-8").splitlines() if n.strip()]
-    coco = json.loads(a.ids_from.read_text(encoding="utf-8"))
-    id_map = {Path(im["file_name"]).name: {"id": im["id"], "width": im["width"], "height": im["height"]}
-              for im in coco["images"]}
-    missing = [n for n in names if n not in id_map]
-    if missing:
-        raise SystemExit(f"STOP: {len(missing)} listed images have no id in {a.ids_from.name}, e.g. {missing[:3]}")
     detector = MediaPipeFaceDetector(a.model, min_confidence=a.min_confidence, suppression=a.suppression)
     av = detector.availability()
     if av.status != AvailabilityStatus.AVAILABLE:
         raise SystemExit(f"STOP: detector unavailable: {av.reason}")
-    results, lat = run_audit(names, id_map, a.images, detector)
+    if a.folder:
+        paths = sorted(p for p in a.folder.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
+        if not paths:
+            raise SystemExit(f"STOP: no images in {a.folder}")
+        results, lat = run_folder(paths, detector)
+        n_images, mode = len(paths), "folder (keyed by file name, EXIF-corrected frame)"
+    else:
+        if not (a.images and a.list and a.ids_from):
+            raise SystemExit("STOP: give either --folder, or --images + --list + --ids-from")
+        names = [n.strip() for n in a.list.read_text(encoding="utf-8").splitlines() if n.strip()]
+        coco = json.loads(a.ids_from.read_text(encoding="utf-8"))
+        id_map = {Path(im["file_name"]).name: {"id": im["id"], "width": im["width"], "height": im["height"]}
+                  for im in coco["images"]}
+        missing = [n for n in names if n not in id_map]
+        if missing:
+            raise SystemExit(f"STOP: {len(missing)} listed images have no id in {a.ids_from.name}, e.g. {missing[:3]}")
+        results, lat = run_audit(names, id_map, a.images, detector)
+        n_images, mode = len(names), "audit (keyed by image id)"
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(results), encoding="utf-8")
     info = detector.info()
     meta = {"detector": info.name, "mediapipe": info.version, "model_sha256": info.checkpoint_sha256,
             "min_detection_confidence": a.min_confidence, "min_suppression_threshold": a.suppression,
-            "images": len(names), "detections": len(results), "warmup_images": 3,
+            "mode": mode, "images": n_images, "detections": len(results), "warmup_images": 3,
             "latency_ms": {"p50": float(np.percentile(lat, 50)), "p95": float(np.percentile(lat, 95)),
                            "mean": float(np.mean(lat))},
             "cpu": platform.processor(), "python": platform.python_version(),

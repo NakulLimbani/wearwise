@@ -9,6 +9,7 @@ from wearwise_malhar.privacy.mediapipe_faces import (
     MediaPipeFaceDetector,
     parse_detections,
     run_audit,
+    run_folder,
 )
 
 
@@ -50,3 +51,16 @@ def test_run_audit_maps_ids_and_checks_sizes(tmp_path):
     ids["a.jpg"]["width"] = 61
     with pytest.raises(ValueError):
         run_audit(["a.jpg"], ids, tmp_path, det, warmup=0)
+
+
+def test_run_folder_applies_exif_orientation_and_keys_by_file_name(tmp_path):
+    img = Image.new("RGB", (60, 40))
+    exif = img.getexif()
+    exif[0x0112] = 6                                       # phone photo stored sideways: must be rotated to 40 x 60
+    img.save(tmp_path / "p.jpg", exif=exif)
+    seen = []
+    det = MediaPipeFaceDetector(raw_detector=lambda image: seen.append(image.shape) or [(1.0, 1.0, 5.0, 5.0, 0.6)])
+    results, lat = run_folder([tmp_path / "p.jpg"], det, warmup=0)
+    assert seen == [(60, 40, 3)]                           # height 60, width 40 after the rotation
+    assert results[0]["file_name"] == "p.jpg" and (results[0]["width"], results[0]["height"]) == (40, 60)
+    assert "image_id" not in results[0] and len(lat) == 1
