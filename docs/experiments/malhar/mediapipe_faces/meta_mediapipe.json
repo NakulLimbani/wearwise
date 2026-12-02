@@ -1,0 +1,18 @@
+{
+  "detector": "mediapipe-blaze_face_short_range",
+  "mediapipe": "1.2.3",
+  "model_sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+  "min_detection_confidence": 0.1,
+  "min_suppression_threshold": 0.3,
+  "images": 60,
+  "detections": 192,
+  "warmup_images": 3,
+  "latency_ms": {
+    "p50": 2.6543500025582034,
+    "p95": 3.159880002567661,
+    "mean": 2.734980000241194
+  },
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "python": "3.11.8",
+  "note": "latency = detect() only, image array in, boxes out, CPU, one image at a time"
+}
