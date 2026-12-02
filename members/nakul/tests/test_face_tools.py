@@ -74,3 +74,30 @@ def test_union_applies_thresholds_and_removes_duplicates():
     out = mod.union(a, b, thr_a=0.5, thr_b=0.5)
     assert len(out) == 2 and all(o["score"] == 1.0 for o in out)
     assert len(mod.union(a, b, thr_a=0.3, thr_b=0.5)) == 3
+
+def test_face_by_name_compares_detectors_per_photo_type(tmp_path):
+    mod = _load("face_by_name")
+    for n in ("C01_G01_flat_s1_001.jpg", "C01_G01_worn_s1_001.jpg", "C01_G02_worn_s1_001.jpg", "notes.txt"):
+        (tmp_path / n).write_bytes(b"")
+
+    def row(n, box, s):
+        return {"file_name": n, "width": 200, "height": 200, "bbox": box, "score": s}
+
+    a = [row("C01_G01_flat_s1_001.jpg", [80, 80, 40, 40], 0.9), row("C01_G01_worn_s1_001.jpg", [10, 10, 30, 30], 0.9)]
+    b = [row("C01_G01_worn_s1_001.jpg", [11, 11, 30, 30], 0.8), row("C01_G02_worn_s1_001.jpg", [50, 50, 30, 30], 0.8),
+         row("C01_G01_flat_s1_001.jpg", [80, 80, 40, 40], 0.2)]
+    (tmp_path / "a.json").write_text(json.dumps(a))
+    (tmp_path / "b.json").write_text(json.dumps(b))
+    r = mod.compare(tmp_path, f"{tmp_path / 'a.json'}@0.5", f"{tmp_path / 'b.json'}@0.5", pad=0.5)
+    assert (r["n_garment_photos"], r["n_worn_photos"]) == (1, 2)
+    s = r["sources"]
+    assert s["A"]["garment_photos_with_detection"] == 1 and s["B"]["garment_photos_with_detection"] == 0
+    assert s["union"]["worn_photos_with_detection"] == 2 and s["union"]["garment_regions"] == 1
+    assert r["worn_overlap"] == {"both": 1, "only_a": 0, "only_b": 1, "neither": 0}
+    assert s["A"]["garment_mean_blurred_area"] == pytest.approx(0.16)
+
+
+def test_blurred_share_matches_the_padding_rule():
+    mod = _load("face_by_name")
+    assert mod.share([[80, 80, 40, 40]], 200, 200, 0.5) == pytest.approx(0.16)
+    assert mod.share([[80, 80, 40, 40]], 200, 200, 0.2) == pytest.approx(3136 / 40000)
