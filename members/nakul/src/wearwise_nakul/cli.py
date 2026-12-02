@@ -403,6 +403,33 @@ def cmd_studio_serve(args) -> int:
         srv.server_close()
     return 0
 
+def cmd_retr_completion(args) -> int:
+    from wearwise_nakul.retrieval.completion import COMPLETERS, evaluate_completion
+    from wearwise_nakul.retrieval.dataset import load_instances_csv, validate_instances
+    from wearwise_nakul.retrieval.encoders import FrozenEncoder
+
+    rows = load_instances_csv(Path(args.instances))
+    problems = validate_instances(rows)
+    if problems:
+        for p in problems:
+            print("PROBLEM:", p)
+        return 2
+    enc = FrozenEncoder(args.encoder, device=args.device, pool="cls")
+    res = evaluate_completion(rows, Path(args.root), enc, COMPLETERS[args.completer], mode=args.mode,
+                              n_resamples=args.resamples,
+                              example_dir=Path(args.examples_dir) if args.examples_dir else None)
+    res["completer"] = args.completer
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    d = res["diff"]
+    print(f"{res['n_queries']} worn queries; completer changed {res['n_applied']}")
+    print(f"raw       R@1 {res['raw']['recall@1']:.3f}  mAP {res['raw']['mAP']:.3f}")
+    print(f"completed R@1 {res['completed']['recall@1']:.3f}  mAP {res['completed']['mAP']:.3f}")
+    for k in ("recall@1", "mAP"):
+        print(f"diff {k}: {d[k]['estimate']:+.3f} [{d[k]['ci_low']:+.3f}, {d[k]['ci_high']:+.3f}]")
+    return 0
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(prog="wearwise-nakul")
@@ -547,6 +574,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--p", type=int, default=16)
     p.add_argument("--k", type=int, default=4)
     p.set_defaults(fn=cmd_retr_projection)
+
+    p = retr.add_parser("completion-study")
+    p.add_argument("--instances", required=True)
+    p.add_argument("--root", required=True)
+    p.add_argument("--completer", choices=["identity", "mirror"], default="mirror")
+    p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
+    p.add_argument("--mode", default="masked_neutral_fill", choices=["raw_crop", "masked_neutral_fill", "masked_mean_fill"])
+    p.add_argument("--out", required=True)
+    p.add_argument("--examples-dir", default=None)
+    p.add_argument("--resamples", type=int, default=10000)
+    p.add_argument("--device", default=None)
+    p.set_defaults(fn=cmd_retr_completion)
 
     priv = top.add_parser("privacy").add_subparsers(dest="cmd", required=True)
     p = priv.add_parser("audit")

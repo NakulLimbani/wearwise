@@ -52,3 +52,7 @@ CLIP encoder comparison (`retr eval --encoder clip_vitb16`, API unverified); dat
 10 contributors with one capture protocol; single seeds; YuNet-assisted reference boxes (until the blind file replaces them);
 YOLO labels keep the largest part (multi-part variant tested); AGPL-3.0 YOLO weights are course-only; blur does not guarantee anonymity;
 the backend (API, Postgres job queue) was designed in contracts but not built.
+## Report format (CONFIRMED 2026-12-02, professor/TA)
+One team report with an individual contributions statement (sections 18_*). Build: python scripts/assemble_report.py -> docs/reports/team_report.ipynb;
+export: jupyter nbconvert --to html, then print to PDF from a browser. Each author writes only their own section files; the other reviews numbers with
+python scripts/build_numbers.py --check <file>. Confirm the minimum page count from the assignment text.
