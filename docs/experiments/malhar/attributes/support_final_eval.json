@@ -1,0 +1,442 @@
+{
+  "min_support": 20,
+  "n_garments": 2031,
+  "pooled_reportable": "14/14",
+  "cells_reportable": "37/64",
+  "pooled": [
+    {
+      "attribute": "above-the-hip (length)",
+      "n_pos": 504,
+      "n_neg": 418,
+      "reportable": true
+    },
+    {
+      "attribute": "hip (length)",
+      "n_pos": 141,
+      "n_neg": 781,
+      "reportable": true
+    },
+    {
+      "attribute": "mini (length)",
+      "n_pos": 330,
+      "n_neg": 812,
+      "reportable": true
+    },
+    {
+      "attribute": "single breasted",
+      "n_pos": 205,
+      "n_neg": 738,
+      "reportable": true
+    },
+    {
+      "attribute": "fly (opening)",
+      "n_pos": 293,
+      "n_neg": 126,
+      "reportable": true
+    },
+    {
+      "attribute": "regular (fit)",
+      "n_pos": 629,
+      "n_neg": 733,
+      "reportable": true
+    },
+    {
+      "attribute": "tight (fit)",
+      "n_pos": 435,
+      "n_neg": 927,
+      "reportable": true
+    },
+    {
+      "attribute": "straight",
+      "n_pos": 236,
+      "n_neg": 768,
+      "reportable": true
+    },
+    {
+      "attribute": "printed",
+      "n_pos": 100,
+      "n_neg": 1617,
+      "reportable": true
+    },
+    {
+      "attribute": "plain (pattern)",
+      "n_pos": 1544,
+      "n_neg": 487,
+      "reportable": true
+    },
+    {
+      "attribute": "floral",
+      "n_pos": 73,
+      "n_neg": 617,
+      "reportable": true
+    },
+    {
+      "attribute": "stripe",
+      "n_pos": 45,
+      "n_neg": 584,
+      "reportable": true
+    },
+    {
+      "attribute": "high waist",
+      "n_pos": 278,
+      "n_neg": 1406,
+      "reportable": true
+    },
+    {
+      "attribute": "low waist",
+      "n_pos": 55,
+      "n_neg": 525,
+      "reportable": true
+    }
+  ],
+  "cells": {
+    "above-the-hip (length)": {
+      "tops": {
+        "n_pos": 321,
+        "n_neg": 254,
+        "reportable": true
+      },
+      "knitwear": {
+        "n_pos": 11,
+        "n_neg": 22,
+        "reportable": false
+      },
+      "outerwear": {
+        "n_pos": 172,
+        "n_neg": 142,
+        "reportable": true
+      }
+    },
+    "hip (length)": {
+      "tops": {
+        "n_pos": 105,
+        "n_neg": 470,
+        "reportable": true
+      },
+      "knitwear": {
+        "n_pos": 8,
+        "n_neg": 25,
+        "reportable": false
+      },
+      "outerwear": {
+        "n_pos": 28,
+        "n_neg": 286,
+        "reportable": true
+      }
+    },
+    "mini (length)": {
+      "knitwear": {
+        "n_pos": 3,
+        "n_neg": 30,
+        "reportable": false
+      },
+      "outerwear": {
+        "n_pos": 42,
+        "n_neg": 272,
+        "reportable": true
+      },
+      "shorts": {
+        "n_pos": 37,
+        "n_neg": 68,
+        "reportable": true
+      },
+      "skirts": {
+        "n_pos": 70,
+        "n_neg": 91,
+        "reportable": true
+      },
+      "dresses": {
+        "n_pos": 174,
+        "n_neg": 334,
+        "reportable": true
+      },
+      "jumpsuits": {
+        "n_pos": 4,
+        "n_neg": 17,
+        "reportable": false
+      }
+    },
+    "single breasted": {
+      "tops": {
+        "n_pos": 92,
+        "n_neg": 483,
+        "reportable": true
+      },
+      "knitwear": {
+        "n_pos": 6,
+        "n_neg": 27,
+        "reportable": false
+      },
+      "outerwear": {
+        "n_pos": 104,
+        "n_neg": 210,
+        "reportable": true
+      },
+      "jumpsuits": {
+        "n_pos": 3,
+        "n_neg": 18,
+        "reportable": false
+      }
+    },
+    "fly (opening)": {
+      "trousers": {
+        "n_pos": 225,
+        "n_neg": 89,
+        "reportable": true
+      },
+      "shorts": {
+        "n_pos": 68,
+        "n_neg": 37,
+        "reportable": true
+      }
+    },
+    "regular (fit)": {
+      "tops": {
+        "n_pos": 249,
+        "n_neg": 326,
+        "reportable": true
+      },
+      "knitwear": {
+        "n_pos": 10,
+        "n_neg": 23,
+        "reportable": false
+      },
+      "outerwear": {
+        "n_pos": 201,
+        "n_neg": 113,
+        "reportable": true
+      },
+      "trousers": {
+        "n_pos": 103,
+        "n_neg": 211,
+        "reportable": true
+      },
+      "shorts": {
+        "n_pos": 58,
+        "n_neg": 47,
+        "reportable": true
+      },
+      "jumpsuits": {
+        "n_pos": 8,
+        "n_neg": 13,
+        "reportable": false
+      }
+    },
+    "tight (fit)": {
+      "tops": {
+        "n_pos": 209,
+        "n_neg": 366,
+        "reportable": true
+      },
+      "knitwear": {
+        "n_pos": 2,
+        "n_neg": 31,
+        "reportable": false
+      },
+      "outerwear": {
+        "n_pos": 63,
+        "n_neg": 251,
+        "reportable": true
+      },
+      "trousers": {
+        "n_pos": 129,
+        "n_neg": 185,
+        "reportable": true
+      },
+      "shorts": {
+        "n_pos": 30,
+        "n_neg": 75,
+        "reportable": true
+      },
+      "jumpsuits": {
+        "n_pos": 2,
+        "n_neg": 19,
+        "reportable": false
+      }
+    },
+    "straight": {
+      "trousers": {
+        "n_pos": 83,
+        "n_neg": 231,
+        "reportable": true
+      },
+      "skirts": {
+        "n_pos": 36,
+        "n_neg": 125,
+        "reportable": true
+      },
+      "dresses": {
+        "n_pos": 114,
+        "n_neg": 394,
+        "reportable": true
+      },
+      "jumpsuits": {
+        "n_pos": 3,
+        "n_neg": 18,
+        "reportable": false
+      }
+    },
+    "printed": {
+      "tops": {
+        "n_pos": 82,
+        "n_neg": 493,
+        "reportable": true
+      },
+      "knitwear": {
+        "n_pos": 0,
+        "n_neg": 33,
+        "reportable": false
+      },
+      "outerwear": {
+        "n_pos": 6,
+        "n_neg": 308,
+        "reportable": false
+      },
+      "shorts": {
+        "n_pos": 3,
+        "n_neg": 102,
+        "reportable": false
+      },
+      "skirts": {
+        "n_pos": 0,
+        "n_neg": 161,
+        "reportable": false
+      },
+      "dresses": {
+        "n_pos": 8,
+        "n_neg": 500,
+        "reportable": false
+      },
+      "jumpsuits": {
+        "n_pos": 1,
+        "n_neg": 20,
+        "reportable": false
+      }
+    },
+    "plain (pattern)": {
+      "tops": {
+        "n_pos": 428,
+        "n_neg": 147,
+        "reportable": true
+      },
+      "knitwear": {
+        "n_pos": 22,
+        "n_neg": 11,
+        "reportable": false
+      },
+      "outerwear": {
+        "n_pos": 268,
+        "n_neg": 46,
+        "reportable": true
+      },
+      "trousers": {
+        "n_pos": 279,
+        "n_neg": 35,
+        "reportable": true
+      },
+      "shorts": {
+        "n_pos": 88,
+        "n_neg": 17,
+        "reportable": false
+      },
+      "skirts": {
+        "n_pos": 104,
+        "n_neg": 57,
+        "reportable": true
+      },
+      "dresses": {
+        "n_pos": 341,
+        "n_neg": 167,
+        "reportable": true
+      },
+      "jumpsuits": {
+        "n_pos": 14,
+        "n_neg": 7,
+        "reportable": false
+      }
+    },
+    "floral": {
+      "skirts": {
+        "n_pos": 12,
+        "n_neg": 149,
+        "reportable": false
+      },
+      "dresses": {
+        "n_pos": 58,
+        "n_neg": 450,
+        "reportable": true
+      },
+      "jumpsuits": {
+        "n_pos": 3,
+        "n_neg": 18,
+        "reportable": false
+      }
+    },
+    "stripe": {
+      "tops": {
+        "n_pos": 39,
+        "n_neg": 536,
+        "reportable": true
+      },
+      "knitwear": {
+        "n_pos": 5,
+        "n_neg": 28,
+        "reportable": false
+      },
+      "jumpsuits": {
+        "n_pos": 1,
+        "n_neg": 20,
+        "reportable": false
+      }
+    },
+    "high waist": {
+      "tops": {
+        "n_pos": 75,
+        "n_neg": 500,
+        "reportable": true
+      },
+      "trousers": {
+        "n_pos": 36,
+        "n_neg": 278,
+        "reportable": true
+      },
+      "shorts": {
+        "n_pos": 8,
+        "n_neg": 97,
+        "reportable": false
+      },
+      "skirts": {
+        "n_pos": 44,
+        "n_neg": 117,
+        "reportable": true
+      },
+      "dresses": {
+        "n_pos": 107,
+        "n_neg": 401,
+        "reportable": true
+      },
+      "jumpsuits": {
+        "n_pos": 8,
+        "n_neg": 13,
+        "reportable": false
+      }
+    },
+    "low waist": {
+      "trousers": {
+        "n_pos": 23,
+        "n_neg": 291,
+        "reportable": true
+      },
+      "shorts": {
+        "n_pos": 22,
+        "n_neg": 83,
+        "reportable": true
+      },
+      "skirts": {
+        "n_pos": 10,
+        "n_neg": 151,
+        "reportable": false
+      }
+    }
+  }
+}

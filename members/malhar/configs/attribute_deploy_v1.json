@@ -1,0 +1,9 @@
+{
+  "model": "attribute_model_v1.pt",
+  "architecture": "MobileNetV3-Large (ImageNet-pretrained), 14-output multilabel head",
+  "sha256": "522cb0d2b82270b3629919d32e5be39aa6e7def9c7fa0f42ab41ac35a4c265b3",
+  "best_epoch_on_dev": 4,
+  "temperature": 1.31,
+  "temperature_source": "mean of the 5 cross-fit temperatures on calibration_rfdetr/predicted_class (1.28, 1.30, 1.33, 1.29, 1.33)",
+  "policy": "attribute_policy_v1.json"
+}
