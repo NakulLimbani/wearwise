@@ -110,3 +110,11 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 - MediaPipe on 360 contributor photos (Malhar's file, floor 0.1, 933 detections): garment-only photos with a detection at score 0.3/0.5/0.7/0.9 = 41/6/1/0 of 180; worn photos with a detection = 158/122/100/46 of 180. YuNet at 0.5: 13/180 garment-only.
 - Union rule (written before scoring): adopt YuNet 0.5 + MediaPipe t only if adjudicated image leak <= 4/46 AND garment-only false-blur share <= 0.10.
 - Attribute final_eval go-ahead (conditions: PR #57 merged, command in PR before run, T=1.31 fixed, final_eval support counts, one run).
+
+## 2026-12-02
+- DECISION pad = 0.5 by the pre-registered rule (retrieval R@1 cost 1.1-1.2 points <= 2; garment-only blurred area 1.48% < 2%). Supersedes the 0.4 default committed earlier under the <=5% target reading.
+- DECISION union: YuNet alone (union leak 5/46 at pad 0.2 for MediaPipe 0.3/0.5, no improvement at pad 0.4; MediaPipe found no worn-photo face that YuNet missed at any threshold; 7/46 at MediaPipe 0.7/0.9 is a box-merge artifact of scripts/face_union.py, not a real increase).
+- Inter-rater agreement on 66 disputed boxes: 48/66 = 72.7%, Cohen's kappa 0.573 (face / not_face / unsure).
+- Strict reference (unsure boxes counted as faces; 87 faces, 47 images), YuNet pad 0.2: thr 0.3 leak 5/47, thr 0.5 leak 9/47 (adjudicated: 6/46).
+- Report format: one team report with individual contribution statements (professor/TA).
+- GCP: $100 credit active (Dec 1, 2026 - Nov 13, 2027). Full-data run pre-registered in docs/experiments/fulldata_plan.md.
