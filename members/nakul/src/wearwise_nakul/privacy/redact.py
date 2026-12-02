@@ -5,7 +5,7 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
-DEFAULT_PAD = 0.4  # keep identical to scripts/score_faces.py --pad
+DEFAULT_PAD = 0.5  # keep identical to scripts/score_faces.py --pad
 
 
 def pad_xyxy(box, pad_frac: float, w: int, h: int) -> tuple[int, int, int, int]:

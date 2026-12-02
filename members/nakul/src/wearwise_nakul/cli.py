@@ -562,7 +562,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", required=True)
     p.add_argument("--model", required=True)
     p.add_argument("--mode", choices=["blur", "pixelate"], default="blur")
-    p.add_argument("--pad", type=float, default=0.4)
+    p.add_argument("--pad", type=float, default=0.5)
     p.add_argument("--min-score", type=float, default=0.5)
     p.add_argument("--keep-names", action="store_true")
     p.set_defaults(fn=cmd_privacy_redact)

@@ -1,0 +1,179 @@
+{
+ "gt": "D:\\CODER\\Columbia\\face_audit\\faces_adjudicated_strict.coco.json",
+ "n_images": 60,
+ "n_images_with_faces": 47,
+ "n_faces": 87,
+ "faces_by_size": {
+  "large": 28,
+  "medium": 39,
+  "small": 20
+ },
+ "unknown_image_results": 0,
+ "iou_threshold": 0.5,
+ "pad": 0.5,
+ "rows": [
+  {
+   "threshold": 0.05,
+   "tp": 80,
+   "fp": 1345,
+   "fn": 7,
+   "precision": 0.056140350877192984,
+   "recall": 0.9195402298850575,
+   "f1": 0.10582010582010583,
+   "image_miss_rate": 0.14893617021276595,
+   "false_redaction_image_rate": 0.9666666666666667,
+   "coverage_recall": 1.0,
+   "image_leak_rate": 0.0,
+   "recall_by_size": {
+    "small": 1.0,
+    "medium": 0.9743589743589743,
+    "large": 0.7857142857142857
+   }
+  },
+  {
+   "threshold": 0.1,
+   "tp": 80,
+   "fp": 513,
+   "fn": 7,
+   "precision": 0.13490725126475547,
+   "recall": 0.9195402298850575,
+   "f1": 0.2352941176470588,
+   "image_miss_rate": 0.14893617021276595,
+   "false_redaction_image_rate": 0.8,
+   "coverage_recall": 1.0,
+   "image_leak_rate": 0.0,
+   "recall_by_size": {
+    "small": 1.0,
+    "medium": 0.9743589743589743,
+    "large": 0.7857142857142857
+   }
+  },
+  {
+   "threshold": 0.2,
+   "tp": 80,
+   "fp": 137,
+   "fn": 7,
+   "precision": 0.3686635944700461,
+   "recall": 0.9195402298850575,
+   "f1": 0.5263157894736843,
+   "image_miss_rate": 0.14893617021276595,
+   "false_redaction_image_rate": 0.5166666666666667,
+   "coverage_recall": 0.9885057471264368,
+   "image_leak_rate": 0.02127659574468085,
+   "recall_by_size": {
+    "small": 1.0,
+    "medium": 0.9743589743589743,
+    "large": 0.7857142857142857
+   }
+  },
+  {
+   "threshold": 0.3,
+   "tp": 80,
+   "fp": 50,
+   "fn": 7,
+   "precision": 0.6153846153846154,
+   "recall": 0.9195402298850575,
+   "f1": 0.7373271889400922,
+   "image_miss_rate": 0.14893617021276595,
+   "false_redaction_image_rate": 0.38333333333333336,
+   "coverage_recall": 0.9885057471264368,
+   "image_leak_rate": 0.02127659574468085,
+   "recall_by_size": {
+    "small": 1.0,
+    "medium": 0.9743589743589743,
+    "large": 0.7857142857142857
+   }
+  },
+  {
+   "threshold": 0.5,
+   "tp": 72,
+   "fp": 12,
+   "fn": 15,
+   "precision": 0.8571428571428571,
+   "recall": 0.8275862068965517,
+   "f1": 0.8421052631578947,
+   "image_miss_rate": 0.23404255319148937,
+   "false_redaction_image_rate": 0.18333333333333332,
+   "coverage_recall": 0.9080459770114943,
+   "image_leak_rate": 0.10638297872340426,
+   "recall_by_size": {
+    "small": 0.7,
+    "medium": 0.9230769230769231,
+    "large": 0.7857142857142857
+   }
+  },
+  {
+   "threshold": 0.6,
+   "tp": 71,
+   "fp": 9,
+   "fn": 16,
+   "precision": 0.8875,
+   "recall": 0.8160919540229885,
+   "f1": 0.8502994011976048,
+   "image_miss_rate": 0.23404255319148937,
+   "false_redaction_image_rate": 0.13333333333333333,
+   "coverage_recall": 0.896551724137931,
+   "image_leak_rate": 0.10638297872340426,
+   "recall_by_size": {
+    "small": 0.7,
+    "medium": 0.8974358974358975,
+    "large": 0.7857142857142857
+   }
+  },
+  {
+   "threshold": 0.7,
+   "tp": 68,
+   "fp": 8,
+   "fn": 19,
+   "precision": 0.8947368421052632,
+   "recall": 0.7816091954022989,
+   "f1": 0.8343558282208589,
+   "image_miss_rate": 0.2553191489361702,
+   "false_redaction_image_rate": 0.13333333333333333,
+   "coverage_recall": 0.8620689655172413,
+   "image_leak_rate": 0.1276595744680851,
+   "recall_by_size": {
+    "small": 0.55,
+    "medium": 0.8974358974358975,
+    "large": 0.7857142857142857
+   }
+  },
+  {
+   "threshold": 0.8,
+   "tp": 61,
+   "fp": 7,
+   "fn": 26,
+   "precision": 0.8970588235294118,
+   "recall": 0.7011494252873564,
+   "f1": 0.7870967741935484,
+   "image_miss_rate": 0.2765957446808511,
+   "false_redaction_image_rate": 0.11666666666666667,
+   "coverage_recall": 0.7816091954022989,
+   "image_leak_rate": 0.14893617021276595,
+   "recall_by_size": {
+    "small": 0.3,
+    "medium": 0.8461538461538461,
+    "large": 0.7857142857142857
+   }
+  },
+  {
+   "threshold": 0.9,
+   "tp": 46,
+   "fp": 5,
+   "fn": 41,
+   "precision": 0.9019607843137255,
+   "recall": 0.5287356321839081,
+   "f1": 0.6666666666666667,
+   "image_miss_rate": 0.3617021276595745,
+   "false_redaction_image_rate": 0.08333333333333333,
+   "coverage_recall": 0.6091954022988506,
+   "image_leak_rate": 0.23404255319148937,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.6410256410256411,
+    "large": 0.75
+   }
+  }
+ ],
+ "misses": []
+}

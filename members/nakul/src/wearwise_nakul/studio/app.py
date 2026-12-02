@@ -316,13 +316,37 @@ class StudioApp:
             pass
         return out
 
+    def _wear_stats(self) -> dict:
+        """group_id -> last_worn_days (None = never) and times_worn, from the worn log."""
+        by_id = {i["item_id"]: i for i in self._items_view()}
+        m2g = {m: g["group_id"] for g in self._wardrobe(by_id) for m in g["members"]}
+        look_groups = {}
+        for lk in self.store.looks():
+            gids = [m2g.get(r) for r in lk["item_ids"]]
+            if gids and all(gids):
+                look_groups[lk["look_id"]] = gids
+        last: dict = {}
+        count: dict = {}
+        for w in self.store.worn(100000):
+            for g in look_groups.get(w["look_id"], []):
+                count[g] = count.get(g, 0) + 1
+                if g not in last or w["day"] > last[g]:
+                    last[g] = w["day"]
+        today = datetime.now().date()
+        return {g: {"last_worn_days": (today - datetime.strptime(d, "%Y-%m-%d").date()).days,
+                    "times_worn": count[g]} for g, d in last.items()}
+
     def outfits(self) -> dict:
         if self.outfit_engine is None:
             return {"status": "unavailable",
                     "reason": "no outfit engine connected (start with --outfit-engine module:function)"}
+        wear = self._wear_stats()
         wardrobe = [{"group_id": g["group_id"], "item_ids": g["members"],
                      "garment_class": g["classes"][0] if g["classes"] else None, "classes": g["classes"],
-                     "cutout_paths": [str(self.batch / c) for c in g["cutouts"]]} for g in self.state()["wardrobe"]]
+                     "cutout_paths": [str(self.batch / c) for c in g["cutouts"]],
+                     "display_cutout": str(self.batch / g["display"]), "partial": g["partial"],
+                     **wear.get(g["group_id"], {"last_worn_days": None, "times_worn": 0})}
+                    for g in self.state()["wardrobe"]]
         try:
             raw = self.outfit_engine(wardrobe)
         except Exception as exc:

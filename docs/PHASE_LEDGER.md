@@ -104,3 +104,9 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 - The 0.05 leak target is not met at any threshold (best 0.065 at thr 0.05, where 96.7% of public images get a false blur).
 - Blind-reference diagnostics: IoU 0.3 lifts recall 0.782 -> 0.836; pad 0.4 lowers leak 0.227 -> 0.136.
 - Pad rule (written before the sweep): smallest pad in {0.2,0.3,0.4,0.5} reaching the minimum adjudicated leak at thr 0.5; ties -> smaller pad.
+
+## 2026-12-01
+- Padding: literal pad rule (min leak) selects 0.5; 0.4 was committed using the <=5% target. Final choice per the retrieval/area check rule written on 2026-12-01 (0.5 if R@1 cost <= 2 points and garment-only blurred area < 2%, else 0.4).
+- MediaPipe on 360 contributor photos (Malhar's file, floor 0.1, 933 detections): garment-only photos with a detection at score 0.3/0.5/0.7/0.9 = 41/6/1/0 of 180; worn photos with a detection = 158/122/100/46 of 180. YuNet at 0.5: 13/180 garment-only.
+- Union rule (written before scoring): adopt YuNet 0.5 + MediaPipe t only if adjudicated image leak <= 4/46 AND garment-only false-blur share <= 0.10.
+- Attribute final_eval go-ahead (conditions: PR #57 merged, command in PR before run, T=1.31 fixed, final_eval support counts, one run).
