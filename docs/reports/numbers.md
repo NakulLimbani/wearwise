@@ -16,6 +16,7 @@
 | malhar: docs/experiments/malhar/yolo26n_seg_640_e60_s2/scores_dev.json | 399 | 825 | 0.4496 | 0.5869 | 0.4797 | 0.4420 | 0.5565 |
 | malhar: docs/experiments/malhar/yolo26n_seg_640_multipart_e60_s0/scores_calibration.json | 394 | 826 | 0.4624 | 0.5914 | 0.5005 | 0.4911 | 0.6110 |
 | malhar: docs/experiments/malhar/yolo26n_seg_640_multipart_e60_s0/scores_dev.json | 399 | 825 | 0.4841 | 0.6052 | 0.5249 | 0.5117 | 0.6115 |
+| malhar: docs/experiments/malhar/yolo26n_seg_640_multipart_e60_s0/scores_final_eval.json | 1158 | 2031 | 0.4732 | 0.5907 | 0.5176 | 0.4820 | 0.6849 |
 | malhar: docs/experiments/malhar/yolo26s_seg_640_e60_s0/scores_calibration.json | 394 | 826 | 0.4326 | 0.5797 | 0.4586 | 0.4182 | 0.5420 |
 | malhar: docs/experiments/malhar/yolo26s_seg_640_e60_s0/scores_dev.json | 399 | 825 | 0.4558 | 0.5877 | 0.4820 | 0.4487 | 0.5771 |
 

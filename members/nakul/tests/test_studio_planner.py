@@ -128,3 +128,20 @@ def test_worn_only_garments_are_flagged_partial_and_left_out_of_autofill(tmp_pat
     assert app.autofill({**body, "include_partial": True})["filled"] == 1
     app.autofill({**body, "include_partial": True, "apply": True})
     assert app.store.looks()[0]["title"] == "tops + trousers"
+
+def test_outfit_engine_receives_wear_history(tmp_path):
+    from datetime import date, timedelta
+
+    _batch(tmp_path)
+    seen = []
+    app = StudioApp(tmp_path, outfit_engine=lambda w: seen.append(w) or [])
+    for i in ("p1-i00", "p1-i01"):
+        app.store.review(i, "accept", None, True)
+    lid = app.save_look("x", ["p1-i00", "p1-i01"])["look_id"]
+    app.outfits()
+    assert all(e["last_worn_days"] is None and e["times_worn"] == 0 for e in seen[0])
+    app.store.log_worn((date.today() - timedelta(days=3)).isoformat(), lid)
+    app.outfits()
+    assert {e["group_id"]: (e["last_worn_days"], e["times_worn"]) for e in seen[1]} == {
+        "p1-i00": (3, 1), "p1-i01": (3, 1)}
+    assert all(e["display_cutout"].endswith(".png") and e["partial"] is False for e in seen[1])
