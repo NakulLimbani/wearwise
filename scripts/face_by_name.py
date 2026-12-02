@@ -94,7 +94,7 @@ def main(argv=None) -> int:
     ap.add_argument("--images", type=Path, required=True)
     ap.add_argument("--a", required=True)
     ap.add_argument("--b", required=True)
-    ap.add_argument("--pad", type=float, default=0.4)
+    ap.add_argument("--pad", type=float, default=0.5)
     ap.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
     r = compare(a.images, a.a, a.b, a.pad)
