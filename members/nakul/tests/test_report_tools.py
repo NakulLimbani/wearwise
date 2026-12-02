@@ -155,3 +155,19 @@ def test_false_blur_area_grows_with_padding():
     small = mod.summarize(rows, thresholds=(0.5,), pad=0.2)[0]["mean_blurred_area_share"]
     large = mod.summarize(rows, thresholds=(0.5,), pad=0.5)[0]["mean_blurred_area_share"]
     assert large > small > 0
+
+def test_assemble_report_notebook(tmp_path):
+    rs = _load("report_sections")
+    d = tmp_path / "s"
+    rs.init(d)
+    mod = _load("assemble_report")
+    try:
+        mod.build_notebook(d, title="T")
+        raised = False
+    except ValueError:
+        raised = True
+    assert raised
+    for sid, *_ in rs.SECTIONS:
+        (d / f"{sid}.md").write_text(f"## {sid}\n\nBody text.\n", encoding="utf-8")
+    nb = mod.build_notebook(d, title="T", numbers_md="| a |\n")
+    assert nb["nbformat"] == 4 and sum(1 for c in nb["cells"] if c["cell_type"] == "markdown") >= len(rs.SECTIONS) + 2

@@ -73,6 +73,7 @@ def collect(root) -> dict:
         "face_audit_blind_reference": _faces(_read(root, f"{EXP}/yunet_scores_blind.json"), (0.05, 0.3, 0.5, 0.8)),
         "face_audit_adjudicated_reference": _faces(_read(root, f"{EXP}/yunet_scores_adjudicated.json"), (0.05, 0.3, 0.5, 0.8, 0.9)),
         "garment_only_blur": _read(root, f"{EXP}/garment_only_blur.json"),
+        "face_audit_strict_reference": _faces(_read(root, f"{EXP}/yunet_scores_strict.json"), (0.05, 0.3, 0.5, 0.7, 0.9)),
     }
     found = {}
     base = root / "docs/experiments/malhar"
@@ -176,7 +177,8 @@ def to_markdown(d: dict) -> str:
                      f"{_f(r['false_redaction_image_rate'])} | {_f(r['coverage_recall'])} |")
 
     for key, title in (("face_audit_blind_reference", "independent blind reference"),
-                       ("face_audit_adjudicated_reference", "adjudicated reference, disagreements resolved")):
+                       ("face_audit_adjudicated_reference", "adjudicated reference, disagreements resolved"),
+                       ("face_audit_strict_reference", "strict reference, uncertain boxes counted as faces")):
         fb = d.get(key)
         if not fb:
             continue
