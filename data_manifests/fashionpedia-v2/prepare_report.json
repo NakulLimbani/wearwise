@@ -1,0 +1,235 @@
+{
+ "base_version": "fashionpedia-v1",
+ "candidate_images": 45585,
+ "dataset_version": "fashionpedia-v2",
+ "instances_per_class": {
+  "v1_train": {
+   "dresses": 979,
+   "jumpsuits": 187,
+   "knitwear": 278,
+   "outerwear": 760,
+   "shorts": 324,
+   "skirts": 475,
+   "tops": 1709,
+   "trousers": 794
+  },
+  "v2_train": {
+   "dresses": 18324,
+   "jumpsuits": 845,
+   "knitwear": 2435,
+   "outerwear": 11459,
+   "shorts": 2609,
+   "skirts": 4861,
+   "tops": 21908,
+   "trousers": 12091
+  }
+ },
+ "removed_eval_images": 793,
+ "removed_examples": [
+  {
+   "already_in_eval_partition": false,
+   "file_name": "182d8e37f1ce1fe1b48b948c88902e06.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 1249,
+   "nearest_eval_file": "c59fedbe7feccf9a48e86e1a0c271d72.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "85e269e0a9e5b22123e57913bb27b2df.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 1725,
+   "nearest_eval_file": "715edaa63600d811aad2955f4f7771e3.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "ce23131449011d8877d1066ef81193b8.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 3539,
+   "nearest_eval_file": "bae1cba39a5f9beeb9f00884d9d7a3f5.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "d27d1e578602f948c3a43be6ad90ede5.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 3657,
+   "nearest_eval_file": "a81e92c43072df762767a31b1ad567b3.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "fee00ae17df4c334fefc8bdfd235e069.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 4277,
+   "nearest_eval_file": "3ad5d10ce72e2f215155d2f5699047d5.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "42a1f86a0982ce0089ce9a5f14934b82.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 5451,
+   "nearest_eval_file": "d757b904d01404c68e7ca5453c10a2b6.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "b92fc806c2a880e0ff42719f82b98620.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 12346,
+   "nearest_eval_file": "e58b172581a1b2e4d7ed70620b23d2be.jpg",
+   "nearest_eval_source": "official_val",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "a6a03ba6b097882584c2435ce6cf18ee.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 18794,
+   "nearest_eval_file": "e2b06c8d1db454653dbac65d0f8be62a.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "6abcee5e6c3f969a0fd3639ce0b78383.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 25723,
+   "nearest_eval_file": "1568134e0ed3dda10f0956989fb6d8a9.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "e5cb45d4817abf947c1e17f2006ad9b3.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 26102,
+   "nearest_eval_file": "1568134e0ed3dda10f0956989fb6d8a9.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "5a6f288f4ed4bd81bf7cc9192f65999f.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 26462,
+   "nearest_eval_file": "de4feb6baf255af49d99d4d2d6bc22d3.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "b111b33c094e7458a5225399d32db57d.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 27030,
+   "nearest_eval_file": "d14b58173e059b7d5592cc3eb115e1a4.jpg",
+   "nearest_eval_source": "official_val",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "1302f77dab1206c1080ce89c8c74a9a5.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 28238,
+   "nearest_eval_file": "1568134e0ed3dda10f0956989fb6d8a9.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "54d18a1926d7353c36546905a11da455.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 28906,
+   "nearest_eval_file": "5e1b367f14040204f6e36c17c986983d.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "e9af2566619628c57ddcca463dc76668.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 29112,
+   "nearest_eval_file": "1568134e0ed3dda10f0956989fb6d8a9.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "f0738101835965d298e7d25472410f2a.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 30154,
+   "nearest_eval_file": "05b5e806121325fe0b9879c18f146f39.jpg",
+   "nearest_eval_source": "official_val",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "c1065de415a572e9d00881154038c8ae.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 30952,
+   "nearest_eval_file": "a2d2041ec86da596439a8fd74575ce0b.jpg",
+   "nearest_eval_source": "official_val",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "5628e73e0848937e90d2d5276b67583a.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 30996,
+   "nearest_eval_file": "1568134e0ed3dda10f0956989fb6d8a9.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "4a514c5abf096ef1286301f3d545a0d5.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 31340,
+   "nearest_eval_file": "d0ec0bfd1c20b25c6680c171d2149d8d.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  },
+  {
+   "already_in_eval_partition": false,
+   "file_name": "8f6d3ea892174fc8a0a8d8c29068341d.jpg",
+   "hamming": 0,
+   "identical_bytes": false,
+   "image_id": 31924,
+   "nearest_eval_file": "61f2d9db6e6a9be031c4edc6b135370f.jpg",
+   "nearest_eval_source": "dev/calibration",
+   "retained_v1_train": false
+  }
+ ],
+ "removed_near_duplicates": 353,
+ "v1_train_images": 3207,
+ "v1_train_near_eval_examples": [],
+ "v1_train_near_eval_retained": 0,
+ "v2_train_images": 44439
+}

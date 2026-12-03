@@ -121,6 +121,8 @@ def export_canonical(
     tax: GarmentTaxonomy,
     out_dir: Path,
     cfg: ExportConfig,
+    *,
+    evaluation_reference_dir: Path | None = None,
 ) -> dict[str, Path]:
     """One canonical reference JSON per partition; every model is evaluated against these."""
     info = {
@@ -140,6 +142,12 @@ def export_canonical(
                      skip_empty=not cfg.final_eval_include_empty)
     out["final_eval"] = out_dir / "final_eval.coco.json"
     write_json(out["final_eval"], doc)
+    if evaluation_reference_dir is not None:
+        for part in ("dev", "calibration", "final_eval"):
+            source = evaluation_reference_dir / f"{part}.coco.json"
+            if not source.is_file():
+                raise FileNotFoundError(f"missing frozen evaluation reference: {source}")
+            shutil.copyfile(source, out[part])
     write_json(out_dir / "class_map.json", class_map(tax, cfg, manifest))
     return out
 

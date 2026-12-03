@@ -118,3 +118,8 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 - Strict reference (unsure boxes counted as faces; 87 faces, 47 images), YuNet pad 0.2: thr 0.3 leak 5/47, thr 0.5 leak 9/47 (adjudicated: 6/46).
 - Report format: one team report with individual contribution statements (professor/TA).
 - GCP: $100 credit active (Dec 1, 2026 - Nov 13, 2027). Full-data run pre-registered in docs/experiments/fulldata_plan.md.
+
+## 2026-12-02 (evening)
+- Face blur FINAL: YuNet threshold 0.5, pad 0.5. Adjudicated reference: image leak 1/46 (Wilson 95% CI 0.4-11%), coverage 0.986, recall 0.886, false-blur images 0.267. Strict reference: leak 5/47 (4.6-23%), coverage 0.908, recall 0.828. Garment-only: 13/180 photos (7.2%), mean blurred area 1.48%. 5% target met on the adjudicated reference only.
+- Completion baseline (mirror symmetry, per-contributor galleries): 97/177 worn masks changed; R@1 0.915 -> 0.927 (diff +0.011, 95% CI -0.023 to +0.044); mAP 0.923 -> 0.921 (-0.002, CI -0.013 to +0.007). No detectable effect; raw R@1 is near ceiling (0.915).
+- Contributors verbally agreed to completion-example figures (garment crops only).
