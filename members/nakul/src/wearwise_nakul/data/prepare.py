@@ -6,7 +6,8 @@ import json
 import logging
 import math
 import platform
-from dataclasses import dataclass
+from copy import deepcopy
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,7 @@ from wearwise_nakul.data.config import DataConfig
 from wearwise_nakul.data.filtering import FilterResult, filter_instances
 from wearwise_nakul.data.hashing import (
     HashCache,
+    ImageHash,
     hash_images,
     nearest_hamming,
     to_uint64,
@@ -246,6 +248,199 @@ def prepare(cfg: DataConfig, paths: DataPaths) -> Path:
     return path
 
 
+def prepare_full(base_manifest: dict[str, Any], cfg: DataConfig, paths: DataPaths) -> tuple[Path, Path]:
+    """Derive a full eligible-train manifest while preserving v1's dev/calibration split."""
+    base_version = base_manifest["dataset_version"]
+    if cfg.dataset_version == base_version:
+        raise ValueError("full-train dataset_version must differ from base_version")
+    if base_manifest.get("provisional"):
+        raise ValueError("cannot derive a full-train manifest from a provisional base manifest")
+
+    base_cfg = config_from_manifest(base_manifest, cfg)
+    cfg = DataConfig(
+        dataset_version=cfg.dataset_version,
+        taxonomy_version=base_cfg.taxonomy_version,
+        seed=base_cfg.seed,
+        paths=cfg.paths,
+        filter=base_cfg.filter,
+        selection=replace(base_cfg.selection, available_only=False),
+        split=base_cfg.split,
+        export=cfg.export,
+    )
+    cfg.validate()
+    paths.require("train_json", "val_json", "train_images", "val_images")
+    data = load_data(cfg, paths)
+    if data.train.sha256 != base_manifest["source_files"]["train_json"]["sha256"]:
+        raise ValueError("train_json differs from the source used to build the base manifest")
+    if data.val.sha256 != base_manifest["source_files"]["val_json"]["sha256"]:
+        raise ValueError("val_json differs from the source used to build the base manifest")
+
+    base_parts = base_manifest["partitions"]
+    if set(base_parts) != {"train", "dev", "calibration"}:
+        raise ValueError("base manifest must contain train, dev, and calibration partitions")
+    v1_train = set(base_parts["train"])
+    eval_train_ids = set(base_parts["dev"]) | set(base_parts["calibration"])
+    candidates = sorted(data.f_train.by_image)
+    if not candidates or not v1_train.issubset(candidates):
+        raise ValueError("base train partition contains images not eligible under the base filter")
+    if not eval_train_ids.issubset(candidates):
+        raise ValueError("base dev/calibration contains images not eligible under the base filter")
+
+    resolver = ImageResolver(paths.train_images, paths.val_images)
+    cache = HashCache(paths.artifact_dir(base_version) / "hash_cache.json")
+    candidate_hashes = hash_images(candidates, data.train, SOURCE_TRAIN, resolver, cache, "hash full train candidates")
+    eval_train_order = sorted(eval_train_ids)
+    official_val_ids = sorted(r["image_id"] for r in base_manifest["official_val"]["images"])
+    if not set(official_val_ids).issubset(data.val.images):
+        raise ValueError("base manifest official_val contains image ids missing from val_json")
+    train_eval_hashes = hash_images(
+        eval_train_order, data.train, SOURCE_TRAIN, resolver, cache, "hash frozen train evaluation"
+    )
+    val_eval_hashes = hash_images(
+        official_val_ids, data.val, SOURCE_VAL, resolver, cache, "hash official val"
+    )
+    eval_hashes: list[tuple[str, int, str, ImageHash]] = [
+        ("dev/calibration", iid, data.train.images[iid]["file_name"], train_eval_hashes[iid])
+        for iid in eval_train_order
+    ]
+    eval_hashes.extend(
+        ("official_val", iid, data.val.images[iid]["file_name"], val_eval_hashes[iid])
+        for iid in official_val_ids
+    )
+    eval_hashes.sort(key=lambda r: (r[0], r[1], r[2]))
+    eval_dhash = to_uint64([r[3].dhash for r in eval_hashes])
+    candidate_dhash = to_uint64([candidate_hashes[i].dhash for i in candidates])
+    distances, nearest = nearest_hamming(candidate_dhash, eval_dhash)
+    eval_sha = {r[3].sha256 for r in eval_hashes}
+    records_by_id = {r["image_id"]: r for r in base_manifest["images"]}
+    excluded: list[dict[str, Any]] = []
+    for pos, iid in enumerate(candidates):
+        dist = int(distances[pos])
+        ref = eval_hashes[int(nearest[pos])]
+        identical = candidate_hashes[iid].sha256 in eval_sha
+        is_eval_id = iid in eval_train_ids
+        if identical or dist <= cfg.split.near_duplicate_hamming or is_eval_id:
+            excluded.append({
+                "image_id": iid,
+                "file_name": data.train.images[iid]["file_name"],
+                "nearest_eval_source": ref[0],
+                "nearest_eval_file": ref[2],
+                "hamming": dist,
+                "identical_bytes": identical,
+                "already_in_eval_partition": is_eval_id,
+                "retained_v1_train": iid in v1_train,
+            })
+
+    excluded_ids = {r["image_id"] for r in excluded}
+    train_ids = sorted((set(candidates) - excluded_ids) | v1_train)
+    partitions = {
+        "train": train_ids,
+        "dev": list(base_parts["dev"]),
+        "calibration": list(base_parts["calibration"]),
+    }
+
+    image_records: list[dict[str, Any]] = []
+    used_groups = {int(r["group_id"]) for r in base_manifest["images"]}
+    next_group = max(used_groups | set(candidates) | eval_train_ids, default=-1) + 1
+    for part, ids in partitions.items():
+        for iid in sorted(ids):
+            old = records_by_id.get(iid)
+            group_id = int(old["group_id"]) if old else next_group
+            if old is None:
+                next_group += 1
+            insts = data.f_train.by_image[iid]
+            class_counts = {c.key: 0 for c in data.taxonomy.classes}
+            for inst in insts:
+                class_counts[inst.class_key] += 1
+            h = candidate_hashes[iid]
+            image_records.append({
+                "image_id": iid,
+                "file_name": data.train.images[iid]["file_name"],
+                "partition": part,
+                "group_id": group_id,
+                "sha256": h.sha256,
+                "dhash": f"{h.dhash:016x}",
+                "n_instances": len(insts),
+                "class_counts": class_counts,
+            })
+    image_records.sort(key=lambda r: r["image_id"])
+    summary = {
+        part: {
+            "images": len(ids),
+            "instances_per_class": {
+                c.key: sum(
+                    1 for iid in ids for inst in data.f_train.by_image[iid] if inst.class_key == c.key
+                )
+                for c in data.taxonomy.classes
+            },
+        }
+        for part, ids in partitions.items()
+    }
+    v1_class_counts = {
+        c.key: sum(1 for iid in v1_train for inst in data.f_train.by_image[iid] if inst.class_key == c.key)
+        for c in data.taxonomy.classes
+    }
+    v2_class_counts = summary["train"]["instances_per_class"]
+    removed = [r for r in excluded if not r["retained_v1_train"]]
+    removed_near_duplicates = [
+        r for r in removed
+        if not r["already_in_eval_partition"] and (r["identical_bytes"] or r["hamming"] <= cfg.split.near_duplicate_hamming)
+    ]
+    removed_near_duplicates.sort(
+        key=lambda r: (not r["identical_bytes"], r["hamming"], r["image_id"])
+    )
+    forced = [r for r in excluded if r["retained_v1_train"]]
+    report = {
+        "base_version": base_version,
+        "dataset_version": cfg.dataset_version,
+        "candidate_images": len(candidates),
+        "removed_eval_images": sum(1 for r in removed if r["already_in_eval_partition"]),
+        "removed_near_duplicates": len(removed_near_duplicates),
+        "removed_examples": removed_near_duplicates[:20],
+        "v1_train_near_eval_retained": len(forced),
+        "v1_train_near_eval_examples": forced[:20],
+        "v1_train_images": len(v1_train),
+        "v2_train_images": len(train_ids),
+        "instances_per_class": {"v1_train": v1_class_counts, "v2_train": v2_class_counts},
+    }
+
+    manifest = deepcopy(base_manifest)
+    manifest.update({
+        "dataset_version": cfg.dataset_version,
+        "config": cfg.to_manifest_dict(),
+        "provisional": False,
+        "image_availability": {
+            "mode": "full_required",
+            "train_eligible_in_json": len(candidates),
+            "train_eligible_on_disk": len(candidates),
+            "val_images_in_json": len(data.val.images),
+            "val_images_checked": len(official_val_ids),
+        },
+        "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "tool_versions": {"python": platform.python_version(), "numpy": np.__version__},
+        "partitions": partitions,
+        "images": image_records,
+        "near_duplicate_groups": [
+            group for group in base_manifest.get("near_duplicate_groups", [])
+            if set(group).issubset(set(iid for ids in partitions.values() for iid in ids))
+        ],
+        "val_near_duplicate_check": "performed against v1 dev/calibration and official_val",
+        "excluded_eval_near_duplicates": excluded,
+        "summary": summary,
+        "derived_from": base_manifest["content_sha256"],
+        "derived_from_dataset_version": base_version,
+    })
+    manifest["subsets"] = deepcopy(base_manifest["subsets"])
+    out_manifest = write_manifest(manifest, paths.manifest_dir)
+    problems = verify_manifest(load_manifest_raw(out_manifest))
+    if problems:
+        raise RuntimeError(f"freshly written full-train manifest failed verification: {problems}")
+    report_path = paths.manifest_dir / "prepare_report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, indent=1, sort_keys=True), encoding="utf-8", newline="\n")
+    return out_manifest, report_path
+
+
 def load_manifest_raw(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -265,4 +460,4 @@ def config_from_manifest(manifest: dict[str, Any], current: DataConfig) -> DataC
     )
 
 
-__all__ = ["prepare", "load_data", "load_manifest", "load_manifest_raw", "config_from_manifest", "LoadedData"]
+__all__ = ["prepare", "prepare_full", "load_data", "load_manifest", "load_manifest_raw", "config_from_manifest", "LoadedData"]

@@ -7,3 +7,5 @@
 - Stop rule: stop and report as incomplete if spend exceeds $60 or the projected total exceeds $70.
 - Weak-label OOD check (leak-free): contributor-photo class-match rate with the garment sheet (retr prepare-photos), v1 vs v2.
 - Known limitation: near-duplicate filtering does not remove same-photoshoot images, so v2 calibration/final gains may include shoot-level leakage; the OOD check guards against over-claiming.
+- Time stop (added 2026-12-02): if training is not finished by 2026-12-05 12:00 ET, evaluate the best checkpoint so far on dev and calibration, reported as INCOMPLETE; the adoption rule is unchanged. Nothing is tuned after seeing calibration or final_eval.
+- Micro-batch may differ from v1 (effective batch stays 16). On-demand GPU. Contributor photos never leave the laptop.

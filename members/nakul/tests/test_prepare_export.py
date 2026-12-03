@@ -6,7 +6,7 @@ import pytest
 from wearwise_nakul.data.exports import export_canonical, export_rfdetr, export_yolo
 from wearwise_nakul.data.manifest import ManifestError, load_manifest, verify_manifest
 from wearwise_nakul.data.paths import ImageResolver
-from wearwise_nakul.data.prepare import config_from_manifest, load_data, prepare
+from wearwise_nakul.data.prepare import config_from_manifest, load_data, prepare, prepare_full
 
 
 @pytest.fixture
@@ -75,6 +75,48 @@ def test_exports_are_consistent(prepared, mini):
     report = json.loads((yo / "conversion_report.json").read_text())
     assert report["instances_written"] > 0 and report["polygon_vs_mask_iou"]["mean"] > 0.9
     assert "names:" in (yo / "data.yaml").read_text()
+
+
+def test_prepare_full_keeps_v1_eval_partitions_and_exports_them_byte_identically(mini):
+    base_path = prepare(mini["cfg"], mini["paths"])
+    base = load_manifest(base_path)
+    target_paths = replace(mini["paths"], manifest_dir=mini["tmp"] / "v2-manifest")
+    target_cfg = replace(mini["cfg"], dataset_version="fashionpedia-v2")
+    manifest_path, report_path = prepare_full(base, target_cfg, target_paths)
+    v2 = load_manifest(manifest_path)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+
+    assert v2["derived_from"] == base["content_sha256"]
+    assert v2["derived_from_dataset_version"] == "fashionpedia-v1"
+    assert v2["provisional"] is False
+    assert v2["partitions"]["dev"] == base["partitions"]["dev"]
+    assert v2["partitions"]["calibration"] == base["partitions"]["calibration"]
+    assert set(base["partitions"]["train"]).issubset(v2["partitions"]["train"])
+    assert not (set(v2["partitions"]["train"]) & (
+        set(base["partitions"]["dev"]) | set(base["partitions"]["calibration"])
+    ))
+    assert 30 not in v2["partitions"]["train"]
+    assert report["candidate_images"] == 30
+    assert report["v1_train_images"] == len(base["partitions"]["train"])
+    assert report["v2_train_images"] == len(v2["partitions"]["train"])
+    assert any(r["image_id"] == 30 for r in v2["excluded_eval_near_duplicates"])
+    assert any(r["image_id"] == 30 for r in report["removed_examples"])
+    assert verify_manifest(v2) == []
+
+    base_cfg = config_from_manifest(base, mini["cfg"])
+    base_data = load_data(base_cfg, mini["paths"])
+    base_canonical = export_canonical(
+        base, base_data.train, base_data.val, base_data.f_train, base_data.f_val,
+        base_data.taxonomy, mini["tmp"] / "base-canonical", base_cfg.export,
+    )
+    target_data = load_data(config_from_manifest(v2, target_cfg), target_paths)
+    target_canonical = export_canonical(
+        v2, target_data.train, target_data.val, target_data.f_train, target_data.f_val,
+        target_data.taxonomy, mini["tmp"] / "target-canonical", target_cfg.export,
+        evaluation_reference_dir=mini["tmp"] / "base-canonical",
+    )
+    for split in ("dev", "calibration", "final_eval"):
+        assert target_canonical[split].read_bytes() == base_canonical[split].read_bytes()
 
 
 def test_overfit_subset_uses_same_images_for_train_and_valid(prepared, mini):

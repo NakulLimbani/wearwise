@@ -1,4 +1,4 @@
-"""wearwise-nakul data {show-config,audit,prepare,verify-manifest,export,attribute-stats}"""
+"""wearwise-nakul data {show-config,audit,prepare,prepare-full,verify-manifest,export,attribute-stats}"""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from wearwise_nakul.data.paths import (
     load_dotenv,
     resolve_paths,
 )
-from wearwise_nakul.data.prepare import config_from_manifest, load_data, prepare
+from wearwise_nakul.data.prepare import config_from_manifest, load_data, prepare, prepare_full
 
 
 def _common(p: argparse.ArgumentParser) -> None:
@@ -104,6 +104,33 @@ def cmd_prepare(args) -> int:
     return 0
 
 
+def cmd_prepare_full(args) -> int:
+    cfg, paths, root = _setup(args)
+    if not args.dataset_version:
+        raise ValueError("--dataset-version is required for data prepare-full")
+    base_path = Path(args.base_manifest) if args.base_manifest else (
+        root / "data_manifests" / args.base_version
+    )
+    base_manifest = load_manifest(base_path)
+    if base_manifest["dataset_version"] != args.base_version:
+        raise ValueError(
+            f"base manifest version {base_manifest['dataset_version']!r} "
+            f"does not match --base-version {args.base_version!r}"
+        )
+    manifest_path, report_path = prepare_full(base_manifest, cfg, paths)
+    manifest = load_manifest(manifest_path)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    print(f"manifest: {manifest_path}")
+    print(f"prepare report: {report_path}")
+    print(f"content_sha256: {manifest['content_sha256']}")
+    print(f"eligible candidates: {report['candidate_images']}")
+    print(f"removed near duplicates: {report['removed_near_duplicates']}")
+    print(f"v1 train images retained despite eval similarity: {report['v1_train_near_eval_retained']}")
+    print(f"v2 train images: {report['v2_train_images']}")
+    print(f"instances per class: {report['instances_per_class']}")
+    return 0
+
+
 def cmd_verify(args) -> int:
     _, paths, _ = _setup(args)
     target = Path(args.manifest) if args.manifest else paths.manifest_dir
@@ -117,7 +144,7 @@ def cmd_verify(args) -> int:
 
 
 def cmd_export(args) -> int:
-    cfg, paths, _ = _setup(args)
+    cfg, paths, root = _setup(args)
     manifest = load_manifest(Path(args.manifest) if args.manifest else paths.manifest_dir)
     cfg = config_from_manifest(manifest, cfg)
     paths.require("train_json", "val_json", "train_images")
@@ -131,8 +158,18 @@ def cmd_export(args) -> int:
     v = cfg.dataset_version
     fmt = args.format
     if fmt in ("canonical", "all"):
+        evaluation_reference_dir = None
+        base_version = manifest.get("derived_from_dataset_version")
+        if base_version:
+            base_manifest = load_manifest(root / "data_manifests" / base_version)
+            if base_manifest["content_sha256"] != manifest.get("derived_from"):
+                raise ValueError("derived-from manifest hash does not match the recorded base manifest")
+            evaluation_reference_dir = (
+                root / "data_manifests" / base_version / "canonical"
+            )
         out = export_canonical(manifest, data.train, data.val, data.f_train, data.f_val,
-                               data.taxonomy, base / "canonical" / v, cfg.export)
+                               data.taxonomy, base / "canonical" / v, cfg.export,
+                               evaluation_reference_dir=evaluation_reference_dir)
         print("canonical:", {k: str(p) for k, p in out.items()})
     if fmt in ("rfdetr", "all"):
         p = export_rfdetr(manifest, data.train, data.f_train, data.taxonomy, resolver,
@@ -417,7 +454,7 @@ def cmd_retr_completion(args) -> int:
     enc = FrozenEncoder(args.encoder, device=args.device, pool="cls")
     res = evaluate_completion(rows, Path(args.root), enc, COMPLETERS[args.completer], mode=args.mode,
                               n_resamples=args.resamples,
-                              example_dir=Path(args.examples_dir) if args.examples_dir else None)
+                              example_dir=Path(args.examples_dir) if args.examples_dir else None, scope=args.scope)
     res["completer"] = args.completer
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -442,6 +479,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--image-size-sample", type=int, default=500)
     p.set_defaults(fn=cmd_audit)
     p = data.add_parser("prepare"); _common(p); p.set_defaults(fn=cmd_prepare); p.add_argument("--available-only", action="store_true")
+    p = data.add_parser("prepare-full"); _common(p)
+    p.add_argument("--base-version", required=True)
+    p.add_argument("--base-manifest", default=None)
+    p.set_defaults(fn=cmd_prepare_full)
     p = data.add_parser("verify-manifest"); _common(p)
     p.add_argument("--manifest", default=None); p.set_defaults(fn=cmd_verify)
     p = data.add_parser("export"); _common(p)
@@ -585,6 +626,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--examples-dir", default=None)
     p.add_argument("--resamples", type=int, default=10000)
     p.add_argument("--device", default=None)
+    p.add_argument("--scope", choices=["contributor", "pooled"], default="contributor")
     p.set_defaults(fn=cmd_retr_completion)
 
     priv = top.add_parser("privacy").add_subparsers(dest="cmd", required=True)
