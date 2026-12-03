@@ -49,7 +49,7 @@ COMPLETERS: dict[str, Completer] = {"identity": identity_completer, "mirror": mi
 
 def evaluate_completion(rows: list[Instance], root, encoder, completer: Completer, *,
                         mode: str = "masked_neutral_fill", n_resamples: int = 10000, seed: int = 0,
-                        example_dir=None, max_examples: int = 12) -> dict:
+                        example_dir=None, max_examples: int = 12, scope: str = "contributor") -> dict:
     root = Path(root)
     static = [r for r in rows if r.photo_type != "worn" and r.mask_path]
     worn = [r for r in rows if r.photo_type == "worn" and r.mask_path]
@@ -69,9 +69,12 @@ def evaluate_completion(rows: list[Instance], root, encoder, completer: Complete
     done = {"hit@1": [], "ap": []}
     clusters: list[str] = []
     applied = 0
-    for c in sorted({r.contributor_id for r in worn}):
-        wi = [k for k, r in enumerate(worn) if r.contributor_id == c]
-        si = [k for k, r in enumerate(static) if r.contributor_id == c]
+    if scope not in ("contributor", "pooled"):
+        raise ValueError("scope must be 'contributor' or 'pooled'")
+    groups = [None] if scope == "pooled" else sorted({r.contributor_id for r in worn})
+    for c in groups:
+        wi = [k for k, r in enumerate(worn) if c is None or r.contributor_id == c]
+        si = [k for k, r in enumerate(static) if c is None or r.contributor_id == c]
         if not wi or not si:
             continue
         ql = np.array([worn[k].garment_id for k in wi])
@@ -83,13 +86,13 @@ def evaluate_completion(rows: list[Instance], root, encoder, completer: Complete
         for key in raw:
             raw[key].append(pr[key])
             done[key].append(pd[key])
-        clusters += [c] * len(pr["query_index"])
+        clusters += [worn[wi[int(q)]].contributor_id for q in pr["query_index"]]
         applied += sum(1 for q in pr["query_index"] if metas[wi[int(q)]].get("applied"))
     arr_r = {k: np.concatenate(v) for k, v in raw.items()}
     arr_d = {k: np.concatenate(v) for k, v in done.items()}
     cl = np.array(clusters)
     result = {
-        "n_queries": int(len(cl)), "n_applied": int(applied), "mode": mode,
+        "n_queries": int(len(cl)), "n_applied": int(applied), "mode": mode, "scope": scope,
         "raw": {"recall@1": float(arr_r["hit@1"].mean()), "mAP": float(arr_r["ap"].mean())},
         "completed": {"recall@1": float(arr_d["hit@1"].mean()), "mAP": float(arr_d["ap"].mean())},
         "diff": {name: cluster_bootstrap_diff(arr_d[key], arr_r[key], cl, n_resamples, 0.95, seed)

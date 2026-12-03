@@ -51,3 +51,18 @@ def test_evaluate_completion_identity_has_zero_paired_difference(tmp_path):
     r = evaluate_completion(rows, tmp_path, FakeEncoder(), identity_completer, n_resamples=50)
     assert r["n_queries"] == 4 and r["n_applied"] == 0
     assert r["diff"]["recall@1"]["estimate"] == 0.0 and r["raw"] == r["completed"]
+
+def test_pooled_scope_searches_all_contributors_at_once(tmp_path):
+    colors = {"G1": (220, 30, 30), "G2": (30, 40, 210)}
+    rows = []
+    for c in ("C01", "C02"):
+        for g, col in colors.items():
+            for t in ("worn", "flat"):
+                name, mname = f"{c}_{g}_{t}.png", f"{c}_{g}_{t}_mask.png"
+                Image.fromarray(np.full((32, 32, 3), col, np.uint8)).save(tmp_path / name)
+                m = np.zeros((32, 32), np.uint8)
+                m[4:28, 4:28] = 255
+                Image.fromarray(m).save(tmp_path / mname)
+                rows.append(Instance(f"{c}-{g}-{t}", name, c, f"{c}-{g}", t, name, mname, None))
+    r = evaluate_completion(rows, tmp_path, FakeEncoder(), identity_completer, n_resamples=50, scope="pooled")
+    assert r["scope"] == "pooled" and r["n_queries"] == 4 and r["diff"]["recall@1"]["estimate"] == 0.0
