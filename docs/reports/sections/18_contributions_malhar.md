@@ -9,7 +9,7 @@
 
 - **Attributes (M3).** Selected 14 attributes using train and dev statistics and implemented the attribute configuration and builder (PR #11). Froze the attribute applicability, crop, matching, and calibration policy (PR #34). Implemented attribute data loading and crop generation (PR #43), metrics and evaluation tests (PR #52), and counts-only support tables for calibration and `final_eval` (PR #56). Completed the attribute model results, cross-fitted calibration, figures, and deployment configuration (PR #57). Implemented the fixed-temperature evaluation and CPU inference helper (PR #61), then completed the guarded `final_eval` run and submitted its results (PR #69).
 
-- **Face redaction (M4).** Independently annotated 60 public images without detector outputs and compared my annotations with the separately adjudicated reference, and implemented the MediaPipe Tasks API face detector adapter and audit runner, including folder mode for private contributor photos. Ran the detector on the public audit set and 360 contributor photos and submitted the results (PR #48).
+- **Face redaction (M4).** Independently annotated 60 public images without detector outputs, participated in reference adjudication, and implemented the MediaPipe Tasks API face detector adapter and audit runner, including folder mode for private contributor photos. Ran the detector on the public audit set and 360 contributor photos and submitted the results (PR #48).
 
 - **Outfits (M5).** Implemented the self-contained outfit suggestion engine and its unit tests, following Studio's expected interface (PR #55). My own end-to-end verification using the C01 demo remains pending.
 

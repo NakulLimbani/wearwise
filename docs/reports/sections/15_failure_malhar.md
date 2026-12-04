@@ -11,7 +11,19 @@
 
 4. **Tiny classes.** Jumpsuits have only 21 garments in `final_eval`. Their AP ranges from 0.119 for RF-DETR to 0.213 for my YOLO model. With such limited support, these results are noisy and should not be interpreted as a reliable ranking of model performance.
 
-**Qualitative examples.** Representative prediction failures should be included to illustrate the quantitative findings. In particular, useful examples include a coat predicted as a top and a multi-panel coat for which only one panel is segmented. These examples should be taken from the calibration predictions, with their image IDs and score thresholds recorded. **The image IDs, prediction visualizations, and thresholds are pending verification and are not included here rather than using unverified examples.**
+**Qualitative YOLO failure examples.**
+
+Three examples from the calibration predictions show outerwear garments classified as tops. The predictions were matched against ground-truth masks, and all three examples have high mask IoU, indicating that the garment was localized reasonably well even though its category was incorrect.
+
+| Calibration image ID | Ground-truth class | Predicted class | Prediction confidence | Mask IoU |
+|---|---|---|---:|---:|
+| 2259 | Outerwear | Tops | 0.5568 | 0.9387 |
+| 17942 | Outerwear | Tops | 0.7180 | 0.8693 |
+| 5725 | Outerwear | Tops | 0.3518 | 0.9456 |
+
+These cases illustrate a category-classification failure rather than primarily a localization failure: the predicted masks overlap strongly with the corresponding ground-truth masks, but the model assigns the wrong garment class. The examples are taken from the calibration split, using predictions with confidence of at least 0.30 and matched ground-truth masks with IoU of at least 0.20.
+
+The accompanying visualization shows the ground-truth contours in green and predicted contours in red.
 
 **Where the attribute model fails.**
 
@@ -19,7 +31,7 @@
 
 2. **Rare attributes.** High waist has AP of 0.36 against a prevalence of 0.14, straight has AP of 0.38, and low waist has AP of 0.42 with an F1 score of only 0.05 at the fixed threshold of 0.5. Although these attributes are ranked above their prevalence baselines, their predictions remain unreliable, particularly at a fixed classification threshold.
 
-3. **Overconfidence in the middle probability range.** Global temperature scaling does not fully correct the model's calibration. For predictions between 0.8 and 0.9, the mean predicted probability is 0.846, while only 76.4% of the pairs are positive. This indicates that confidence remains higher than the observed positive frequency in this range, which matters when probabilities are used to decide which attributes to display.
+3. **Overconfidence in the middle probability range.** Global temperature scaling does not fully correct the model's calibration. For predictions between 0.8 and 0.9, the mean predicted probability is 0.8492, while the observed positive fraction is 0.7211 (190 pairs). This indicates that confidence remains higher than the observed positive frequency in this range, which matters when probabilities are used to decide which attributes to display.
 
 4. **Errors inherited from the detector.** Incorrect predicted garment classes can change which attributes are considered applicable. For RF-DETR crops, 310 of 10,164 applicable pairs became UNKNOWN because of predicted-class applicability, while 278 non-applicable pairs were shown. Thus, some attribute-prediction limitations arise from upstream garment-class errors rather than the attribute classifier alone.
 

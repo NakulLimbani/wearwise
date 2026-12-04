@@ -1,21 +1,102 @@
 <!-- owner: Malhar | budget: 1.5 pages | hint: variants, seeds, label geometry, latency, final_eval -->
 ## Segmentation with YOLO26 and ablations
 
-**Setup.** I fine-tuned the COCO-pretrained YOLO26n-seg (3.09M parameters as loaded, 2.71M fused, 6.6 MB checkpoint) on the 3,207 training images, for 60 epochs at 640 px (batch 16, AdamW, lr 0.001, seed 0, patience 20 which never triggered) on one Kaggle T4. The default run took 58.1 s per epoch including validation (3,484 s in total, 4.3 GB peak GPU memory allocated). All predictions use `conf=0.001`, `max_det=100`, full-resolution masks, and are scored with the shared `scripts/score_results.py` against the canonical masks, so numbers are comparable with Nakul's RF-DETR-Seg. The model is selected by Ultralytics' fitness on dev; calibration is used only for reporting.
+### Setup
 
-**Variants.** Each variant changes one thing from the default run; all other settings, images and the seed are identical.
+I fine-tuned the COCO-pretrained YOLO26n-seg model (3.09M parameters as loaded, 2.71M fused, 6.6 MB checkpoint) on 3,207 training images for 60 epochs at 640 px resolution, using batch size 16, AdamW, learning rate 0.001, seed 0, and patience 20. Early stopping was not triggered. Training was performed on one Kaggle T4 GPU.
 
-| Variant | Dev mask AP | Calibration mask AP | Calibration AP50 / AP75 |
-|---|---|---|---|
-| Default, 640 px (primary, seed 0) | 0.4611 | 0.4027 | 0.5386 / 0.4298 |
-| (a) 384 px | 0.4199 | 0.3889 | 0.5405 / 0.4061 |
-| (b) multi-part training labels | 0.4841 | 0.4624 | 0.5914 / 0.5005 |
-| (c) YOLO26s-seg (11.4M parameters) | 0.4558 | 0.4326 | 0.5797 / 0.4586 |
+The default run took 58.1 seconds per epoch, including validation, for a total of 3,484 seconds. Peak allocated GPU memory was 4.3 GB. All predictions use `conf=0.001`, `max_det=100`, and full-resolution masks. Evaluation uses the shared `scripts/score_results.py` against the canonical masks, allowing comparison with Nakul's RF-DETR-Seg results. Model selection uses Ultralytics' fitness on the development split; calibration is used only for reporting metrics.
 
-**Error bar.** Two further seeds of the default configuration gave dev 0.4625 and 0.4496 and calibration 0.4121 and 0.4186. Over the three runs the mean is 0.4577 on dev (std 0.0071) and 0.4111 on calibration (std 0.0080). With three runs this is a rough estimate. Against it: the multi-part result lies above the highest default seed on both splits; the 384 result lies below the lowest on both; the 26s model is inside the range on dev (0.4558) and above it on calibration (0.4326). Each variant is a single run, so its own run-to-run noise adds to these differences, and I do not claim a cause beyond what each single change tested.
+### Ablation variants
 
-**Label geometry.** The export keeps only the largest polygon part of each garment, but 1,982 of the 5,506 training instances (36%) have several parts, most often outerwear (57%) and jumpsuits (47%). Variant (b) joins the parts of such instances into one polygon through zero-width bridges between their nearest vertices; all other label lines are copied unchanged, and only training labels change. Measured with Nakul's rasteriser (`cv2.fillPoly`), the mean polygon-versus-mask IoU on train+dev rises from 0.927 to 0.984 (outerwear 0.817 to 0.980, knitwear 0.897 to 0.985; multi-part instances only 0.809 to 0.968). The lower bound shows an artefact of the method: `fillPoly` draws a bridge as a one-pixel line. Nakul's label-ceiling diagnostic on calibration gives 0.753 for the largest-part labels (outerwear 0.411), so geometry limited the default model to at most that value for those labels. The default model scored 0.403, so it was far below its own ceiling and geometry does not explain the whole gap to RF-DETR (0.610). Variant (b) raised calibration AP by 0.060, with the largest gains on outerwear (0.172 to 0.366), which is consistent with, but does not prove, a geometry effect. Epoch selection for (b) used Ultralytics' dev fitness computed against the old-geometry dev labels, which is a limitation.
+Each variant changes one main configuration choice relative to the default run. Other settings, training images, and the seed are kept the same.
 
-**Runtime.** On a Kaggle Xeon at 2.20 GHz (4 vCPUs, fp32, batch 1, 16 images, three warm-up images, full-resolution masks without RLE encoding), the default model needs a median of 100 ms per image at 4 threads for `conf` 0.3 (p95 147 ms; 101 ms at `conf` 0.001). Nakul measured RF-DETR-Seg at a median of 505 ms on a Windows laptop (unoptimised PyTorch), so the two numbers come from different hardware and are only indicative.
+| Variant | Dev mask AP | Calibration mask AP | Calibration AP50 | Calibration AP75 |
+|---|---:|---:|---:|---:|
+| Default YOLO26n-seg, 640 px (seed 0) | 0.4611 | 0.4027 | 0.5386 | 0.4298 |
+| (a) YOLO26n-seg, 384 px | 0.4199 | 0.3889 | 0.5405 | 0.4061 |
+| (b) Multi-part training labels | 0.4841 | 0.4624 | 0.5914 | 0.5005 |
+| (c) YOLO26s-seg (11.4M parameters) | 0.4558 | 0.4326 | 0.5797 | 0.4586 |
 
-**Final evaluation.** I selected the multi-part variant based on its development results and evaluated it once on the 1,158 `final_eval` images (2,031 garments), without tuning or retries: mask AP 0.4732 (AP50 0.5907, AP75 0.5176), box AP 0.4820, class-agnostic mask AP 0.6849. RF-DETR-Seg scores 0.5751 on the same images, so the gap is 0.102 (calibration: 0.148). Per class my AP is: tops 0.519, knitwear 0.106 (33 garments), outerwear 0.485, trousers 0.681, shorts 0.591, skirts 0.522, dresses 0.669, jumpsuits 0.213 (21 garments); the two smallest classes are too small to compare reliably. The gap between YOLO and RF-DETR mixes model capacity, input size, training budget and label geometry; my ablations vary three of these for YOLO only, and I do not attribute the remaining gap to one cause.
+The multi-part-label variant achieved the strongest development and calibration mask AP among these experiments. Reducing the input resolution to 384 px lowered mask AP on both splits. The larger YOLO26s model produced mixed results: its development AP was within the default model's seed range, while its calibration AP was higher.
+
+### Run-to-run variation
+
+Two additional seeds of the default configuration were trained to estimate run-to-run variation.
+
+| Split | Seed 0 | Seed 1 | Seed 2 | Mean | Standard deviation |
+|---|---:|---:|---:|---:|---:|
+| Development | 0.4611 | 0.4625 | 0.4496 | 0.4577 | 0.0071 |
+| Calibration | 0.4027 | 0.4121 | 0.4186 | 0.4111 | 0.0080 |
+
+With only three runs, these standard deviations provide a rough estimate of training variability rather than a precise confidence interval.
+
+The multi-part variant exceeded the highest default-seed result on both splits: 0.4841 versus 0.4625 on development and 0.4624 versus 0.4186 on calibration. The 384 px variant fell below the lowest default-seed result on both splits. The YOLO26s variant was within the default-seed range on development (0.4558) but above it on calibration (0.4326).
+
+Each ablation variant was trained only once, so its own run-to-run variation is unknown. These results support the observed differences but do not establish their causes independently of training variability.
+
+### Label geometry and polygon-IoU analysis
+
+The original YOLO export retains only the largest polygon part of each garment. However, 1,982 of the 5,506 training instances (36%) contain multiple polygon parts. Multi-part instances are particularly common in outerwear (57%) and jumpsuits (47%).
+
+This creates a potential mismatch between the original annotations and the complete garment masks. When only the largest polygon is retained, smaller disconnected garment regions are omitted from the training labels.
+
+To investigate this, variant (b) joins the polygon parts of a multi-part garment into one polygon using zero-width bridges between their nearest vertices. Other label lines are copied unchanged, and only the training labels are modified.
+
+The geometry was evaluated using Nakul's rasterization method, `cv2.fillPoly`, by comparing the rasterized polygon labels against the canonical masks on the combined training and development data.
+
+| Evaluation group | Original polygon IoU | Multi-part polygon IoU |
+|---|---:|---:|
+| All instances | 0.9270 | 0.9844 |
+| Multi-part instances only | 0.8093 | 0.9677 |
+| Outerwear | 0.8167 | 0.9803 |
+| Knitwear | 0.8974 | 0.9849 |
+
+The results show that joining polygon parts substantially improves agreement between the exported polygon labels and the canonical masks. The largest improvement among the reported groups occurs for multi-part instances, where mean IoU increases from 0.8093 to 0.9677.
+
+There is an important limitation to this rasterization method: `cv2.fillPoly` draws the zero-width bridges as one-pixel lines. Consequently, the improved polygon IoU should be interpreted as agreement under this rasterization procedure, not as proof that the bridged polygon is a perfect representation of the original garment geometry.
+
+The improvement in label geometry is consistent with the performance gain observed for the multi-part training variant. Its calibration mask AP increased from 0.4027 to 0.4624, a gain of 0.0597 (approximately 0.060). Outerwear calibration AP increased from 0.172 to 0.366. However, this does not prove that label geometry alone caused the performance improvement.
+
+Nakul's separate label-ceiling diagnostic on calibration reported 0.753 for the largest-part labels, with outerwear at 0.411. The default model's calibration AP was 0.403, indicating that it remained below the reported label ceiling. Therefore, label geometry does not explain the entire performance gap relative to RF-DETR-Seg, which achieved calibration mask AP of 0.610.
+
+One additional limitation is that the multi-part variant's epoch selection used Ultralytics' development fitness computed against the original, old-geometry development labels rather than the modified geometry.
+
+### Runtime
+
+Inference latency was measured on a Kaggle Xeon CPU at 2.20 GHz with four virtual CPUs, using FP32, batch size 1, and 16 images. Three warm-up images were used. Timing covered full-resolution mask generation without RLE encoding.
+
+At four threads, the default YOLO26n-seg model achieved a median of 100 ms per image and a p95 of 147 ms at confidence threshold 0.3. At `conf=0.001`, the median was 101 ms.
+
+Nakul measured RF-DETR-Seg at a median of 505 ms per image on a Windows laptop using unoptimised PyTorch. Since the measurements were taken on different hardware and under different implementation conditions, they are indicative only and should not be interpreted as a controlled speed comparison.
+
+### Final evaluation
+
+Based on its development results, the multi-part-label YOLO26n-seg variant was selected for final evaluation. It was evaluated once on the 1,158 `final_eval` images containing 2,031 garments, without additional tuning or retries.
+
+| Metric | YOLO26n-seg (multi-part) | RF-DETR-Seg |
+|---|---:|---:|
+| Mask AP | 0.4732 | 0.5751 |
+| Mask AP50 | 0.5907 | 0.6792 |
+| Mask AP75 | 0.5176 | 0.6289 |
+| Box AP | 0.4820 | 0.5974 |
+| Class-agnostic mask AP | 0.6849 | 0.7661 |
+
+RF-DETR-Seg achieved a mask AP of 0.5751 compared with 0.4732 for YOLO26n-seg, giving a difference of 0.1019 (approximately 0.102). The corresponding calibration gap was 0.148.
+
+The per-class YOLO26n-seg final-evaluation results were:
+
+| Garment class | YOLO26n-seg mask AP | Number of garments |
+|---|---:|---:|
+| Tops | 0.519 | — |
+| Knitwear | 0.106 | 33 |
+| Outerwear | 0.485 | — |
+| Trousers | 0.681 | — |
+| Shorts | 0.591 | — |
+| Skirts | 0.522 | — |
+| Dresses | 0.669 | — |
+| Jumpsuits | 0.213 | 21 |
+
+The weakest results were observed for knitwear and jumpsuits, although both classes have relatively small evaluation supports. Jumpsuits, in particular, contain only 21 garments, so the result should not be interpreted as a reliable estimate of general performance for that class.
+
+The remaining performance gap between YOLO26n-seg and RF-DETR-Seg may involve differences in model capacity, input resolution, training budget, and label geometry. The ablations investigate selected YOLO configuration and label choices, but they do not isolate all these factors or establish a single explanation for the remaining gap.
