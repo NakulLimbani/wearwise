@@ -1,0 +1,4 @@
+(.venv-malhar) C:\project\DLCV_Project\wearwise>python -m wearwise_malhar.attributes.final_eval --model "C:\Users\Malhar Mangtani\Downloads\attribute_model_v1.zip" --crops-root "C:\project\DLCV_Project\attr_crops" --sets final_eval_gt final_eval_yolo final_eval_rfdetr --temperature 1.31 --confirm-final --out "docs\experiments\malhar\attributes\attribute_metrics_final_eval.json"
+final_eval_gt          n=2031  oracle: macro-AP 0.552 baseline 0.298 macro-F1 0.471 reported 14/14 | predicted class: macro-AP 0.552 baseline 0.298 macro-F1 0.471 reported 14/14
+final_eval_yolo        n=1739  oracle: macro-AP 0.545 baseline 0.305 macro-F1 0.477 reported 14/14 | predicted class: macro-AP 0.544 baseline 0.295 macro-F1 0.479 reported 14/14
+final_eval_rfdetr      n=1881  oracle: macro-AP 0.549 baseline 0.303 macro-F1 0.473 reported 14/14 | predicted class: macro-AP 0.552 baseline 0.296 macro-F1 0.481 reported 14/14

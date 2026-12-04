@@ -1,0 +1,5057 @@
+{
+  "meta": {
+    "model": "attribute_model_v1.pt",
+    "model_sha256": "522cb0d2b82270b3629919d32e5be39aa6e7def9c7fa0f42ab41ac35a4c265b3",
+    "temperature_fixed": 1.31,
+    "temperature_source": "mean of the 5 cross-fit temperatures on calibration_rfdetr/predicted_class (1.28, 1.30, 1.33, 1.29, 1.33)",
+    "deployment_config": "C:\\project\\DLCV_Project\\wearwise\\members\\malhar\\configs\\attribute_deploy_v1.json",
+    "policy": "default load_policy()",
+    "sets": [
+      "final_eval_gt",
+      "final_eval_yolo",
+      "final_eval_rfdetr"
+    ],
+    "command_argv": [
+      "--model",
+      "C:\\Users\\Malhar Mangtani\\Downloads\\attribute_model_v1.zip",
+      "--crops-root",
+      "C:\\project\\DLCV_Project\\attr_crops",
+      "--sets",
+      "final_eval_gt",
+      "final_eval_yolo",
+      "final_eval_rfdetr",
+      "--temperature",
+      "1.31",
+      "--confirm-final",
+      "--out",
+      "docs\\experiments\\malhar\\attributes\\attribute_metrics_final_eval.json"
+    ],
+    "command": "python -m wearwise_malhar.attributes.final_eval --model 'C:\\Users\\Malhar Mangtani\\Downloads\\attribute_model_v1.zip' --crops-root 'C:\\project\\DLCV_Project\\attr_crops' --sets final_eval_gt final_eval_yolo final_eval_rfdetr --temperature 1.31 --confirm-final --out 'docs\\experiments\\malhar\\attributes\\attribute_metrics_final_eval.json'"
+  },
+  "final_eval_gt": {
+    "oracle_class": {
+      "pooled": [
+        {
+          "attribute": "above-the-hip (length)",
+          "n_pos": 504,
+          "n_neg": 418,
+          "status": "reported",
+          "ap": 0.7106897202972857,
+          "precision": 0.6868884540117417,
+          "recall": 0.6964285714285714,
+          "f1": 0.6916256157635469,
+          "prevalence_baseline_ap": 0.5466377440347071
+        },
+        {
+          "attribute": "hip (length)",
+          "n_pos": 141,
+          "n_neg": 781,
+          "status": "reported",
+          "ap": 0.25719008472098415,
+          "precision": 0.2903225806451613,
+          "recall": 0.19148936170212766,
+          "f1": 0.23076923076923078,
+          "prevalence_baseline_ap": 0.15292841648590022
+        },
+        {
+          "attribute": "mini (length)",
+          "n_pos": 330,
+          "n_neg": 812,
+          "status": "reported",
+          "ap": 0.4560046837323572,
+          "precision": 0.4860557768924303,
+          "recall": 0.3696969696969697,
+          "f1": 0.41996557659208267,
+          "prevalence_baseline_ap": 0.28896672504378285
+        },
+        {
+          "attribute": "single breasted",
+          "n_pos": 205,
+          "n_neg": 738,
+          "status": "reported",
+          "ap": 0.6372236985530836,
+          "precision": 0.6272189349112426,
+          "recall": 0.5170731707317073,
+          "f1": 0.5668449197860962,
+          "prevalence_baseline_ap": 0.21739130434782608
+        },
+        {
+          "attribute": "fly (opening)",
+          "n_pos": 293,
+          "n_neg": 126,
+          "status": "reported",
+          "ap": 0.875651742783574,
+          "precision": 0.8475336322869955,
+          "recall": 0.6450511945392492,
+          "f1": 0.7325581395348837,
+          "prevalence_baseline_ap": 0.6992840095465394
+        },
+        {
+          "attribute": "regular (fit)",
+          "n_pos": 629,
+          "n_neg": 733,
+          "status": "reported",
+          "ap": 0.5485878230585574,
+          "precision": 0.5625,
+          "recall": 0.3863275039745628,
+          "f1": 0.45805843543826574,
+          "prevalence_baseline_ap": 0.4618208516886931
+        },
+        {
+          "attribute": "tight (fit)",
+          "n_pos": 435,
+          "n_neg": 927,
+          "status": "reported",
+          "ap": 0.6249066861990671,
+          "precision": 0.6775510204081633,
+          "recall": 0.3816091954022989,
+          "f1": 0.4882352941176471,
+          "prevalence_baseline_ap": 0.31938325991189426
+        },
+        {
+          "attribute": "straight",
+          "n_pos": 236,
+          "n_neg": 768,
+          "status": "reported",
+          "ap": 0.38882656377436636,
+          "precision": 0.5,
+          "recall": 0.17372881355932204,
+          "f1": 0.2578616352201258,
+          "prevalence_baseline_ap": 0.2350597609561753
+        },
+        {
+          "attribute": "printed",
+          "n_pos": 100,
+          "n_neg": 1617,
+          "status": "reported",
+          "ap": 0.5135475386635634,
+          "precision": 0.4752475247524752,
+          "recall": 0.48,
+          "f1": 0.47761194029850745,
+          "prevalence_baseline_ap": 0.05824111822947001
+        },
+        {
+          "attribute": "plain (pattern)",
+          "n_pos": 1544,
+          "n_neg": 487,
+          "status": "reported",
+          "ap": 0.970313328169052,
+          "precision": 0.9055690072639225,
+          "recall": 0.9689119170984456,
+          "f1": 0.9361702127659575,
+          "prevalence_baseline_ap": 0.7602166420482521
+        },
+        {
+          "attribute": "floral",
+          "n_pos": 73,
+          "n_neg": 617,
+          "status": "reported",
+          "ap": 0.45947121021978976,
+          "precision": 0.5,
+          "recall": 0.273972602739726,
+          "f1": 0.35398230088495575,
+          "prevalence_baseline_ap": 0.10579710144927536
+        },
+        {
+          "attribute": "stripe",
+          "n_pos": 45,
+          "n_neg": 584,
+          "status": "reported",
+          "ap": 0.6722288342677198,
+          "precision": 0.8461538461538461,
+          "recall": 0.4888888888888889,
+          "f1": 0.6197183098591549,
+          "prevalence_baseline_ap": 0.07154213036565978
+        },
+        {
+          "attribute": "high waist",
+          "n_pos": 278,
+          "n_neg": 1406,
+          "status": "reported",
+          "ap": 0.26487352550882876,
+          "precision": 0.2714285714285714,
+          "recall": 0.1366906474820144,
+          "f1": 0.18181818181818185,
+          "prevalence_baseline_ap": 0.16508313539192399
+        },
+        {
+          "attribute": "low waist",
+          "n_pos": 55,
+          "n_neg": 525,
+          "status": "reported",
+          "ap": 0.34842130640136926,
+          "precision": 0.6,
+          "recall": 0.10909090909090909,
+          "f1": 0.1846153846153846,
+          "prevalence_baseline_ap": 0.09482758620689655
+        }
+      ],
+      "cells": {
+        "above-the-hip (length)": {
+          "tops": {
+            "n_pos": 321,
+            "n_neg": 254,
+            "status": "reported",
+            "ap": 0.6872416374542069,
+            "precision": 0.6487179487179487,
+            "recall": 0.7881619937694704,
+            "f1": 0.7116736990154713,
+            "prevalence_baseline_ap": 0.5582608695652174
+          },
+          "knitwear": {
+            "n_pos": 11,
+            "n_neg": 22,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 172,
+            "n_neg": 142,
+            "status": "reported",
+            "ap": 0.8278732013986696,
+            "precision": 0.8348623853211009,
+            "recall": 0.5290697674418605,
+            "f1": 0.6476868327402135,
+            "prevalence_baseline_ap": 0.5477707006369427
+          }
+        },
+        "hip (length)": {
+          "tops": {
+            "n_pos": 105,
+            "n_neg": 470,
+            "status": "reported",
+            "ap": 0.3379837751619799,
+            "precision": 0.39285714285714285,
+            "recall": 0.20952380952380953,
+            "f1": 0.2732919254658385,
+            "prevalence_baseline_ap": 0.1826086956521739
+          },
+          "knitwear": {
+            "n_pos": 8,
+            "n_neg": 25,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 28,
+            "n_neg": 286,
+            "status": "reported",
+            "ap": 0.16097431619196276,
+            "precision": 0.1111111111111111,
+            "recall": 0.14285714285714285,
+            "f1": 0.125,
+            "prevalence_baseline_ap": 0.08917197452229299
+          }
+        },
+        "mini (length)": {
+          "knitwear": {
+            "n_pos": 3,
+            "n_neg": 30,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 42,
+            "n_neg": 272,
+            "status": "reported",
+            "ap": 0.18560316149005157,
+            "precision": 0.2413793103448276,
+            "recall": 0.16666666666666666,
+            "f1": 0.19718309859154928,
+            "prevalence_baseline_ap": 0.1337579617834395
+          },
+          "shorts": {
+            "n_pos": 37,
+            "n_neg": 68,
+            "status": "reported",
+            "ap": 0.49075929066914453,
+            "precision": 0.42857142857142855,
+            "recall": 0.8108108108108109,
+            "f1": 0.5607476635514019,
+            "prevalence_baseline_ap": 0.3523809523809524
+          },
+          "skirts": {
+            "n_pos": 70,
+            "n_neg": 91,
+            "status": "reported",
+            "ap": 0.7728370989479069,
+            "precision": 0.7288135593220338,
+            "recall": 0.6142857142857143,
+            "f1": 0.6666666666666667,
+            "prevalence_baseline_ap": 0.43478260869565216
+          },
+          "dresses": {
+            "n_pos": 174,
+            "n_neg": 334,
+            "status": "reported",
+            "ap": 0.44919683439222624,
+            "precision": 0.46511627906976744,
+            "recall": 0.22988505747126436,
+            "f1": 0.3076923076923077,
+            "prevalence_baseline_ap": 0.3425196850393701
+          },
+          "jumpsuits": {
+            "n_pos": 4,
+            "n_neg": 17,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "single breasted": {
+          "tops": {
+            "n_pos": 92,
+            "n_neg": 483,
+            "status": "reported",
+            "ap": 0.6618899468344526,
+            "precision": 0.6233766233766234,
+            "recall": 0.5217391304347826,
+            "f1": 0.5680473372781065,
+            "prevalence_baseline_ap": 0.16
+          },
+          "knitwear": {
+            "n_pos": 6,
+            "n_neg": 27,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 104,
+            "n_neg": 210,
+            "status": "reported",
+            "ap": 0.6471098191972343,
+            "precision": 0.6404494382022472,
+            "recall": 0.5480769230769231,
+            "f1": 0.5906735751295338,
+            "prevalence_baseline_ap": 0.33121019108280253
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "fly (opening)": {
+          "trousers": {
+            "n_pos": 225,
+            "n_neg": 89,
+            "status": "reported",
+            "ap": 0.8884000600360376,
+            "precision": 0.8662790697674418,
+            "recall": 0.6622222222222223,
+            "f1": 0.7506297229219143,
+            "prevalence_baseline_ap": 0.7165605095541401
+          },
+          "shorts": {
+            "n_pos": 68,
+            "n_neg": 37,
+            "status": "reported",
+            "ap": 0.8410376410469882,
+            "precision": 0.7843137254901961,
+            "recall": 0.5882352941176471,
+            "f1": 0.6722689075630252,
+            "prevalence_baseline_ap": 0.6476190476190476
+          }
+        },
+        "regular (fit)": {
+          "tops": {
+            "n_pos": 249,
+            "n_neg": 326,
+            "status": "reported",
+            "ap": 0.5457369725112119,
+            "precision": 0.5638766519823789,
+            "recall": 0.5140562248995983,
+            "f1": 0.5378151260504201,
+            "prevalence_baseline_ap": 0.4330434782608696
+          },
+          "knitwear": {
+            "n_pos": 10,
+            "n_neg": 23,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 201,
+            "n_neg": 113,
+            "status": "reported",
+            "ap": 0.67150465815067,
+            "precision": 0.6867469879518072,
+            "recall": 0.2835820895522388,
+            "f1": 0.4014084507042253,
+            "prevalence_baseline_ap": 0.6401273885350318
+          },
+          "trousers": {
+            "n_pos": 103,
+            "n_neg": 211,
+            "status": "reported",
+            "ap": 0.4781103999772255,
+            "precision": 0.4189189189189189,
+            "recall": 0.30097087378640774,
+            "f1": 0.35028248587570615,
+            "prevalence_baseline_ap": 0.32802547770700635
+          },
+          "shorts": {
+            "n_pos": 58,
+            "n_neg": 47,
+            "status": "reported",
+            "ap": 0.5751750299562692,
+            "precision": 0.6111111111111112,
+            "recall": 0.3793103448275862,
+            "f1": 0.46808510638297873,
+            "prevalence_baseline_ap": 0.5523809523809524
+          },
+          "jumpsuits": {
+            "n_pos": 8,
+            "n_neg": 13,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "tight (fit)": {
+          "tops": {
+            "n_pos": 209,
+            "n_neg": 366,
+            "status": "reported",
+            "ap": 0.6768680084780965,
+            "precision": 0.6991869918699187,
+            "recall": 0.41148325358851673,
+            "f1": 0.5180722891566265,
+            "prevalence_baseline_ap": 0.3634782608695652
+          },
+          "knitwear": {
+            "n_pos": 2,
+            "n_neg": 31,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 63,
+            "n_neg": 251,
+            "status": "reported",
+            "ap": 0.37660375961301124,
+            "precision": 0.6153846153846154,
+            "recall": 0.12698412698412698,
+            "f1": 0.21052631578947367,
+            "prevalence_baseline_ap": 0.20063694267515925
+          },
+          "trousers": {
+            "n_pos": 129,
+            "n_neg": 185,
+            "status": "reported",
+            "ap": 0.7322436507288949,
+            "precision": 0.7530864197530864,
+            "recall": 0.4728682170542636,
+            "f1": 0.580952380952381,
+            "prevalence_baseline_ap": 0.410828025477707
+          },
+          "shorts": {
+            "n_pos": 30,
+            "n_neg": 75,
+            "status": "reported",
+            "ap": 0.4131760281911911,
+            "precision": 0.4782608695652174,
+            "recall": 0.36666666666666664,
+            "f1": 0.41509433962264153,
+            "prevalence_baseline_ap": 0.2857142857142857
+          },
+          "jumpsuits": {
+            "n_pos": 2,
+            "n_neg": 19,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "straight": {
+          "trousers": {
+            "n_pos": 83,
+            "n_neg": 231,
+            "status": "reported",
+            "ap": 0.4593626644579358,
+            "precision": 0.5,
+            "recall": 0.27710843373493976,
+            "f1": 0.35658914728682173,
+            "prevalence_baseline_ap": 0.2643312101910828
+          },
+          "skirts": {
+            "n_pos": 36,
+            "n_neg": 125,
+            "status": "reported",
+            "ap": 0.42539246129972735,
+            "precision": 0.6,
+            "recall": 0.08333333333333333,
+            "f1": 0.14634146341463414,
+            "prevalence_baseline_ap": 0.2236024844720497
+          },
+          "dresses": {
+            "n_pos": 114,
+            "n_neg": 394,
+            "status": "reported",
+            "ap": 0.35227075415558096,
+            "precision": 0.5,
+            "recall": 0.13157894736842105,
+            "f1": 0.20833333333333334,
+            "prevalence_baseline_ap": 0.22440944881889763
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "printed": {
+          "tops": {
+            "n_pos": 82,
+            "n_neg": 493,
+            "status": "reported",
+            "ap": 0.6855318472524046,
+            "precision": 0.6875,
+            "recall": 0.5365853658536586,
+            "f1": 0.6027397260273972,
+            "prevalence_baseline_ap": 0.1426086956521739
+          },
+          "knitwear": {
+            "n_pos": 0,
+            "n_neg": 33,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 6,
+            "n_neg": 308,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "shorts": {
+            "n_pos": 3,
+            "n_neg": 102,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 0,
+            "n_neg": 161,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 8,
+            "n_neg": 500,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 20,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "plain (pattern)": {
+          "tops": {
+            "n_pos": 428,
+            "n_neg": 147,
+            "status": "reported",
+            "ap": 0.9435639192647253,
+            "precision": 0.8755364806866953,
+            "recall": 0.9532710280373832,
+            "f1": 0.912751677852349,
+            "prevalence_baseline_ap": 0.7443478260869565
+          },
+          "knitwear": {
+            "n_pos": 22,
+            "n_neg": 11,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 268,
+            "n_neg": 46,
+            "status": "reported",
+            "ap": 0.984946055686877,
+            "precision": 0.9501779359430605,
+            "recall": 0.996268656716418,
+            "f1": 0.9726775956284154,
+            "prevalence_baseline_ap": 0.8535031847133758
+          },
+          "trousers": {
+            "n_pos": 279,
+            "n_neg": 35,
+            "status": "reported",
+            "ap": 0.9866705724341808,
+            "precision": 0.9620689655172414,
+            "recall": 1.0,
+            "f1": 0.9806678383128296,
+            "prevalence_baseline_ap": 0.8885350318471338
+          },
+          "shorts": {
+            "n_pos": 88,
+            "n_neg": 17,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 104,
+            "n_neg": 57,
+            "status": "reported",
+            "ap": 0.9790158112411317,
+            "precision": 0.8782608695652174,
+            "recall": 0.9711538461538461,
+            "f1": 0.9223744292237444,
+            "prevalence_baseline_ap": 0.6459627329192547
+          },
+          "dresses": {
+            "n_pos": 341,
+            "n_neg": 167,
+            "status": "reported",
+            "ap": 0.9622519537500553,
+            "precision": 0.8770491803278688,
+            "recall": 0.9413489736070382,
+            "f1": 0.9080622347949081,
+            "prevalence_baseline_ap": 0.6712598425196851
+          },
+          "jumpsuits": {
+            "n_pos": 14,
+            "n_neg": 7,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "floral": {
+          "skirts": {
+            "n_pos": 12,
+            "n_neg": 149,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 58,
+            "n_neg": 450,
+            "status": "reported",
+            "ap": 0.44312214620135715,
+            "precision": 0.53125,
+            "recall": 0.29310344827586204,
+            "f1": 0.3777777777777777,
+            "prevalence_baseline_ap": 0.1141732283464567
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "stripe": {
+          "tops": {
+            "n_pos": 39,
+            "n_neg": 536,
+            "status": "reported",
+            "ap": 0.6630865007698228,
+            "precision": 0.8695652173913043,
+            "recall": 0.5128205128205128,
+            "f1": 0.6451612903225806,
+            "prevalence_baseline_ap": 0.06782608695652174
+          },
+          "knitwear": {
+            "n_pos": 5,
+            "n_neg": 28,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 20,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "high waist": {
+          "tops": {
+            "n_pos": 75,
+            "n_neg": 500,
+            "status": "reported",
+            "ap": 0.19758828865502387,
+            "precision": 0.09090909090909091,
+            "recall": 0.013333333333333334,
+            "f1": 0.023255813953488375,
+            "prevalence_baseline_ap": 0.13043478260869565
+          },
+          "trousers": {
+            "n_pos": 36,
+            "n_neg": 278,
+            "status": "reported",
+            "ap": 0.43111064499692653,
+            "precision": 1.0,
+            "recall": 0.027777777777777776,
+            "f1": 0.05405405405405406,
+            "prevalence_baseline_ap": 0.11464968152866242
+          },
+          "shorts": {
+            "n_pos": 8,
+            "n_neg": 97,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 44,
+            "n_neg": 117,
+            "status": "reported",
+            "ap": 0.41983663853535497,
+            "precision": 0.45454545454545453,
+            "recall": 0.11363636363636363,
+            "f1": 0.18181818181818182,
+            "prevalence_baseline_ap": 0.2732919254658385
+          },
+          "dresses": {
+            "n_pos": 107,
+            "n_neg": 401,
+            "status": "reported",
+            "ap": 0.27669416495896926,
+            "precision": 0.26956521739130435,
+            "recall": 0.2897196261682243,
+            "f1": 0.2792792792792793,
+            "prevalence_baseline_ap": 0.2106299212598425
+          },
+          "jumpsuits": {
+            "n_pos": 8,
+            "n_neg": 13,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "low waist": {
+          "trousers": {
+            "n_pos": 23,
+            "n_neg": 291,
+            "status": "reported",
+            "ap": 0.14463805321657996,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "prevalence_baseline_ap": 0.0732484076433121
+          },
+          "shorts": {
+            "n_pos": 22,
+            "n_neg": 83,
+            "status": "reported",
+            "ap": 0.6337232798852831,
+            "precision": 0.75,
+            "recall": 0.2727272727272727,
+            "f1": 0.39999999999999997,
+            "prevalence_baseline_ap": 0.20952380952380953
+          },
+          "skirts": {
+            "n_pos": 10,
+            "n_neg": 151,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        }
+      },
+      "macro_f1": 0.47141679839028716,
+      "macro_ap": 0.5519954818821142,
+      "n_reported_attributes": 14,
+      "n_attributes": 14,
+      "coverage": 0.5418513047759724,
+      "coverage_report": {
+        "coverage_oracle": 0.5418513047759724,
+        "coverage_predicted": 0.5418513047759724,
+        "applicable_pairs_lost_to_wrong_class": 0,
+        "non_applicable_pairs_shown_because_of_wrong_class": 0
+      },
+      "reliability": {
+        "table": [
+          {
+            "bin": "0.0-0.1",
+            "n": 4206,
+            "mean_probability": 0.04182052984833717,
+            "fraction_positive": 0.04232049453162149
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 2474,
+            "mean_probability": 0.14822492003440857,
+            "fraction_positive": 0.14874696847210994
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 1982,
+            "mean_probability": 0.2481278032064438,
+            "fraction_positive": 0.22704339051463168
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 1557,
+            "mean_probability": 0.3489837646484375,
+            "fraction_positive": 0.3217726396917148
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 1213,
+            "mean_probability": 0.44951513409614563,
+            "fraction_positive": 0.4089035449299258
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 969,
+            "mean_probability": 0.546907365322113,
+            "fraction_positive": 0.5046439628482973
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 701,
+            "mean_probability": 0.6493210792541504,
+            "fraction_positive": 0.5649072753209701
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 504,
+            "mean_probability": 0.7480743527412415,
+            "fraction_positive": 0.6607142857142857
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 500,
+            "mean_probability": 0.8524448275566101,
+            "fraction_positive": 0.824
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 1301,
+            "mean_probability": 0.9662136435508728,
+            "fraction_positive": 0.95695618754804
+          }
+        ],
+        "ece": 0.01994135365989768
+      },
+      "precision_coverage": [
+        {
+          "threshold": 0.3,
+          "tags_shown_share": 0.4377880184331797,
+          "precision": 0.5740548554484803,
+          "recall": 0.7953985209531635
+        },
+        {
+          "threshold": 0.5,
+          "tags_shown_share": 0.25799961056662557,
+          "precision": 0.7232704402515723,
+          "recall": 0.5905916187345933
+        },
+        {
+          "threshold": 0.7,
+          "tags_shown_share": 0.14960732134743948,
+          "precision": 0.8633405639913232,
+          "recall": 0.4087921117502054
+        },
+        {
+          "threshold": 0.8,
+          "tags_shown_share": 0.11689491789446356,
+          "precision": 0.9200444197667962,
+          "recall": 0.3403861955628595
+        },
+        {
+          "threshold": 0.9,
+          "tags_shown_share": 0.08444213669111443,
+          "precision": 0.95695618754804,
+          "recall": 0.2557518488085456
+        },
+        {
+          "threshold": 0.95,
+          "tags_shown_share": 0.06237424547283702,
+          "precision": 0.9719042663891779,
+          "recall": 0.19186524239934263
+        }
+      ],
+      "temperature": 1.31,
+      "macro_ap_prevalence_baseline": 0.29836998469335685
+    },
+    "predicted_class": {
+      "pooled": [
+        {
+          "attribute": "above-the-hip (length)",
+          "n_pos": 504,
+          "n_neg": 418,
+          "status": "reported",
+          "ap": 0.7106897202972857,
+          "precision": 0.6868884540117417,
+          "recall": 0.6964285714285714,
+          "f1": 0.6916256157635469,
+          "prevalence_baseline_ap": 0.5466377440347071
+        },
+        {
+          "attribute": "hip (length)",
+          "n_pos": 141,
+          "n_neg": 781,
+          "status": "reported",
+          "ap": 0.25719008472098415,
+          "precision": 0.2903225806451613,
+          "recall": 0.19148936170212766,
+          "f1": 0.23076923076923078,
+          "prevalence_baseline_ap": 0.15292841648590022
+        },
+        {
+          "attribute": "mini (length)",
+          "n_pos": 330,
+          "n_neg": 812,
+          "status": "reported",
+          "ap": 0.4560046837323572,
+          "precision": 0.4860557768924303,
+          "recall": 0.3696969696969697,
+          "f1": 0.41996557659208267,
+          "prevalence_baseline_ap": 0.28896672504378285
+        },
+        {
+          "attribute": "single breasted",
+          "n_pos": 205,
+          "n_neg": 738,
+          "status": "reported",
+          "ap": 0.6372236985530836,
+          "precision": 0.6272189349112426,
+          "recall": 0.5170731707317073,
+          "f1": 0.5668449197860962,
+          "prevalence_baseline_ap": 0.21739130434782608
+        },
+        {
+          "attribute": "fly (opening)",
+          "n_pos": 293,
+          "n_neg": 126,
+          "status": "reported",
+          "ap": 0.875651742783574,
+          "precision": 0.8475336322869955,
+          "recall": 0.6450511945392492,
+          "f1": 0.7325581395348837,
+          "prevalence_baseline_ap": 0.6992840095465394
+        },
+        {
+          "attribute": "regular (fit)",
+          "n_pos": 629,
+          "n_neg": 733,
+          "status": "reported",
+          "ap": 0.5485878230585574,
+          "precision": 0.5625,
+          "recall": 0.3863275039745628,
+          "f1": 0.45805843543826574,
+          "prevalence_baseline_ap": 0.4618208516886931
+        },
+        {
+          "attribute": "tight (fit)",
+          "n_pos": 435,
+          "n_neg": 927,
+          "status": "reported",
+          "ap": 0.6249066861990671,
+          "precision": 0.6775510204081633,
+          "recall": 0.3816091954022989,
+          "f1": 0.4882352941176471,
+          "prevalence_baseline_ap": 0.31938325991189426
+        },
+        {
+          "attribute": "straight",
+          "n_pos": 236,
+          "n_neg": 768,
+          "status": "reported",
+          "ap": 0.38882656377436636,
+          "precision": 0.5,
+          "recall": 0.17372881355932204,
+          "f1": 0.2578616352201258,
+          "prevalence_baseline_ap": 0.2350597609561753
+        },
+        {
+          "attribute": "printed",
+          "n_pos": 100,
+          "n_neg": 1617,
+          "status": "reported",
+          "ap": 0.5135475386635634,
+          "precision": 0.4752475247524752,
+          "recall": 0.48,
+          "f1": 0.47761194029850745,
+          "prevalence_baseline_ap": 0.05824111822947001
+        },
+        {
+          "attribute": "plain (pattern)",
+          "n_pos": 1544,
+          "n_neg": 487,
+          "status": "reported",
+          "ap": 0.970313328169052,
+          "precision": 0.9055690072639225,
+          "recall": 0.9689119170984456,
+          "f1": 0.9361702127659575,
+          "prevalence_baseline_ap": 0.7602166420482521
+        },
+        {
+          "attribute": "floral",
+          "n_pos": 73,
+          "n_neg": 617,
+          "status": "reported",
+          "ap": 0.45947121021978976,
+          "precision": 0.5,
+          "recall": 0.273972602739726,
+          "f1": 0.35398230088495575,
+          "prevalence_baseline_ap": 0.10579710144927536
+        },
+        {
+          "attribute": "stripe",
+          "n_pos": 45,
+          "n_neg": 584,
+          "status": "reported",
+          "ap": 0.6722288342677198,
+          "precision": 0.8461538461538461,
+          "recall": 0.4888888888888889,
+          "f1": 0.6197183098591549,
+          "prevalence_baseline_ap": 0.07154213036565978
+        },
+        {
+          "attribute": "high waist",
+          "n_pos": 278,
+          "n_neg": 1406,
+          "status": "reported",
+          "ap": 0.26487352550882876,
+          "precision": 0.2714285714285714,
+          "recall": 0.1366906474820144,
+          "f1": 0.18181818181818185,
+          "prevalence_baseline_ap": 0.16508313539192399
+        },
+        {
+          "attribute": "low waist",
+          "n_pos": 55,
+          "n_neg": 525,
+          "status": "reported",
+          "ap": 0.34842130640136926,
+          "precision": 0.6,
+          "recall": 0.10909090909090909,
+          "f1": 0.1846153846153846,
+          "prevalence_baseline_ap": 0.09482758620689655
+        }
+      ],
+      "cells": {
+        "above-the-hip (length)": {
+          "tops": {
+            "n_pos": 321,
+            "n_neg": 254,
+            "status": "reported",
+            "ap": 0.6872416374542069,
+            "precision": 0.6487179487179487,
+            "recall": 0.7881619937694704,
+            "f1": 0.7116736990154713,
+            "prevalence_baseline_ap": 0.5582608695652174
+          },
+          "knitwear": {
+            "n_pos": 11,
+            "n_neg": 22,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 172,
+            "n_neg": 142,
+            "status": "reported",
+            "ap": 0.8278732013986696,
+            "precision": 0.8348623853211009,
+            "recall": 0.5290697674418605,
+            "f1": 0.6476868327402135,
+            "prevalence_baseline_ap": 0.5477707006369427
+          }
+        },
+        "hip (length)": {
+          "tops": {
+            "n_pos": 105,
+            "n_neg": 470,
+            "status": "reported",
+            "ap": 0.3379837751619799,
+            "precision": 0.39285714285714285,
+            "recall": 0.20952380952380953,
+            "f1": 0.2732919254658385,
+            "prevalence_baseline_ap": 0.1826086956521739
+          },
+          "knitwear": {
+            "n_pos": 8,
+            "n_neg": 25,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 28,
+            "n_neg": 286,
+            "status": "reported",
+            "ap": 0.16097431619196276,
+            "precision": 0.1111111111111111,
+            "recall": 0.14285714285714285,
+            "f1": 0.125,
+            "prevalence_baseline_ap": 0.08917197452229299
+          }
+        },
+        "mini (length)": {
+          "knitwear": {
+            "n_pos": 3,
+            "n_neg": 30,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 42,
+            "n_neg": 272,
+            "status": "reported",
+            "ap": 0.18560316149005157,
+            "precision": 0.2413793103448276,
+            "recall": 0.16666666666666666,
+            "f1": 0.19718309859154928,
+            "prevalence_baseline_ap": 0.1337579617834395
+          },
+          "shorts": {
+            "n_pos": 37,
+            "n_neg": 68,
+            "status": "reported",
+            "ap": 0.49075929066914453,
+            "precision": 0.42857142857142855,
+            "recall": 0.8108108108108109,
+            "f1": 0.5607476635514019,
+            "prevalence_baseline_ap": 0.3523809523809524
+          },
+          "skirts": {
+            "n_pos": 70,
+            "n_neg": 91,
+            "status": "reported",
+            "ap": 0.7728370989479069,
+            "precision": 0.7288135593220338,
+            "recall": 0.6142857142857143,
+            "f1": 0.6666666666666667,
+            "prevalence_baseline_ap": 0.43478260869565216
+          },
+          "dresses": {
+            "n_pos": 174,
+            "n_neg": 334,
+            "status": "reported",
+            "ap": 0.44919683439222624,
+            "precision": 0.46511627906976744,
+            "recall": 0.22988505747126436,
+            "f1": 0.3076923076923077,
+            "prevalence_baseline_ap": 0.3425196850393701
+          },
+          "jumpsuits": {
+            "n_pos": 4,
+            "n_neg": 17,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "single breasted": {
+          "tops": {
+            "n_pos": 92,
+            "n_neg": 483,
+            "status": "reported",
+            "ap": 0.6618899468344526,
+            "precision": 0.6233766233766234,
+            "recall": 0.5217391304347826,
+            "f1": 0.5680473372781065,
+            "prevalence_baseline_ap": 0.16
+          },
+          "knitwear": {
+            "n_pos": 6,
+            "n_neg": 27,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 104,
+            "n_neg": 210,
+            "status": "reported",
+            "ap": 0.6471098191972343,
+            "precision": 0.6404494382022472,
+            "recall": 0.5480769230769231,
+            "f1": 0.5906735751295338,
+            "prevalence_baseline_ap": 0.33121019108280253
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "fly (opening)": {
+          "trousers": {
+            "n_pos": 225,
+            "n_neg": 89,
+            "status": "reported",
+            "ap": 0.8884000600360376,
+            "precision": 0.8662790697674418,
+            "recall": 0.6622222222222223,
+            "f1": 0.7506297229219143,
+            "prevalence_baseline_ap": 0.7165605095541401
+          },
+          "shorts": {
+            "n_pos": 68,
+            "n_neg": 37,
+            "status": "reported",
+            "ap": 0.8410376410469882,
+            "precision": 0.7843137254901961,
+            "recall": 0.5882352941176471,
+            "f1": 0.6722689075630252,
+            "prevalence_baseline_ap": 0.6476190476190476
+          }
+        },
+        "regular (fit)": {
+          "tops": {
+            "n_pos": 249,
+            "n_neg": 326,
+            "status": "reported",
+            "ap": 0.5457369725112119,
+            "precision": 0.5638766519823789,
+            "recall": 0.5140562248995983,
+            "f1": 0.5378151260504201,
+            "prevalence_baseline_ap": 0.4330434782608696
+          },
+          "knitwear": {
+            "n_pos": 10,
+            "n_neg": 23,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 201,
+            "n_neg": 113,
+            "status": "reported",
+            "ap": 0.67150465815067,
+            "precision": 0.6867469879518072,
+            "recall": 0.2835820895522388,
+            "f1": 0.4014084507042253,
+            "prevalence_baseline_ap": 0.6401273885350318
+          },
+          "trousers": {
+            "n_pos": 103,
+            "n_neg": 211,
+            "status": "reported",
+            "ap": 0.4781103999772255,
+            "precision": 0.4189189189189189,
+            "recall": 0.30097087378640774,
+            "f1": 0.35028248587570615,
+            "prevalence_baseline_ap": 0.32802547770700635
+          },
+          "shorts": {
+            "n_pos": 58,
+            "n_neg": 47,
+            "status": "reported",
+            "ap": 0.5751750299562692,
+            "precision": 0.6111111111111112,
+            "recall": 0.3793103448275862,
+            "f1": 0.46808510638297873,
+            "prevalence_baseline_ap": 0.5523809523809524
+          },
+          "jumpsuits": {
+            "n_pos": 8,
+            "n_neg": 13,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "tight (fit)": {
+          "tops": {
+            "n_pos": 209,
+            "n_neg": 366,
+            "status": "reported",
+            "ap": 0.6768680084780965,
+            "precision": 0.6991869918699187,
+            "recall": 0.41148325358851673,
+            "f1": 0.5180722891566265,
+            "prevalence_baseline_ap": 0.3634782608695652
+          },
+          "knitwear": {
+            "n_pos": 2,
+            "n_neg": 31,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 63,
+            "n_neg": 251,
+            "status": "reported",
+            "ap": 0.37660375961301124,
+            "precision": 0.6153846153846154,
+            "recall": 0.12698412698412698,
+            "f1": 0.21052631578947367,
+            "prevalence_baseline_ap": 0.20063694267515925
+          },
+          "trousers": {
+            "n_pos": 129,
+            "n_neg": 185,
+            "status": "reported",
+            "ap": 0.7322436507288949,
+            "precision": 0.7530864197530864,
+            "recall": 0.4728682170542636,
+            "f1": 0.580952380952381,
+            "prevalence_baseline_ap": 0.410828025477707
+          },
+          "shorts": {
+            "n_pos": 30,
+            "n_neg": 75,
+            "status": "reported",
+            "ap": 0.4131760281911911,
+            "precision": 0.4782608695652174,
+            "recall": 0.36666666666666664,
+            "f1": 0.41509433962264153,
+            "prevalence_baseline_ap": 0.2857142857142857
+          },
+          "jumpsuits": {
+            "n_pos": 2,
+            "n_neg": 19,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "straight": {
+          "trousers": {
+            "n_pos": 83,
+            "n_neg": 231,
+            "status": "reported",
+            "ap": 0.4593626644579358,
+            "precision": 0.5,
+            "recall": 0.27710843373493976,
+            "f1": 0.35658914728682173,
+            "prevalence_baseline_ap": 0.2643312101910828
+          },
+          "skirts": {
+            "n_pos": 36,
+            "n_neg": 125,
+            "status": "reported",
+            "ap": 0.42539246129972735,
+            "precision": 0.6,
+            "recall": 0.08333333333333333,
+            "f1": 0.14634146341463414,
+            "prevalence_baseline_ap": 0.2236024844720497
+          },
+          "dresses": {
+            "n_pos": 114,
+            "n_neg": 394,
+            "status": "reported",
+            "ap": 0.35227075415558096,
+            "precision": 0.5,
+            "recall": 0.13157894736842105,
+            "f1": 0.20833333333333334,
+            "prevalence_baseline_ap": 0.22440944881889763
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "printed": {
+          "tops": {
+            "n_pos": 82,
+            "n_neg": 493,
+            "status": "reported",
+            "ap": 0.6855318472524046,
+            "precision": 0.6875,
+            "recall": 0.5365853658536586,
+            "f1": 0.6027397260273972,
+            "prevalence_baseline_ap": 0.1426086956521739
+          },
+          "knitwear": {
+            "n_pos": 0,
+            "n_neg": 33,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 6,
+            "n_neg": 308,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "shorts": {
+            "n_pos": 3,
+            "n_neg": 102,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 0,
+            "n_neg": 161,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 8,
+            "n_neg": 500,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 20,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "plain (pattern)": {
+          "tops": {
+            "n_pos": 428,
+            "n_neg": 147,
+            "status": "reported",
+            "ap": 0.9435639192647253,
+            "precision": 0.8755364806866953,
+            "recall": 0.9532710280373832,
+            "f1": 0.912751677852349,
+            "prevalence_baseline_ap": 0.7443478260869565
+          },
+          "knitwear": {
+            "n_pos": 22,
+            "n_neg": 11,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 268,
+            "n_neg": 46,
+            "status": "reported",
+            "ap": 0.984946055686877,
+            "precision": 0.9501779359430605,
+            "recall": 0.996268656716418,
+            "f1": 0.9726775956284154,
+            "prevalence_baseline_ap": 0.8535031847133758
+          },
+          "trousers": {
+            "n_pos": 279,
+            "n_neg": 35,
+            "status": "reported",
+            "ap": 0.9866705724341808,
+            "precision": 0.9620689655172414,
+            "recall": 1.0,
+            "f1": 0.9806678383128296,
+            "prevalence_baseline_ap": 0.8885350318471338
+          },
+          "shorts": {
+            "n_pos": 88,
+            "n_neg": 17,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 104,
+            "n_neg": 57,
+            "status": "reported",
+            "ap": 0.9790158112411317,
+            "precision": 0.8782608695652174,
+            "recall": 0.9711538461538461,
+            "f1": 0.9223744292237444,
+            "prevalence_baseline_ap": 0.6459627329192547
+          },
+          "dresses": {
+            "n_pos": 341,
+            "n_neg": 167,
+            "status": "reported",
+            "ap": 0.9622519537500553,
+            "precision": 0.8770491803278688,
+            "recall": 0.9413489736070382,
+            "f1": 0.9080622347949081,
+            "prevalence_baseline_ap": 0.6712598425196851
+          },
+          "jumpsuits": {
+            "n_pos": 14,
+            "n_neg": 7,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "floral": {
+          "skirts": {
+            "n_pos": 12,
+            "n_neg": 149,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 58,
+            "n_neg": 450,
+            "status": "reported",
+            "ap": 0.44312214620135715,
+            "precision": 0.53125,
+            "recall": 0.29310344827586204,
+            "f1": 0.3777777777777777,
+            "prevalence_baseline_ap": 0.1141732283464567
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "stripe": {
+          "tops": {
+            "n_pos": 39,
+            "n_neg": 536,
+            "status": "reported",
+            "ap": 0.6630865007698228,
+            "precision": 0.8695652173913043,
+            "recall": 0.5128205128205128,
+            "f1": 0.6451612903225806,
+            "prevalence_baseline_ap": 0.06782608695652174
+          },
+          "knitwear": {
+            "n_pos": 5,
+            "n_neg": 28,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 20,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "high waist": {
+          "tops": {
+            "n_pos": 75,
+            "n_neg": 500,
+            "status": "reported",
+            "ap": 0.19758828865502387,
+            "precision": 0.09090909090909091,
+            "recall": 0.013333333333333334,
+            "f1": 0.023255813953488375,
+            "prevalence_baseline_ap": 0.13043478260869565
+          },
+          "trousers": {
+            "n_pos": 36,
+            "n_neg": 278,
+            "status": "reported",
+            "ap": 0.43111064499692653,
+            "precision": 1.0,
+            "recall": 0.027777777777777776,
+            "f1": 0.05405405405405406,
+            "prevalence_baseline_ap": 0.11464968152866242
+          },
+          "shorts": {
+            "n_pos": 8,
+            "n_neg": 97,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 44,
+            "n_neg": 117,
+            "status": "reported",
+            "ap": 0.41983663853535497,
+            "precision": 0.45454545454545453,
+            "recall": 0.11363636363636363,
+            "f1": 0.18181818181818182,
+            "prevalence_baseline_ap": 0.2732919254658385
+          },
+          "dresses": {
+            "n_pos": 107,
+            "n_neg": 401,
+            "status": "reported",
+            "ap": 0.27669416495896926,
+            "precision": 0.26956521739130435,
+            "recall": 0.2897196261682243,
+            "f1": 0.2792792792792793,
+            "prevalence_baseline_ap": 0.2106299212598425
+          },
+          "jumpsuits": {
+            "n_pos": 8,
+            "n_neg": 13,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "low waist": {
+          "trousers": {
+            "n_pos": 23,
+            "n_neg": 291,
+            "status": "reported",
+            "ap": 0.14463805321657996,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "prevalence_baseline_ap": 0.0732484076433121
+          },
+          "shorts": {
+            "n_pos": 22,
+            "n_neg": 83,
+            "status": "reported",
+            "ap": 0.6337232798852831,
+            "precision": 0.75,
+            "recall": 0.2727272727272727,
+            "f1": 0.39999999999999997,
+            "prevalence_baseline_ap": 0.20952380952380953
+          },
+          "skirts": {
+            "n_pos": 10,
+            "n_neg": 151,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        }
+      },
+      "macro_f1": 0.47141679839028716,
+      "macro_ap": 0.5519954818821142,
+      "n_reported_attributes": 14,
+      "n_attributes": 14,
+      "coverage": 0.5418513047759724,
+      "coverage_report": {
+        "coverage_oracle": 0.5418513047759724,
+        "coverage_predicted": 0.5418513047759724,
+        "applicable_pairs_lost_to_wrong_class": 0,
+        "non_applicable_pairs_shown_because_of_wrong_class": 0
+      },
+      "reliability": {
+        "table": [
+          {
+            "bin": "0.0-0.1",
+            "n": 4206,
+            "mean_probability": 0.04182052984833717,
+            "fraction_positive": 0.04232049453162149
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 2474,
+            "mean_probability": 0.14822492003440857,
+            "fraction_positive": 0.14874696847210994
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 1982,
+            "mean_probability": 0.2481278032064438,
+            "fraction_positive": 0.22704339051463168
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 1557,
+            "mean_probability": 0.3489837646484375,
+            "fraction_positive": 0.3217726396917148
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 1213,
+            "mean_probability": 0.44951513409614563,
+            "fraction_positive": 0.4089035449299258
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 969,
+            "mean_probability": 0.546907365322113,
+            "fraction_positive": 0.5046439628482973
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 701,
+            "mean_probability": 0.6493210792541504,
+            "fraction_positive": 0.5649072753209701
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 504,
+            "mean_probability": 0.7480743527412415,
+            "fraction_positive": 0.6607142857142857
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 500,
+            "mean_probability": 0.8524448275566101,
+            "fraction_positive": 0.824
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 1301,
+            "mean_probability": 0.9662136435508728,
+            "fraction_positive": 0.95695618754804
+          }
+        ],
+        "ece": 0.01994135365989768
+      },
+      "precision_coverage": [
+        {
+          "threshold": 0.3,
+          "tags_shown_share": 0.4377880184331797,
+          "precision": 0.5740548554484803,
+          "recall": 0.7953985209531635
+        },
+        {
+          "threshold": 0.5,
+          "tags_shown_share": 0.25799961056662557,
+          "precision": 0.7232704402515723,
+          "recall": 0.5905916187345933
+        },
+        {
+          "threshold": 0.7,
+          "tags_shown_share": 0.14960732134743948,
+          "precision": 0.8633405639913232,
+          "recall": 0.4087921117502054
+        },
+        {
+          "threshold": 0.8,
+          "tags_shown_share": 0.11689491789446356,
+          "precision": 0.9200444197667962,
+          "recall": 0.3403861955628595
+        },
+        {
+          "threshold": 0.9,
+          "tags_shown_share": 0.08444213669111443,
+          "precision": 0.95695618754804,
+          "recall": 0.2557518488085456
+        },
+        {
+          "threshold": 0.95,
+          "tags_shown_share": 0.06237424547283702,
+          "precision": 0.9719042663891779,
+          "recall": 0.19186524239934263
+        }
+      ],
+      "temperature": 1.31,
+      "macro_ap_prevalence_baseline": 0.29836998469335685
+    }
+  },
+  "final_eval_yolo": {
+    "oracle_class": {
+      "pooled": [
+        {
+          "attribute": "above-the-hip (length)",
+          "n_pos": 419,
+          "n_neg": 310,
+          "status": "reported",
+          "ap": 0.733777004768308,
+          "precision": 0.722488038277512,
+          "recall": 0.720763723150358,
+          "f1": 0.7216248506571087,
+          "prevalence_baseline_ap": 0.5747599451303155
+        },
+        {
+          "attribute": "hip (length)",
+          "n_pos": 114,
+          "n_neg": 615,
+          "status": "reported",
+          "ap": 0.275047839600868,
+          "precision": 0.28735632183908044,
+          "recall": 0.21929824561403508,
+          "f1": 0.24875621890547261,
+          "prevalence_baseline_ap": 0.15637860082304528
+        },
+        {
+          "attribute": "mini (length)",
+          "n_pos": 298,
+          "n_neg": 734,
+          "status": "reported",
+          "ap": 0.4500829806399334,
+          "precision": 0.47540983606557374,
+          "recall": 0.38926174496644295,
+          "f1": 0.4280442804428044,
+          "prevalence_baseline_ap": 0.28875968992248063
+        },
+        {
+          "attribute": "single breasted",
+          "n_pos": 168,
+          "n_neg": 581,
+          "status": "reported",
+          "ap": 0.5954636496330913,
+          "precision": 0.5966386554621849,
+          "recall": 0.4226190476190476,
+          "f1": 0.49477351916376305,
+          "prevalence_baseline_ap": 0.22429906542056074
+        },
+        {
+          "attribute": "fly (opening)",
+          "n_pos": 261,
+          "n_neg": 103,
+          "status": "reported",
+          "ap": 0.8908105846492508,
+          "precision": 0.8673469387755102,
+          "recall": 0.6513409961685823,
+          "f1": 0.7439824945295405,
+          "prevalence_baseline_ap": 0.717032967032967
+        },
+        {
+          "attribute": "regular (fit)",
+          "n_pos": 526,
+          "n_neg": 587,
+          "status": "reported",
+          "ap": 0.5478811584690859,
+          "precision": 0.5608308605341247,
+          "recall": 0.3593155893536122,
+          "f1": 0.43800695249130944,
+          "prevalence_baseline_ap": 0.472596585804133
+        },
+        {
+          "attribute": "tight (fit)",
+          "n_pos": 354,
+          "n_neg": 759,
+          "status": "reported",
+          "ap": 0.6468758285185787,
+          "precision": 0.6916299559471366,
+          "recall": 0.4435028248587571,
+          "f1": 0.540447504302926,
+          "prevalence_baseline_ap": 0.31805929919137466
+        },
+        {
+          "attribute": "straight",
+          "n_pos": 212,
+          "n_neg": 713,
+          "status": "reported",
+          "ap": 0.3755564147662444,
+          "precision": 0.47674418604651164,
+          "recall": 0.19339622641509435,
+          "f1": 0.2751677852348994,
+          "prevalence_baseline_ap": 0.22918918918918918
+        },
+        {
+          "attribute": "printed",
+          "n_pos": 90,
+          "n_neg": 1370,
+          "status": "reported",
+          "ap": 0.5194071924768896,
+          "precision": 0.4326923076923077,
+          "recall": 0.5,
+          "f1": 0.4639175257731959,
+          "prevalence_baseline_ap": 0.06164383561643835
+        },
+        {
+          "attribute": "plain (pattern)",
+          "n_pos": 1313,
+          "n_neg": 426,
+          "status": "reported",
+          "ap": 0.975338206545082,
+          "precision": 0.9072237960339944,
+          "recall": 0.9756283320639756,
+          "f1": 0.9401834862385321,
+          "prevalence_baseline_ap": 0.7550316273720529
+        },
+        {
+          "attribute": "floral",
+          "n_pos": 72,
+          "n_neg": 574,
+          "status": "reported",
+          "ap": 0.4271634232768043,
+          "precision": 0.5135135135135135,
+          "recall": 0.2638888888888889,
+          "f1": 0.34862385321100914,
+          "prevalence_baseline_ap": 0.11145510835913312
+        },
+        {
+          "attribute": "stripe",
+          "n_pos": 34,
+          "n_neg": 442,
+          "status": "reported",
+          "ap": 0.590591345801647,
+          "precision": 0.85,
+          "recall": 0.5,
+          "f1": 0.6296296296296295,
+          "prevalence_baseline_ap": 0.07142857142857142
+        },
+        {
+          "attribute": "high waist",
+          "n_pos": 253,
+          "n_neg": 1185,
+          "status": "reported",
+          "ap": 0.2593664580032608,
+          "precision": 0.26618705035971224,
+          "recall": 0.14624505928853754,
+          "f1": 0.18877551020408165,
+          "prevalence_baseline_ap": 0.17593880389429764
+        },
+        {
+          "attribute": "low waist",
+          "n_pos": 54,
+          "n_neg": 449,
+          "status": "reported",
+          "ap": 0.34117129775690813,
+          "precision": 0.5833333333333334,
+          "recall": 0.12962962962962962,
+          "f1": 0.2121212121212121,
+          "prevalence_baseline_ap": 0.1073558648111332
+        }
+      ],
+      "cells": {
+        "above-the-hip (length)": {
+          "tops": {
+            "n_pos": 261,
+            "n_neg": 167,
+            "status": "reported",
+            "ap": 0.7142161994071603,
+            "precision": 0.6925566343042071,
+            "recall": 0.8199233716475096,
+            "f1": 0.7508771929824561,
+            "prevalence_baseline_ap": 0.6098130841121495
+          },
+          "knitwear": {
+            "n_pos": 10,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 148,
+            "n_neg": 125,
+            "status": "reported",
+            "ap": 0.853992893519218,
+            "precision": 0.8383838383838383,
+            "recall": 0.5608108108108109,
+            "f1": 0.6720647773279352,
+            "prevalence_baseline_ap": 0.5421245421245421
+          }
+        },
+        "hip (length)": {
+          "tops": {
+            "n_pos": 83,
+            "n_neg": 345,
+            "status": "reported",
+            "ap": 0.404800707875328,
+            "precision": 0.4222222222222222,
+            "recall": 0.2289156626506024,
+            "f1": 0.29687499999999994,
+            "prevalence_baseline_ap": 0.1939252336448598
+          },
+          "knitwear": {
+            "n_pos": 7,
+            "n_neg": 21,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 24,
+            "n_neg": 249,
+            "status": "reported",
+            "ap": 0.12060833943163103,
+            "precision": 0.1,
+            "recall": 0.16666666666666666,
+            "f1": 0.125,
+            "prevalence_baseline_ap": 0.08791208791208792
+          }
+        },
+        "mini (length)": {
+          "knitwear": {
+            "n_pos": 3,
+            "n_neg": 25,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 40,
+            "n_neg": 233,
+            "status": "reported",
+            "ap": 0.230911231864539,
+            "precision": 0.3,
+            "recall": 0.225,
+            "f1": 0.2571428571428572,
+            "prevalence_baseline_ap": 0.14652014652014653
+          },
+          "shorts": {
+            "n_pos": 33,
+            "n_neg": 52,
+            "status": "reported",
+            "ap": 0.4427058998620204,
+            "precision": 0.373134328358209,
+            "recall": 0.7575757575757576,
+            "f1": 0.5,
+            "prevalence_baseline_ap": 0.38823529411764707
+          },
+          "skirts": {
+            "n_pos": 58,
+            "n_neg": 81,
+            "status": "reported",
+            "ap": 0.7448512288816929,
+            "precision": 0.7068965517241379,
+            "recall": 0.7068965517241379,
+            "f1": 0.7068965517241379,
+            "prevalence_baseline_ap": 0.4172661870503597
+          },
+          "dresses": {
+            "n_pos": 160,
+            "n_neg": 327,
+            "status": "reported",
+            "ap": 0.45444989046913714,
+            "precision": 0.48148148148148145,
+            "recall": 0.24375,
+            "f1": 0.32365145228215764,
+            "prevalence_baseline_ap": 0.32854209445585214
+          },
+          "jumpsuits": {
+            "n_pos": 4,
+            "n_neg": 16,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "single breasted": {
+          "tops": {
+            "n_pos": 66,
+            "n_neg": 362,
+            "status": "reported",
+            "ap": 0.6091581345572036,
+            "precision": 0.6666666666666666,
+            "recall": 0.42424242424242425,
+            "f1": 0.5185185185185185,
+            "prevalence_baseline_ap": 0.1542056074766355
+          },
+          "knitwear": {
+            "n_pos": 6,
+            "n_neg": 22,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 93,
+            "n_neg": 180,
+            "status": "reported",
+            "ap": 0.6185313492674215,
+            "precision": 0.5774647887323944,
+            "recall": 0.44086021505376344,
+            "f1": 0.5,
+            "prevalence_baseline_ap": 0.34065934065934067
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 17,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "fly (opening)": {
+          "trousers": {
+            "n_pos": 204,
+            "n_neg": 75,
+            "status": "reported",
+            "ap": 0.902663822114425,
+            "precision": 0.8881578947368421,
+            "recall": 0.6617647058823529,
+            "f1": 0.7584269662921348,
+            "prevalence_baseline_ap": 0.7311827956989247
+          },
+          "shorts": {
+            "n_pos": 57,
+            "n_neg": 28,
+            "status": "reported",
+            "ap": 0.8574654455930315,
+            "precision": 0.7954545454545454,
+            "recall": 0.6140350877192983,
+            "f1": 0.693069306930693,
+            "prevalence_baseline_ap": 0.6705882352941176
+          }
+        },
+        "regular (fit)": {
+          "tops": {
+            "n_pos": 194,
+            "n_neg": 234,
+            "status": "reported",
+            "ap": 0.5476670220570704,
+            "precision": 0.5696969696969697,
+            "recall": 0.4845360824742268,
+            "f1": 0.5236768802228413,
+            "prevalence_baseline_ap": 0.4532710280373832
+          },
+          "knitwear": {
+            "n_pos": 8,
+            "n_neg": 20,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 177,
+            "n_neg": 96,
+            "status": "reported",
+            "ap": 0.6665364909165992,
+            "precision": 0.6351351351351351,
+            "recall": 0.2655367231638418,
+            "f1": 0.37450199203187245,
+            "prevalence_baseline_ap": 0.6483516483516484
+          },
+          "trousers": {
+            "n_pos": 92,
+            "n_neg": 187,
+            "status": "reported",
+            "ap": 0.4615050830271351,
+            "precision": 0.4406779661016949,
+            "recall": 0.2826086956521739,
+            "f1": 0.3443708609271523,
+            "prevalence_baseline_ap": 0.32974910394265233
+          },
+          "shorts": {
+            "n_pos": 47,
+            "n_neg": 38,
+            "status": "reported",
+            "ap": 0.5901950414929237,
+            "precision": 0.6296296296296297,
+            "recall": 0.3617021276595745,
+            "f1": 0.4594594594594595,
+            "prevalence_baseline_ap": 0.5529411764705883
+          },
+          "jumpsuits": {
+            "n_pos": 8,
+            "n_neg": 12,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "tight (fit)": {
+          "tops": {
+            "n_pos": 157,
+            "n_neg": 271,
+            "status": "reported",
+            "ap": 0.7004256620920918,
+            "precision": 0.7321428571428571,
+            "recall": 0.5222929936305732,
+            "f1": 0.6096654275092936,
+            "prevalence_baseline_ap": 0.36682242990654207
+          },
+          "knitwear": {
+            "n_pos": 2,
+            "n_neg": 26,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 57,
+            "n_neg": 216,
+            "status": "reported",
+            "ap": 0.40278165629622525,
+            "precision": 0.5333333333333333,
+            "recall": 0.14035087719298245,
+            "f1": 0.22222222222222224,
+            "prevalence_baseline_ap": 0.2087912087912088
+          },
+          "trousers": {
+            "n_pos": 113,
+            "n_neg": 166,
+            "status": "reported",
+            "ap": 0.7607390447520112,
+            "precision": 0.7837837837837838,
+            "recall": 0.5132743362831859,
+            "f1": 0.6203208556149734,
+            "prevalence_baseline_ap": 0.4050179211469534
+          },
+          "shorts": {
+            "n_pos": 24,
+            "n_neg": 61,
+            "status": "reported",
+            "ap": 0.41969630353188475,
+            "precision": 0.391304347826087,
+            "recall": 0.375,
+            "f1": 0.3829787234042554,
+            "prevalence_baseline_ap": 0.2823529411764706
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 19,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "straight": {
+          "trousers": {
+            "n_pos": 74,
+            "n_neg": 205,
+            "status": "reported",
+            "ap": 0.45481386833669935,
+            "precision": 0.5227272727272727,
+            "recall": 0.3108108108108108,
+            "f1": 0.3898305084745763,
+            "prevalence_baseline_ap": 0.26523297491039427
+          },
+          "skirts": {
+            "n_pos": 29,
+            "n_neg": 110,
+            "status": "reported",
+            "ap": 0.31273015315302366,
+            "precision": 0.3333333333333333,
+            "recall": 0.06896551724137931,
+            "f1": 0.1142857142857143,
+            "prevalence_baseline_ap": 0.20863309352517986
+          },
+          "dresses": {
+            "n_pos": 106,
+            "n_neg": 381,
+            "status": "reported",
+            "ap": 0.35200973980521627,
+            "precision": 0.47058823529411764,
+            "recall": 0.1509433962264151,
+            "f1": 0.2285714285714286,
+            "prevalence_baseline_ap": 0.21765913757700206
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 17,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "printed": {
+          "tops": {
+            "n_pos": 74,
+            "n_neg": 354,
+            "status": "reported",
+            "ap": 0.6969303828867913,
+            "precision": 0.7,
+            "recall": 0.5675675675675675,
+            "f1": 0.626865671641791,
+            "prevalence_baseline_ap": 0.17289719626168223
+          },
+          "knitwear": {
+            "n_pos": 0,
+            "n_neg": 28,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 5,
+            "n_neg": 268,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "shorts": {
+            "n_pos": 3,
+            "n_neg": 82,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 0,
+            "n_neg": 139,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 7,
+            "n_neg": 480,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 19,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "plain (pattern)": {
+          "tops": {
+            "n_pos": 325,
+            "n_neg": 103,
+            "status": "reported",
+            "ap": 0.9600563241483648,
+            "precision": 0.896551724137931,
+            "recall": 0.96,
+            "f1": 0.9271916790490342,
+            "prevalence_baseline_ap": 0.7593457943925234
+          },
+          "knitwear": {
+            "n_pos": 17,
+            "n_neg": 11,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 230,
+            "n_neg": 43,
+            "status": "reported",
+            "ap": 0.987899662870418,
+            "precision": 0.9423868312757202,
+            "recall": 0.9956521739130435,
+            "f1": 0.9682875264270614,
+            "prevalence_baseline_ap": 0.8424908424908425
+          },
+          "trousers": {
+            "n_pos": 248,
+            "n_neg": 31,
+            "status": "reported",
+            "ap": 0.9853454103638591,
+            "precision": 0.9612403100775194,
+            "recall": 1.0,
+            "f1": 0.9802371541501977,
+            "prevalence_baseline_ap": 0.8888888888888888
+          },
+          "shorts": {
+            "n_pos": 71,
+            "n_neg": 14,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 87,
+            "n_neg": 52,
+            "status": "reported",
+            "ap": 0.9817685212651578,
+            "precision": 0.8787878787878788,
+            "recall": 1.0,
+            "f1": 0.9354838709677419,
+            "prevalence_baseline_ap": 0.6258992805755396
+          },
+          "dresses": {
+            "n_pos": 322,
+            "n_neg": 165,
+            "status": "reported",
+            "ap": 0.9649326742750819,
+            "precision": 0.8668555240793201,
+            "recall": 0.9503105590062112,
+            "f1": 0.9066666666666667,
+            "prevalence_baseline_ap": 0.6611909650924025
+          },
+          "jumpsuits": {
+            "n_pos": 13,
+            "n_neg": 7,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "floral": {
+          "skirts": {
+            "n_pos": 11,
+            "n_neg": 128,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 58,
+            "n_neg": 429,
+            "status": "reported",
+            "ap": 0.40291087848927115,
+            "precision": 0.5185185185185185,
+            "recall": 0.2413793103448276,
+            "f1": 0.32941176470588235,
+            "prevalence_baseline_ap": 0.11909650924024641
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 17,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "stripe": {
+          "tops": {
+            "n_pos": 28,
+            "n_neg": 400,
+            "status": "reported",
+            "ap": 0.580355276376497,
+            "precision": 0.8823529411764706,
+            "recall": 0.5357142857142857,
+            "f1": 0.6666666666666667,
+            "prevalence_baseline_ap": 0.06542056074766354
+          },
+          "knitwear": {
+            "n_pos": 5,
+            "n_neg": 23,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 19,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "high waist": {
+          "tops": {
+            "n_pos": 61,
+            "n_neg": 367,
+            "status": "reported",
+            "ap": 0.21165868211594108,
+            "precision": 0.2222222222222222,
+            "recall": 0.03278688524590164,
+            "f1": 0.05714285714285715,
+            "prevalence_baseline_ap": 0.1425233644859813
+          },
+          "trousers": {
+            "n_pos": 34,
+            "n_neg": 245,
+            "status": "reported",
+            "ap": 0.3882411910679229,
+            "precision": 1.0,
+            "recall": 0.029411764705882353,
+            "f1": 0.05714285714285715,
+            "prevalence_baseline_ap": 0.12186379928315412
+          },
+          "shorts": {
+            "n_pos": 7,
+            "n_neg": 78,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 38,
+            "n_neg": 101,
+            "status": "reported",
+            "ap": 0.4093282785189031,
+            "precision": 0.5625,
+            "recall": 0.23684210526315788,
+            "f1": 0.3333333333333333,
+            "prevalence_baseline_ap": 0.2733812949640288
+          },
+          "dresses": {
+            "n_pos": 105,
+            "n_neg": 382,
+            "status": "reported",
+            "ap": 0.25395129547542217,
+            "precision": 0.22727272727272727,
+            "recall": 0.23809523809523808,
+            "f1": 0.23255813953488372,
+            "prevalence_baseline_ap": 0.21560574948665298
+          },
+          "jumpsuits": {
+            "n_pos": 8,
+            "n_neg": 12,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "low waist": {
+          "trousers": {
+            "n_pos": 23,
+            "n_neg": 256,
+            "status": "reported",
+            "ap": 0.20841025832703972,
+            "precision": 0.5,
+            "recall": 0.08695652173913043,
+            "f1": 0.14814814814814817,
+            "prevalence_baseline_ap": 0.08243727598566308
+          },
+          "shorts": {
+            "n_pos": 21,
+            "n_neg": 64,
+            "status": "reported",
+            "ap": 0.6146624727910323,
+            "precision": 0.625,
+            "recall": 0.23809523809523808,
+            "f1": 0.3448275862068965,
+            "prevalence_baseline_ap": 0.24705882352941178
+          },
+          "skirts": {
+            "n_pos": 10,
+            "n_neg": 129,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        }
+      },
+      "macro_f1": 0.476718201636106,
+      "macro_ap": 0.5448952417789966,
+      "n_reported_attributes": 14,
+      "n_attributes": 14,
+      "coverage": 0.534625811221556,
+      "coverage_report": {
+        "coverage_oracle": 0.534625811221556,
+        "coverage_predicted": 0.5438675757824694,
+        "applicable_pairs_lost_to_wrong_class": 515,
+        "non_applicable_pairs_shown_because_of_wrong_class": 740
+      },
+      "reliability": {
+        "table": [
+          {
+            "bin": "0.0-0.1",
+            "n": 3452,
+            "mean_probability": 0.041653454303741455,
+            "fraction_positive": 0.04606025492468135
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 2055,
+            "mean_probability": 0.14837373793125153,
+            "fraction_positive": 0.14306569343065692
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 1660,
+            "mean_probability": 0.248251274228096,
+            "fraction_positive": 0.22951807228915663
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 1377,
+            "mean_probability": 0.34817323088645935,
+            "fraction_positive": 0.3224400871459695
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 1034,
+            "mean_probability": 0.44734105467796326,
+            "fraction_positive": 0.3994197292069632
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 827,
+            "mean_probability": 0.5476812720298767,
+            "fraction_positive": 0.4957678355501814
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 613,
+            "mean_probability": 0.6460554003715515,
+            "fraction_positive": 0.5856443719412724
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 462,
+            "mean_probability": 0.7505391836166382,
+            "fraction_positive": 0.6341991341991342
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 393,
+            "mean_probability": 0.8530036807060242,
+            "fraction_positive": 0.8040712468193384
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 1143,
+            "mean_probability": 0.9656951427459717,
+            "fraction_positive": 0.9615048118985127
+          }
+        ],
+        "ece": 0.02304364488183647
+      },
+      "precision_coverage": [
+        {
+          "threshold": 0.3,
+          "tags_shown_share": 0.4493700061462815,
+          "precision": 0.5700119678577534,
+          "recall": 0.7999040307101728
+        },
+        {
+          "threshold": 0.5,
+          "tags_shown_share": 0.26413644744929315,
+          "precision": 0.720477021524142,
+          "recall": 0.5942898272552783
+        },
+        {
+          "threshold": 0.7,
+          "tags_shown_share": 0.15350338045482484,
+          "precision": 0.8548548548548549,
+          "recall": 0.40978886756238003
+        },
+        {
+          "threshold": 0.8,
+          "tags_shown_share": 0.11800860479409957,
+          "precision": 0.9212239583333334,
+          "recall": 0.33949136276391556
+        },
+        {
+          "threshold": 0.9,
+          "tags_shown_share": 0.08781499692685925,
+          "precision": 0.9615048118985127,
+          "recall": 0.2636756238003839
+        },
+        {
+          "threshold": 0.95,
+          "tags_shown_share": 0.06468961278426552,
+          "precision": 0.9762470308788599,
+          "recall": 0.1972168905950096
+        }
+      ],
+      "temperature": 1.31,
+      "macro_ap_prevalence_baseline": 0.3045663681425495
+    },
+    "predicted_class": {
+      "pooled": [
+        {
+          "attribute": "above-the-hip (length)",
+          "n_pos": 414,
+          "n_neg": 333,
+          "status": "reported",
+          "ap": 0.7162692014457704,
+          "precision": 0.7109004739336493,
+          "recall": 0.7246376811594203,
+          "f1": 0.7177033492822965,
+          "prevalence_baseline_ap": 0.5542168674698795
+        },
+        {
+          "attribute": "hip (length)",
+          "n_pos": 113,
+          "n_neg": 634,
+          "status": "reported",
+          "ap": 0.2754562462902829,
+          "precision": 0.29069767441860467,
+          "recall": 0.22123893805309736,
+          "f1": 0.2512562814070352,
+          "prevalence_baseline_ap": 0.15127175368139223
+        },
+        {
+          "attribute": "mini (length)",
+          "n_pos": 289,
+          "n_neg": 741,
+          "status": "reported",
+          "ap": 0.45248217916054495,
+          "precision": 0.4830508474576271,
+          "recall": 0.3944636678200692,
+          "f1": 0.4342857142857143,
+          "prevalence_baseline_ap": 0.28058252427184466
+        },
+        {
+          "attribute": "single breasted",
+          "n_pos": 175,
+          "n_neg": 632,
+          "status": "reported",
+          "ap": 0.5877921201026839,
+          "precision": 0.5952380952380952,
+          "recall": 0.42857142857142855,
+          "f1": 0.49833887043189373,
+          "prevalence_baseline_ap": 0.21685254027261464
+        },
+        {
+          "attribute": "fly (opening)",
+          "n_pos": 249,
+          "n_neg": 108,
+          "status": "reported",
+          "ap": 0.8884886108593023,
+          "precision": 0.8736842105263158,
+          "recall": 0.6666666666666666,
+          "f1": 0.7562642369020502,
+          "prevalence_baseline_ap": 0.6974789915966386
+        },
+        {
+          "attribute": "regular (fit)",
+          "n_pos": 507,
+          "n_neg": 657,
+          "status": "reported",
+          "ap": 0.5150122832758677,
+          "precision": 0.5335276967930029,
+          "recall": 0.3609467455621302,
+          "f1": 0.43058823529411766,
+          "prevalence_baseline_ap": 0.43556701030927836
+        },
+        {
+          "attribute": "tight (fit)",
+          "n_pos": 349,
+          "n_neg": 815,
+          "status": "reported",
+          "ap": 0.6313156539050461,
+          "precision": 0.6724137931034483,
+          "recall": 0.4469914040114613,
+          "f1": 0.5370051635111875,
+          "prevalence_baseline_ap": 0.29982817869415807
+        },
+        {
+          "attribute": "straight",
+          "n_pos": 198,
+          "n_neg": 711,
+          "status": "reported",
+          "ap": 0.36232631079876054,
+          "precision": 0.4523809523809524,
+          "recall": 0.1919191919191919,
+          "f1": 0.2695035460992908,
+          "prevalence_baseline_ap": 0.21782178217821782
+        },
+        {
+          "attribute": "printed",
+          "n_pos": 89,
+          "n_neg": 1376,
+          "status": "reported",
+          "ap": 0.5222470475901646,
+          "precision": 0.4326923076923077,
+          "recall": 0.5056179775280899,
+          "f1": 0.4663212435233161,
+          "prevalence_baseline_ap": 0.06075085324232082
+        },
+        {
+          "attribute": "plain (pattern)",
+          "n_pos": 1313,
+          "n_neg": 426,
+          "status": "reported",
+          "ap": 0.975338206545082,
+          "precision": 0.9072237960339944,
+          "recall": 0.9756283320639756,
+          "f1": 0.9401834862385321,
+          "prevalence_baseline_ap": 0.7550316273720529
+        },
+        {
+          "attribute": "floral",
+          "n_pos": 73,
+          "n_neg": 562,
+          "status": "reported",
+          "ap": 0.4619290314912945,
+          "precision": 0.5675675675675675,
+          "recall": 0.2876712328767123,
+          "f1": 0.3818181818181817,
+          "prevalence_baseline_ap": 0.11496062992125984
+        },
+        {
+          "attribute": "stripe",
+          "n_pos": 39,
+          "n_neg": 498,
+          "status": "reported",
+          "ap": 0.6221369728766082,
+          "precision": 0.8260869565217391,
+          "recall": 0.48717948717948717,
+          "f1": 0.6129032258064516,
+          "prevalence_baseline_ap": 0.07262569832402235
+        },
+        {
+          "attribute": "high waist",
+          "n_pos": 252,
+          "n_neg": 1175,
+          "status": "reported",
+          "ap": 0.2623712172912983,
+          "precision": 0.27007299270072993,
+          "recall": 0.14682539682539683,
+          "f1": 0.19023136246786632,
+          "prevalence_baseline_ap": 0.17659425367904696
+        },
+        {
+          "attribute": "low waist",
+          "n_pos": 53,
+          "n_neg": 460,
+          "status": "reported",
+          "ap": 0.33894005149045664,
+          "precision": 0.5833333333333334,
+          "recall": 0.1320754716981132,
+          "f1": 0.21538461538461542,
+          "prevalence_baseline_ap": 0.10331384015594541
+        }
+      ],
+      "cells": {
+        "above-the-hip (length)": {
+          "tops": {
+            "n_pos": 275,
+            "n_neg": 160,
+            "status": "reported",
+            "ap": 0.7263873841867098,
+            "precision": 0.7092651757188498,
+            "recall": 0.8072727272727273,
+            "f1": 0.7551020408163265,
+            "prevalence_baseline_ap": 0.632183908045977
+          },
+          "knitwear": {
+            "n_pos": 19,
+            "n_neg": 23,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 120,
+            "n_neg": 150,
+            "status": "reported",
+            "ap": 0.7334473382504316,
+            "precision": 0.7263157894736842,
+            "recall": 0.575,
+            "f1": 0.641860465116279,
+            "prevalence_baseline_ap": 0.4444444444444444
+          }
+        },
+        "hip (length)": {
+          "tops": {
+            "n_pos": 70,
+            "n_neg": 365,
+            "status": "reported",
+            "ap": 0.37205330188232766,
+            "precision": 0.391304347826087,
+            "recall": 0.2571428571428571,
+            "f1": 0.3103448275862069,
+            "prevalence_baseline_ap": 0.16091954022988506
+          },
+          "knitwear": {
+            "n_pos": 6,
+            "n_neg": 36,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 37,
+            "n_neg": 233,
+            "status": "reported",
+            "ap": 0.16883804671904043,
+            "precision": 0.14705882352941177,
+            "recall": 0.13513513513513514,
+            "f1": 0.14084507042253522,
+            "prevalence_baseline_ap": 0.13703703703703704
+          }
+        },
+        "mini (length)": {
+          "knitwear": {
+            "n_pos": 6,
+            "n_neg": 36,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 52,
+            "n_neg": 218,
+            "status": "reported",
+            "ap": 0.2779833259781707,
+            "precision": 0.3103448275862069,
+            "recall": 0.17307692307692307,
+            "f1": 0.2222222222222222,
+            "prevalence_baseline_ap": 0.1925925925925926
+          },
+          "shorts": {
+            "n_pos": 35,
+            "n_neg": 48,
+            "status": "reported",
+            "ap": 0.501406600519786,
+            "precision": 0.40298507462686567,
+            "recall": 0.7714285714285715,
+            "f1": 0.5294117647058824,
+            "prevalence_baseline_ap": 0.42168674698795183
+          },
+          "skirts": {
+            "n_pos": 56,
+            "n_neg": 100,
+            "status": "reported",
+            "ap": 0.5901969585501796,
+            "precision": 0.6065573770491803,
+            "recall": 0.6607142857142857,
+            "f1": 0.6324786324786325,
+            "prevalence_baseline_ap": 0.358974358974359
+          },
+          "dresses": {
+            "n_pos": 125,
+            "n_neg": 294,
+            "status": "reported",
+            "ap": 0.4583340855864183,
+            "precision": 0.49230769230769234,
+            "recall": 0.256,
+            "f1": 0.33684210526315794,
+            "prevalence_baseline_ap": 0.29832935560859186
+          },
+          "jumpsuits": {
+            "n_pos": 15,
+            "n_neg": 45,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "single breasted": {
+          "tops": {
+            "n_pos": 66,
+            "n_neg": 369,
+            "status": "reported",
+            "ap": 0.6107549757047465,
+            "precision": 0.6590909090909091,
+            "recall": 0.4393939393939394,
+            "f1": 0.5272727272727272,
+            "prevalence_baseline_ap": 0.15172413793103448
+          },
+          "knitwear": {
+            "n_pos": 9,
+            "n_neg": 33,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 94,
+            "n_neg": 176,
+            "status": "reported",
+            "ap": 0.6060286118483256,
+            "precision": 0.6060606060606061,
+            "recall": 0.425531914893617,
+            "f1": 0.5,
+            "prevalence_baseline_ap": 0.34814814814814815
+          },
+          "jumpsuits": {
+            "n_pos": 6,
+            "n_neg": 54,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "fly (opening)": {
+          "trousers": {
+            "n_pos": 196,
+            "n_neg": 78,
+            "status": "reported",
+            "ap": 0.8996015772571301,
+            "precision": 0.8940397350993378,
+            "recall": 0.6887755102040817,
+            "f1": 0.7780979827089337,
+            "prevalence_baseline_ap": 0.7153284671532847
+          },
+          "shorts": {
+            "n_pos": 53,
+            "n_neg": 30,
+            "status": "reported",
+            "ap": 0.8502652466734989,
+            "precision": 0.7948717948717948,
+            "recall": 0.5849056603773585,
+            "f1": 0.6739130434782609,
+            "prevalence_baseline_ap": 0.6385542168674698
+          }
+        },
+        "regular (fit)": {
+          "tops": {
+            "n_pos": 192,
+            "n_neg": 243,
+            "status": "reported",
+            "ap": 0.5192903189079368,
+            "precision": 0.5555555555555556,
+            "recall": 0.46875,
+            "f1": 0.5084745762711864,
+            "prevalence_baseline_ap": 0.4413793103448276
+          },
+          "knitwear": {
+            "n_pos": 26,
+            "n_neg": 16,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 149,
+            "n_neg": 121,
+            "status": "reported",
+            "ap": 0.5816105420534428,
+            "precision": 0.5454545454545454,
+            "recall": 0.24161073825503357,
+            "f1": 0.33488372093023255,
+            "prevalence_baseline_ap": 0.5518518518518518
+          },
+          "trousers": {
+            "n_pos": 92,
+            "n_neg": 182,
+            "status": "reported",
+            "ap": 0.4554565225748015,
+            "precision": 0.4642857142857143,
+            "recall": 0.2826086956521739,
+            "f1": 0.35135135135135126,
+            "prevalence_baseline_ap": 0.3357664233576642
+          },
+          "shorts": {
+            "n_pos": 41,
+            "n_neg": 42,
+            "status": "reported",
+            "ap": 0.5671268208326237,
+            "precision": 0.6071428571428571,
+            "recall": 0.4146341463414634,
+            "f1": 0.49275362318840576,
+            "prevalence_baseline_ap": 0.4939759036144578
+          },
+          "jumpsuits": {
+            "n_pos": 7,
+            "n_neg": 53,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "tight (fit)": {
+          "tops": {
+            "n_pos": 158,
+            "n_neg": 277,
+            "status": "reported",
+            "ap": 0.6808466202425681,
+            "precision": 0.7142857142857143,
+            "recall": 0.5063291139240507,
+            "f1": 0.5925925925925926,
+            "prevalence_baseline_ap": 0.3632183908045977
+          },
+          "knitwear": {
+            "n_pos": 3,
+            "n_neg": 39,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 50,
+            "n_neg": 220,
+            "status": "reported",
+            "ap": 0.36539436364959177,
+            "precision": 0.4117647058823529,
+            "recall": 0.14,
+            "f1": 0.208955223880597,
+            "prevalence_baseline_ap": 0.18518518518518517
+          },
+          "trousers": {
+            "n_pos": 108,
+            "n_neg": 166,
+            "status": "reported",
+            "ap": 0.7599093940518378,
+            "precision": 0.7808219178082192,
+            "recall": 0.5277777777777778,
+            "f1": 0.6298342541436465,
+            "prevalence_baseline_ap": 0.39416058394160586
+          },
+          "shorts": {
+            "n_pos": 23,
+            "n_neg": 60,
+            "status": "reported",
+            "ap": 0.4319977643256829,
+            "precision": 0.391304347826087,
+            "recall": 0.391304347826087,
+            "f1": 0.391304347826087,
+            "prevalence_baseline_ap": 0.27710843373493976
+          },
+          "jumpsuits": {
+            "n_pos": 7,
+            "n_neg": 53,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "straight": {
+          "trousers": {
+            "n_pos": 72,
+            "n_neg": 202,
+            "status": "reported",
+            "ap": 0.4631683135894317,
+            "precision": 0.5116279069767442,
+            "recall": 0.3055555555555556,
+            "f1": 0.3826086956521739,
+            "prevalence_baseline_ap": 0.26277372262773724
+          },
+          "skirts": {
+            "n_pos": 32,
+            "n_neg": 124,
+            "status": "reported",
+            "ap": 0.3097351288949348,
+            "precision": 0.4,
+            "recall": 0.125,
+            "f1": 0.19047619047619047,
+            "prevalence_baseline_ap": 0.20512820512820512
+          },
+          "dresses": {
+            "n_pos": 87,
+            "n_neg": 332,
+            "status": "reported",
+            "ap": 0.340399595858341,
+            "precision": 0.41379310344827586,
+            "recall": 0.13793103448275862,
+            "f1": 0.20689655172413793,
+            "prevalence_baseline_ap": 0.20763723150357996
+          },
+          "jumpsuits": {
+            "n_pos": 7,
+            "n_neg": 53,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "printed": {
+          "tops": {
+            "n_pos": 72,
+            "n_neg": 363,
+            "status": "reported",
+            "ap": 0.7079437966852905,
+            "precision": 0.7017543859649122,
+            "recall": 0.5555555555555556,
+            "f1": 0.6201550387596899,
+            "prevalence_baseline_ap": 0.16551724137931034
+          },
+          "knitwear": {
+            "n_pos": 1,
+            "n_neg": 41,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 3,
+            "n_neg": 267,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "shorts": {
+            "n_pos": 3,
+            "n_neg": 80,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 0,
+            "n_neg": 156,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 10,
+            "n_neg": 409,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 0,
+            "n_neg": 60,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "plain (pattern)": {
+          "tops": {
+            "n_pos": 326,
+            "n_neg": 109,
+            "status": "reported",
+            "ap": 0.9634041632747425,
+            "precision": 0.9014492753623189,
+            "recall": 0.9539877300613497,
+            "f1": 0.9269746646795828,
+            "prevalence_baseline_ap": 0.7494252873563219
+          },
+          "knitwear": {
+            "n_pos": 32,
+            "n_neg": 10,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 227,
+            "n_neg": 43,
+            "status": "reported",
+            "ap": 0.9865521749164361,
+            "precision": 0.9221311475409836,
+            "recall": 0.9911894273127754,
+            "f1": 0.9554140127388535,
+            "prevalence_baseline_ap": 0.8407407407407408
+          },
+          "trousers": {
+            "n_pos": 247,
+            "n_neg": 27,
+            "status": "reported",
+            "ap": 0.9862962388797638,
+            "precision": 0.9686274509803922,
+            "recall": 1.0,
+            "f1": 0.9840637450199202,
+            "prevalence_baseline_ap": 0.9014598540145985
+          },
+          "shorts": {
+            "n_pos": 68,
+            "n_neg": 15,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 98,
+            "n_neg": 58,
+            "status": "reported",
+            "ap": 0.9552037826872655,
+            "precision": 0.8448275862068966,
+            "recall": 1.0,
+            "f1": 0.9158878504672897,
+            "prevalence_baseline_ap": 0.6282051282051282
+          },
+          "dresses": {
+            "n_pos": 279,
+            "n_neg": 140,
+            "status": "reported",
+            "ap": 0.9671625705242157,
+            "precision": 0.8717105263157895,
+            "recall": 0.9498207885304659,
+            "f1": 0.9090909090909091,
+            "prevalence_baseline_ap": 0.665871121718377
+          },
+          "jumpsuits": {
+            "n_pos": 36,
+            "n_neg": 24,
+            "status": "reported",
+            "ap": 0.9901177071648688,
+            "precision": 0.9459459459459459,
+            "recall": 0.9722222222222222,
+            "f1": 0.9589041095890412,
+            "prevalence_baseline_ap": 0.6
+          }
+        },
+        "floral": {
+          "skirts": {
+            "n_pos": 13,
+            "n_neg": 143,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 49,
+            "n_neg": 370,
+            "status": "reported",
+            "ap": 0.4120768609567828,
+            "precision": 0.5652173913043478,
+            "recall": 0.2653061224489796,
+            "f1": 0.36111111111111116,
+            "prevalence_baseline_ap": 0.11694510739856802
+          },
+          "jumpsuits": {
+            "n_pos": 11,
+            "n_neg": 49,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "stripe": {
+          "tops": {
+            "n_pos": 32,
+            "n_neg": 403,
+            "status": "reported",
+            "ap": 0.6410775204983151,
+            "precision": 0.8888888888888888,
+            "recall": 0.5,
+            "f1": 0.64,
+            "prevalence_baseline_ap": 0.0735632183908046
+          },
+          "knitwear": {
+            "n_pos": 3,
+            "n_neg": 39,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 4,
+            "n_neg": 56,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "high waist": {
+          "tops": {
+            "n_pos": 62,
+            "n_neg": 373,
+            "status": "reported",
+            "ap": 0.2128424205117466,
+            "precision": 0.2222222222222222,
+            "recall": 0.03225806451612903,
+            "f1": 0.056338028169014086,
+            "prevalence_baseline_ap": 0.1425287356321839
+          },
+          "trousers": {
+            "n_pos": 32,
+            "n_neg": 242,
+            "status": "reported",
+            "ap": 0.360818671050619,
+            "precision": 0.3333333333333333,
+            "recall": 0.03125,
+            "f1": 0.05714285714285714,
+            "prevalence_baseline_ap": 0.11678832116788321
+          },
+          "shorts": {
+            "n_pos": 11,
+            "n_neg": 72,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 34,
+            "n_neg": 122,
+            "status": "reported",
+            "ap": 0.25525218269484296,
+            "precision": 0.2857142857142857,
+            "recall": 0.11764705882352941,
+            "f1": 0.16666666666666666,
+            "prevalence_baseline_ap": 0.21794871794871795
+          },
+          "dresses": {
+            "n_pos": 101,
+            "n_neg": 318,
+            "status": "reported",
+            "ap": 0.29491307415490126,
+            "precision": 0.2857142857142857,
+            "recall": 0.297029702970297,
+            "f1": 0.2912621359223301,
+            "prevalence_baseline_ap": 0.24105011933174225
+          },
+          "jumpsuits": {
+            "n_pos": 12,
+            "n_neg": 48,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "low waist": {
+          "trousers": {
+            "n_pos": 25,
+            "n_neg": 249,
+            "status": "reported",
+            "ap": 0.20705399318026135,
+            "precision": 0.5,
+            "recall": 0.08,
+            "f1": 0.13793103448275865,
+            "prevalence_baseline_ap": 0.09124087591240876
+          },
+          "shorts": {
+            "n_pos": 20,
+            "n_neg": 63,
+            "status": "reported",
+            "ap": 0.6051979247671129,
+            "precision": 0.625,
+            "recall": 0.25,
+            "f1": 0.35714285714285715,
+            "prevalence_baseline_ap": 0.24096385542168675
+          },
+          "skirts": {
+            "n_pos": 8,
+            "n_neg": 148,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        }
+      },
+      "macro_f1": 0.478699108032325,
+      "macro_ap": 0.5437217952230831,
+      "n_reported_attributes": 14,
+      "n_attributes": 14,
+      "coverage": 0.5438675757824694,
+      "coverage_report": {
+        "coverage_oracle": 0.534625811221556,
+        "coverage_predicted": 0.5438675757824694,
+        "applicable_pairs_lost_to_wrong_class": 515,
+        "non_applicable_pairs_shown_because_of_wrong_class": 740
+      },
+      "reliability": {
+        "table": [
+          {
+            "bin": "0.0-0.1",
+            "n": 3533,
+            "mean_probability": 0.04168430343270302,
+            "fraction_positive": 0.04415510897254458
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 2106,
+            "mean_probability": 0.14834582805633545,
+            "fraction_positive": 0.13532763532763534
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 1696,
+            "mean_probability": 0.24801358580589294,
+            "fraction_positive": 0.21816037735849056
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 1398,
+            "mean_probability": 0.3483756482601166,
+            "fraction_positive": 0.30686695278969955
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 1064,
+            "mean_probability": 0.4473412334918976,
+            "fraction_positive": 0.3815789473684211
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 813,
+            "mean_probability": 0.547463059425354,
+            "fraction_positive": 0.48954489544895446
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 620,
+            "mean_probability": 0.6462064385414124,
+            "fraction_positive": 0.5774193548387097
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 465,
+            "mean_probability": 0.7500991225242615,
+            "fraction_positive": 0.6301075268817204
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 400,
+            "mean_probability": 0.8528445959091187,
+            "fraction_positive": 0.7925
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 1146,
+            "mean_probability": 0.965535581111908,
+            "fraction_positive": 0.9607329842931938
+          }
+        ],
+        "ece": 0.029450200558030597
+      },
+      "precision_coverage": [
+        {
+          "threshold": 0.3,
+          "tags_shown_share": 0.4460388188203308,
+          "precision": 0.5590924483576024,
+          "recall": 0.8028203257962557
+        },
+        {
+          "threshold": 0.5,
+          "tags_shown_share": 0.26010120081564836,
+          "precision": 0.7163182346109176,
+          "recall": 0.599805494772672
+        },
+        {
+          "threshold": 0.7,
+          "tags_shown_share": 0.1518767464692999,
+          "precision": 0.8508204873197415,
+          "recall": 0.41599805494772674
+        },
+        {
+          "threshold": 0.8,
+          "tags_shown_share": 0.11675855297938222,
+          "precision": 0.9172056921086675,
+          "recall": 0.34476051543885244
+        },
+        {
+          "threshold": 0.9,
+          "tags_shown_share": 0.08654935427837776,
+          "precision": 0.9607329842931938,
+          "recall": 0.26768781911013856
+        },
+        {
+          "threshold": 0.95,
+          "tags_shown_share": 0.06351484026886187,
+          "precision": 0.976218787158145,
+          "recall": 0.19961098954534404
+        }
+      ],
+      "temperature": 1.31,
+      "macro_ap_prevalence_baseline": 0.29549261079776235
+    }
+  },
+  "final_eval_rfdetr": {
+    "oracle_class": {
+      "pooled": [
+        {
+          "attribute": "above-the-hip (length)",
+          "n_pos": 463,
+          "n_neg": 359,
+          "status": "reported",
+          "ap": 0.714228359660685,
+          "precision": 0.693446088794926,
+          "recall": 0.7084233261339092,
+          "f1": 0.7008547008547008,
+          "prevalence_baseline_ap": 0.5632603406326034
+        },
+        {
+          "attribute": "hip (length)",
+          "n_pos": 127,
+          "n_neg": 695,
+          "status": "reported",
+          "ap": 0.2774510011107706,
+          "precision": 0.3176470588235294,
+          "recall": 0.2125984251968504,
+          "f1": 0.25471698113207547,
+          "prevalence_baseline_ap": 0.15450121654501217
+        },
+        {
+          "attribute": "mini (length)",
+          "n_pos": 316,
+          "n_neg": 775,
+          "status": "reported",
+          "ap": 0.44846164236418445,
+          "precision": 0.476,
+          "recall": 0.37658227848101267,
+          "f1": 0.4204946996466431,
+          "prevalence_baseline_ap": 0.28964252978918426
+        },
+        {
+          "attribute": "single breasted",
+          "n_pos": 185,
+          "n_neg": 658,
+          "status": "reported",
+          "ap": 0.6003169315599249,
+          "precision": 0.6106870229007634,
+          "recall": 0.43243243243243246,
+          "f1": 0.5063291139240507,
+          "prevalence_baseline_ap": 0.21945432977461446
+        },
+        {
+          "attribute": "fly (opening)",
+          "n_pos": 276,
+          "n_neg": 108,
+          "status": "reported",
+          "ap": 0.9013570185973561,
+          "precision": 0.8995215311004785,
+          "recall": 0.6811594202898551,
+          "f1": 0.7752577319587629,
+          "prevalence_baseline_ap": 0.71875
+        },
+        {
+          "attribute": "regular (fit)",
+          "n_pos": 579,
+          "n_neg": 648,
+          "status": "reported",
+          "ap": 0.5538545933173297,
+          "precision": 0.555256064690027,
+          "recall": 0.35578583765112265,
+          "f1": 0.43368421052631584,
+          "prevalence_baseline_ap": 0.4718826405867971
+        },
+        {
+          "attribute": "tight (fit)",
+          "n_pos": 388,
+          "n_neg": 839,
+          "status": "reported",
+          "ap": 0.6387014887230531,
+          "precision": 0.6794871794871795,
+          "recall": 0.4097938144329897,
+          "f1": 0.5112540192926045,
+          "prevalence_baseline_ap": 0.3162184189079055
+        },
+        {
+          "attribute": "straight",
+          "n_pos": 227,
+          "n_neg": 740,
+          "status": "reported",
+          "ap": 0.36923090472167197,
+          "precision": 0.46153846153846156,
+          "recall": 0.15859030837004406,
+          "f1": 0.2360655737704918,
+          "prevalence_baseline_ap": 0.23474663908996898
+        },
+        {
+          "attribute": "printed",
+          "n_pos": 97,
+          "n_neg": 1492,
+          "status": "reported",
+          "ap": 0.5135556166503347,
+          "precision": 0.4368932038834951,
+          "recall": 0.4639175257731959,
+          "f1": 0.45,
+          "prevalence_baseline_ap": 0.06104468219005664
+        },
+        {
+          "attribute": "plain (pattern)",
+          "n_pos": 1427,
+          "n_neg": 454,
+          "status": "reported",
+          "ap": 0.9748974299743843,
+          "precision": 0.9112426035502958,
+          "recall": 0.9712683952347583,
+          "f1": 0.9402985074626866,
+          "prevalence_baseline_ap": 0.7586390217969166
+        },
+        {
+          "attribute": "floral",
+          "n_pos": 71,
+          "n_neg": 604,
+          "status": "reported",
+          "ap": 0.4330242195501105,
+          "precision": 0.5555555555555556,
+          "recall": 0.28169014084507044,
+          "f1": 0.37383177570093457,
+          "prevalence_baseline_ap": 0.10518518518518519
+        },
+        {
+          "attribute": "stripe",
+          "n_pos": 42,
+          "n_neg": 507,
+          "status": "reported",
+          "ap": 0.6456964708302737,
+          "precision": 0.8,
+          "recall": 0.47619047619047616,
+          "f1": 0.5970149253731344,
+          "prevalence_baseline_ap": 0.07650273224043716
+        },
+        {
+          "attribute": "high waist",
+          "n_pos": 266,
+          "n_neg": 1291,
+          "status": "reported",
+          "ap": 0.2627875223035352,
+          "precision": 0.2826086956521739,
+          "recall": 0.14661654135338345,
+          "f1": 0.19306930693069305,
+          "prevalence_baseline_ap": 0.1708413615928067
+        },
+        {
+          "attribute": "low waist",
+          "n_pos": 55,
+          "n_neg": 483,
+          "status": "reported",
+          "ap": 0.35221354815908984,
+          "precision": 0.5714285714285714,
+          "recall": 0.14545454545454545,
+          "f1": 0.23188405797101444,
+          "prevalence_baseline_ap": 0.10223048327137546
+        }
+      ],
+      "cells": {
+        "above-the-hip (length)": {
+          "tops": {
+            "n_pos": 293,
+            "n_neg": 205,
+            "status": "reported",
+            "ap": 0.6857162843127226,
+            "precision": 0.6552706552706553,
+            "recall": 0.7849829351535836,
+            "f1": 0.7142857142857142,
+            "prevalence_baseline_ap": 0.5883534136546185
+          },
+          "knitwear": {
+            "n_pos": 11,
+            "n_neg": 19,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 159,
+            "n_neg": 135,
+            "status": "reported",
+            "ap": 0.8320657255352534,
+            "precision": 0.8348623853211009,
+            "recall": 0.5723270440251572,
+            "f1": 0.6791044776119403,
+            "prevalence_baseline_ap": 0.5408163265306123
+          }
+        },
+        "hip (length)": {
+          "tops": {
+            "n_pos": 94,
+            "n_neg": 404,
+            "status": "reported",
+            "ap": 0.3712186059972336,
+            "precision": 0.41304347826086957,
+            "recall": 0.20212765957446807,
+            "f1": 0.2714285714285714,
+            "prevalence_baseline_ap": 0.18875502008032127
+          },
+          "knitwear": {
+            "n_pos": 7,
+            "n_neg": 23,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 26,
+            "n_neg": 268,
+            "status": "reported",
+            "ap": 0.15610248508923347,
+            "precision": 0.16216216216216217,
+            "recall": 0.23076923076923078,
+            "f1": 0.19047619047619047,
+            "prevalence_baseline_ap": 0.08843537414965986
+          }
+        },
+        "mini (length)": {
+          "knitwear": {
+            "n_pos": 3,
+            "n_neg": 27,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 41,
+            "n_neg": 253,
+            "status": "reported",
+            "ap": 0.19587675767961774,
+            "precision": 0.3125,
+            "recall": 0.24390243902439024,
+            "f1": 0.273972602739726,
+            "prevalence_baseline_ap": 0.13945578231292516
+          },
+          "shorts": {
+            "n_pos": 32,
+            "n_neg": 60,
+            "status": "reported",
+            "ap": 0.4532032282307357,
+            "precision": 0.36666666666666664,
+            "recall": 0.6875,
+            "f1": 0.47826086956521735,
+            "prevalence_baseline_ap": 0.34782608695652173
+          },
+          "skirts": {
+            "n_pos": 66,
+            "n_neg": 88,
+            "status": "reported",
+            "ap": 0.7216599702535635,
+            "precision": 0.6923076923076923,
+            "recall": 0.6818181818181818,
+            "f1": 0.6870229007633587,
+            "prevalence_baseline_ap": 0.42857142857142855
+          },
+          "dresses": {
+            "n_pos": 170,
+            "n_neg": 330,
+            "status": "reported",
+            "ap": 0.44811885444917293,
+            "precision": 0.4642857142857143,
+            "recall": 0.22941176470588234,
+            "f1": 0.30708661417322836,
+            "prevalence_baseline_ap": 0.34
+          },
+          "jumpsuits": {
+            "n_pos": 4,
+            "n_neg": 17,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "single breasted": {
+          "tops": {
+            "n_pos": 80,
+            "n_neg": 418,
+            "status": "reported",
+            "ap": 0.6149020885819783,
+            "precision": 0.6521739130434783,
+            "recall": 0.375,
+            "f1": 0.4761904761904762,
+            "prevalence_baseline_ap": 0.1606425702811245
+          },
+          "knitwear": {
+            "n_pos": 5,
+            "n_neg": 25,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 97,
+            "n_neg": 197,
+            "status": "reported",
+            "ap": 0.6155442568085859,
+            "precision": 0.5853658536585366,
+            "recall": 0.4948453608247423,
+            "f1": 0.5363128491620112,
+            "prevalence_baseline_ap": 0.3299319727891156
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "fly (opening)": {
+          "trousers": {
+            "n_pos": 214,
+            "n_neg": 78,
+            "status": "reported",
+            "ap": 0.9058366912920862,
+            "precision": 0.9,
+            "recall": 0.6728971962616822,
+            "f1": 0.7700534759358288,
+            "prevalence_baseline_ap": 0.7328767123287672
+          },
+          "shorts": {
+            "n_pos": 62,
+            "n_neg": 30,
+            "status": "reported",
+            "ap": 0.8840769937255979,
+            "precision": 0.8979591836734694,
+            "recall": 0.7096774193548387,
+            "f1": 0.7927927927927928,
+            "prevalence_baseline_ap": 0.6739130434782609
+          }
+        },
+        "regular (fit)": {
+          "tops": {
+            "n_pos": 225,
+            "n_neg": 273,
+            "status": "reported",
+            "ap": 0.553377197870478,
+            "precision": 0.5567010309278351,
+            "recall": 0.48,
+            "f1": 0.5155131264916467,
+            "prevalence_baseline_ap": 0.45180722891566266
+          },
+          "knitwear": {
+            "n_pos": 9,
+            "n_neg": 21,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 188,
+            "n_neg": 106,
+            "status": "reported",
+            "ap": 0.6824047848479058,
+            "precision": 0.7205882352941176,
+            "recall": 0.26063829787234044,
+            "f1": 0.38281250000000006,
+            "prevalence_baseline_ap": 0.6394557823129252
+          },
+          "trousers": {
+            "n_pos": 99,
+            "n_neg": 193,
+            "status": "reported",
+            "ap": 0.4674483344042367,
+            "precision": 0.4117647058823529,
+            "recall": 0.2828282828282828,
+            "f1": 0.33532934131736525,
+            "prevalence_baseline_ap": 0.339041095890411
+          },
+          "shorts": {
+            "n_pos": 50,
+            "n_neg": 42,
+            "status": "reported",
+            "ap": 0.5848991795631783,
+            "precision": 0.5517241379310345,
+            "recall": 0.32,
+            "f1": 0.4050632911392405,
+            "prevalence_baseline_ap": 0.5434782608695652
+          },
+          "jumpsuits": {
+            "n_pos": 8,
+            "n_neg": 13,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "tight (fit)": {
+          "tops": {
+            "n_pos": 180,
+            "n_neg": 318,
+            "status": "reported",
+            "ap": 0.6920179862435747,
+            "precision": 0.6829268292682927,
+            "recall": 0.4666666666666667,
+            "f1": 0.5544554455445545,
+            "prevalence_baseline_ap": 0.3614457831325301
+          },
+          "knitwear": {
+            "n_pos": 2,
+            "n_neg": 28,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 60,
+            "n_neg": 234,
+            "status": "reported",
+            "ap": 0.3631334840908716,
+            "precision": 0.6666666666666666,
+            "recall": 0.1,
+            "f1": 0.1739130434782609,
+            "prevalence_baseline_ap": 0.20408163265306123
+          },
+          "trousers": {
+            "n_pos": 116,
+            "n_neg": 176,
+            "status": "reported",
+            "ap": 0.7490454187616554,
+            "precision": 0.7435897435897436,
+            "recall": 0.5,
+            "f1": 0.5979381443298969,
+            "prevalence_baseline_ap": 0.3972602739726027
+          },
+          "shorts": {
+            "n_pos": 28,
+            "n_neg": 64,
+            "status": "reported",
+            "ap": 0.47499545218085376,
+            "precision": 0.4782608695652174,
+            "recall": 0.39285714285714285,
+            "f1": 0.4313725490196078,
+            "prevalence_baseline_ap": 0.30434782608695654
+          },
+          "jumpsuits": {
+            "n_pos": 2,
+            "n_neg": 19,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "straight": {
+          "trousers": {
+            "n_pos": 80,
+            "n_neg": 212,
+            "status": "reported",
+            "ap": 0.4789053668752685,
+            "precision": 0.55,
+            "recall": 0.275,
+            "f1": 0.3666666666666667,
+            "prevalence_baseline_ap": 0.273972602739726
+          },
+          "skirts": {
+            "n_pos": 34,
+            "n_neg": 120,
+            "status": "reported",
+            "ap": 0.3681980175116325,
+            "precision": 0.3333333333333333,
+            "recall": 0.058823529411764705,
+            "f1": 0.1,
+            "prevalence_baseline_ap": 0.22077922077922077
+          },
+          "dresses": {
+            "n_pos": 110,
+            "n_neg": 390,
+            "status": "reported",
+            "ap": 0.3179133355103716,
+            "precision": 0.4,
+            "recall": 0.10909090909090909,
+            "f1": 0.17142857142857143,
+            "prevalence_baseline_ap": 0.22
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "printed": {
+          "tops": {
+            "n_pos": 79,
+            "n_neg": 419,
+            "status": "reported",
+            "ap": 0.6805411678479327,
+            "precision": 0.6833333333333333,
+            "recall": 0.5189873417721519,
+            "f1": 0.5899280575539569,
+            "prevalence_baseline_ap": 0.15863453815261044
+          },
+          "knitwear": {
+            "n_pos": 0,
+            "n_neg": 30,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 6,
+            "n_neg": 288,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "shorts": {
+            "n_pos": 3,
+            "n_neg": 89,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 0,
+            "n_neg": 154,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 8,
+            "n_neg": 492,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 20,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "plain (pattern)": {
+          "tops": {
+            "n_pos": 372,
+            "n_neg": 126,
+            "status": "reported",
+            "ap": 0.9578851020142148,
+            "precision": 0.8925,
+            "recall": 0.9596774193548387,
+            "f1": 0.9248704663212435,
+            "prevalence_baseline_ap": 0.7469879518072289
+          },
+          "knitwear": {
+            "n_pos": 20,
+            "n_neg": 10,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 250,
+            "n_neg": 44,
+            "status": "reported",
+            "ap": 0.9887440364825222,
+            "precision": 0.9573643410852714,
+            "recall": 0.988,
+            "f1": 0.9724409448818899,
+            "prevalence_baseline_ap": 0.8503401360544217
+          },
+          "trousers": {
+            "n_pos": 260,
+            "n_neg": 32,
+            "status": "reported",
+            "ap": 0.9853085514388152,
+            "precision": 0.9664179104477612,
+            "recall": 0.9961538461538462,
+            "f1": 0.9810606060606061,
+            "prevalence_baseline_ap": 0.8904109589041096
+          },
+          "shorts": {
+            "n_pos": 78,
+            "n_neg": 14,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 99,
+            "n_neg": 55,
+            "status": "reported",
+            "ap": 0.9830240421135081,
+            "precision": 0.8839285714285714,
+            "recall": 1.0,
+            "f1": 0.9383886255924171,
+            "prevalence_baseline_ap": 0.6428571428571429
+          },
+          "dresses": {
+            "n_pos": 334,
+            "n_neg": 166,
+            "status": "reported",
+            "ap": 0.9632551753913662,
+            "precision": 0.8725761772853186,
+            "recall": 0.9431137724550899,
+            "f1": 0.9064748201438849,
+            "prevalence_baseline_ap": 0.668
+          },
+          "jumpsuits": {
+            "n_pos": 14,
+            "n_neg": 7,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "floral": {
+          "skirts": {
+            "n_pos": 10,
+            "n_neg": 144,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 58,
+            "n_neg": 442,
+            "status": "reported",
+            "ap": 0.42192652493369437,
+            "precision": 0.5925925925925926,
+            "recall": 0.27586206896551724,
+            "f1": 0.3764705882352941,
+            "prevalence_baseline_ap": 0.116
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 18,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "stripe": {
+          "tops": {
+            "n_pos": 36,
+            "n_neg": 462,
+            "status": "reported",
+            "ap": 0.6484604060322735,
+            "precision": 0.8181818181818182,
+            "recall": 0.5,
+            "f1": 0.6206896551724137,
+            "prevalence_baseline_ap": 0.07228915662650602
+          },
+          "knitwear": {
+            "n_pos": 5,
+            "n_neg": 25,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 20,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "high waist": {
+          "tops": {
+            "n_pos": 66,
+            "n_neg": 432,
+            "status": "reported",
+            "ap": 0.18685139418133057,
+            "precision": 0.09090909090909091,
+            "recall": 0.015151515151515152,
+            "f1": 0.025974025974025976,
+            "prevalence_baseline_ap": 0.13253012048192772
+          },
+          "trousers": {
+            "n_pos": 36,
+            "n_neg": 256,
+            "status": "reported",
+            "ap": 0.33111882045859287,
+            "precision": 1.0,
+            "recall": 0.027777777777777776,
+            "f1": 0.05405405405405406,
+            "prevalence_baseline_ap": 0.1232876712328767
+          },
+          "shorts": {
+            "n_pos": 8,
+            "n_neg": 84,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 42,
+            "n_neg": 112,
+            "status": "reported",
+            "ap": 0.45629924235296454,
+            "precision": 0.5384615384615384,
+            "recall": 0.16666666666666666,
+            "f1": 0.2545454545454545,
+            "prevalence_baseline_ap": 0.2727272727272727
+          },
+          "dresses": {
+            "n_pos": 106,
+            "n_neg": 394,
+            "status": "reported",
+            "ap": 0.2732132370621654,
+            "precision": 0.27102803738317754,
+            "recall": 0.27358490566037735,
+            "f1": 0.27230046948356806,
+            "prevalence_baseline_ap": 0.212
+          },
+          "jumpsuits": {
+            "n_pos": 8,
+            "n_neg": 13,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "low waist": {
+          "trousers": {
+            "n_pos": 23,
+            "n_neg": 269,
+            "status": "reported",
+            "ap": 0.16025176512990882,
+            "precision": 0.2,
+            "recall": 0.043478260869565216,
+            "f1": 0.07142857142857142,
+            "prevalence_baseline_ap": 0.07876712328767123
+          },
+          "shorts": {
+            "n_pos": 22,
+            "n_neg": 70,
+            "status": "reported",
+            "ap": 0.6580950676497209,
+            "precision": 0.7777777777777778,
+            "recall": 0.3181818181818182,
+            "f1": 0.45161290322580644,
+            "prevalence_baseline_ap": 0.2391304347826087
+          },
+          "skirts": {
+            "n_pos": 10,
+            "n_neg": 144,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        }
+      },
+      "macro_f1": 0.47319682889600767,
+      "macro_ap": 0.5489840533944788,
+      "n_reported_attributes": 14,
+      "n_attributes": 14,
+      "coverage": 0.5381635907951697,
+      "coverage_report": {
+        "coverage_oracle": 0.5381635907951697,
+        "coverage_predicted": 0.5433280170122275,
+        "applicable_pairs_lost_to_wrong_class": 455,
+        "non_applicable_pairs_shown_because_of_wrong_class": 591
+      },
+      "reliability": {
+        "table": [
+          {
+            "bin": "0.0-0.1",
+            "n": 3828,
+            "mean_probability": 0.041461437940597534,
+            "fraction_positive": 0.047021943573667714
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 2302,
+            "mean_probability": 0.1472918838262558,
+            "fraction_positive": 0.1476976542137272
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 1801,
+            "mean_probability": 0.24836386740207672,
+            "fraction_positive": 0.23264852859522486
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 1420,
+            "mean_probability": 0.34731823205947876,
+            "fraction_positive": 0.3204225352112676
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 1153,
+            "mean_probability": 0.4473572075366974,
+            "fraction_positive": 0.40242844752818735
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 888,
+            "mean_probability": 0.5479052662849426,
+            "fraction_positive": 0.4831081081081081
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 629,
+            "mean_probability": 0.6486870646476746,
+            "fraction_positive": 0.5866454689984102
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 483,
+            "mean_probability": 0.75046706199646,
+            "fraction_positive": 0.6790890269151139
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 449,
+            "mean_probability": 0.8524605631828308,
+            "fraction_positive": 0.8195991091314031
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 1219,
+            "mean_probability": 0.9661056995391846,
+            "fraction_positive": 0.9573420836751435
+          }
+        ],
+        "ece": 0.02095646667208774
+      },
+      "precision_coverage": [
+        {
+          "threshold": 0.3,
+          "tags_shown_share": 0.44037538808918997,
+          "precision": 0.5736260214709181,
+          "recall": 0.7922106660765657
+        },
+        {
+          "threshold": 0.5,
+          "tags_shown_share": 0.25882020886254586,
+          "precision": 0.72546346782988,
+          "recall": 0.5888470900641735
+        },
+        {
+          "threshold": 0.7,
+          "tags_shown_share": 0.15177815410668924,
+          "precision": 0.8661087866108786,
+          "recall": 0.41225934941358705
+        },
+        {
+          "threshold": 0.8,
+          "tags_shown_share": 0.11769686706181202,
+          "precision": 0.920263788968825,
+          "recall": 0.3396769196724939
+        },
+        {
+          "threshold": 0.9,
+          "tags_shown_share": 0.08601467682754728,
+          "precision": 0.9573420836751435,
+          "recall": 0.25824297410931624
+        },
+        {
+          "threshold": 0.95,
+          "tags_shown_share": 0.06230595540502399,
+          "precision": 0.9784824462061155,
+          "recall": 0.19119274175702589
+        }
+      ],
+      "temperature": 1.31,
+      "macro_ap_prevalence_baseline": 0.303064255828776
+    },
+    "predicted_class": {
+      "pooled": [
+        {
+          "attribute": "above-the-hip (length)",
+          "n_pos": 457,
+          "n_neg": 373,
+          "status": "reported",
+          "ap": 0.7013124836605213,
+          "precision": 0.6778242677824268,
+          "recall": 0.7089715536105032,
+          "f1": 0.6930481283422459,
+          "prevalence_baseline_ap": 0.5506024096385542
+        },
+        {
+          "attribute": "hip (length)",
+          "n_pos": 123,
+          "n_neg": 707,
+          "status": "reported",
+          "ap": 0.2788080777821299,
+          "precision": 0.3253012048192771,
+          "recall": 0.21951219512195122,
+          "f1": 0.2621359223300971,
+          "prevalence_baseline_ap": 0.14819277108433734
+        },
+        {
+          "attribute": "mini (length)",
+          "n_pos": 303,
+          "n_neg": 757,
+          "status": "reported",
+          "ap": 0.45026649679558844,
+          "precision": 0.468,
+          "recall": 0.38613861386138615,
+          "f1": 0.4231464737793852,
+          "prevalence_baseline_ap": 0.2858490566037736
+        },
+        {
+          "attribute": "single breasted",
+          "n_pos": 183,
+          "n_neg": 687,
+          "status": "reported",
+          "ap": 0.593560886943529,
+          "precision": 0.5955882352941176,
+          "recall": 0.4426229508196721,
+          "f1": 0.5078369905956114,
+          "prevalence_baseline_ap": 0.2103448275862069
+        },
+        {
+          "attribute": "fly (opening)",
+          "n_pos": 269,
+          "n_neg": 113,
+          "status": "reported",
+          "ap": 0.8826275751952527,
+          "precision": 0.8761904761904762,
+          "recall": 0.6840148698884758,
+          "f1": 0.768267223382046,
+          "prevalence_baseline_ap": 0.7041884816753927
+        },
+        {
+          "attribute": "regular (fit)",
+          "n_pos": 568,
+          "n_neg": 684,
+          "status": "reported",
+          "ap": 0.5372931373699908,
+          "precision": 0.5356200527704486,
+          "recall": 0.3573943661971831,
+          "f1": 0.4287222808870116,
+          "prevalence_baseline_ap": 0.4536741214057508
+        },
+        {
+          "attribute": "tight (fit)",
+          "n_pos": 381,
+          "n_neg": 871,
+          "status": "reported",
+          "ap": 0.6260463113002294,
+          "precision": 0.6597510373443983,
+          "recall": 0.41732283464566927,
+          "f1": 0.5112540192926045,
+          "prevalence_baseline_ap": 0.30431309904153353
+        },
+        {
+          "attribute": "straight",
+          "n_pos": 217,
+          "n_neg": 738,
+          "status": "reported",
+          "ap": 0.36746173419251477,
+          "precision": 0.45569620253164556,
+          "recall": 0.16589861751152074,
+          "f1": 0.24324324324324326,
+          "prevalence_baseline_ap": 0.22722513089005236
+        },
+        {
+          "attribute": "printed",
+          "n_pos": 96,
+          "n_neg": 1499,
+          "status": "reported",
+          "ap": 0.5139466144082904,
+          "precision": 0.42857142857142855,
+          "recall": 0.46875,
+          "f1": 0.4477611940298507,
+          "prevalence_baseline_ap": 0.06018808777429467
+        },
+        {
+          "attribute": "plain (pattern)",
+          "n_pos": 1427,
+          "n_neg": 454,
+          "status": "reported",
+          "ap": 0.9748974299743843,
+          "precision": 0.9112426035502958,
+          "recall": 0.9712683952347583,
+          "f1": 0.9402985074626866,
+          "prevalence_baseline_ap": 0.7586390217969166
+        },
+        {
+          "attribute": "floral",
+          "n_pos": 70,
+          "n_neg": 599,
+          "status": "reported",
+          "ap": 0.47193090788368713,
+          "precision": 0.6111111111111112,
+          "recall": 0.3142857142857143,
+          "f1": 0.41509433962264153,
+          "prevalence_baseline_ap": 0.10463378176382661
+        },
+        {
+          "attribute": "stripe",
+          "n_pos": 45,
+          "n_neg": 553,
+          "status": "reported",
+          "ap": 0.7053679760994558,
+          "precision": 0.8571428571428571,
+          "recall": 0.5333333333333333,
+          "f1": 0.6575342465753424,
+          "prevalence_baseline_ap": 0.07525083612040134
+        },
+        {
+          "attribute": "high waist",
+          "n_pos": 273,
+          "n_neg": 1313,
+          "status": "reported",
+          "ap": 0.267026856948849,
+          "precision": 0.2826086956521739,
+          "recall": 0.14285714285714285,
+          "f1": 0.1897810218978102,
+          "prevalence_baseline_ap": 0.1721311475409836
+        },
+        {
+          "attribute": "low waist",
+          "n_pos": 51,
+          "n_neg": 497,
+          "status": "reported",
+          "ap": 0.35677914472690325,
+          "precision": 0.5714285714285714,
+          "recall": 0.1568627450980392,
+          "f1": 0.24615384615384614,
+          "prevalence_baseline_ap": 0.09306569343065693
+        }
+      ],
+      "cells": {
+        "above-the-hip (length)": {
+          "tops": {
+            "n_pos": 320,
+            "n_neg": 215,
+            "status": "reported",
+            "ap": 0.6928305507505319,
+            "precision": 0.660427807486631,
+            "recall": 0.771875,
+            "f1": 0.7118155619596542,
+            "prevalence_baseline_ap": 0.5981308411214953
+          },
+          "knitwear": {
+            "n_pos": 11,
+            "n_neg": 12,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 126,
+            "n_neg": 146,
+            "status": "reported",
+            "ap": 0.7361956579063401,
+            "precision": 0.7422680412371134,
+            "recall": 0.5714285714285714,
+            "f1": 0.6457399103139013,
+            "prevalence_baseline_ap": 0.4632352941176471
+          }
+        },
+        "hip (length)": {
+          "tops": {
+            "n_pos": 91,
+            "n_neg": 444,
+            "status": "reported",
+            "ap": 0.36978158063510663,
+            "precision": 0.43137254901960786,
+            "recall": 0.24175824175824176,
+            "f1": 0.30985915492957744,
+            "prevalence_baseline_ap": 0.17009345794392525
+          },
+          "knitwear": {
+            "n_pos": 2,
+            "n_neg": 21,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 30,
+            "n_neg": 242,
+            "status": "reported",
+            "ap": 0.17558174773948584,
+            "precision": 0.1724137931034483,
+            "recall": 0.16666666666666666,
+            "f1": 0.16949152542372883,
+            "prevalence_baseline_ap": 0.11029411764705882
+          }
+        },
+        "mini (length)": {
+          "knitwear": {
+            "n_pos": 0,
+            "n_neg": 23,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 50,
+            "n_neg": 222,
+            "status": "reported",
+            "ap": 0.23267933269011606,
+            "precision": 0.3333333333333333,
+            "recall": 0.22,
+            "f1": 0.26506024096385544,
+            "prevalence_baseline_ap": 0.18382352941176472
+          },
+          "shorts": {
+            "n_pos": 37,
+            "n_neg": 59,
+            "status": "reported",
+            "ap": 0.47507154625551695,
+            "precision": 0.3880597014925373,
+            "recall": 0.7027027027027027,
+            "f1": 0.5,
+            "prevalence_baseline_ap": 0.3854166666666667
+          },
+          "skirts": {
+            "n_pos": 63,
+            "n_neg": 103,
+            "status": "reported",
+            "ap": 0.7220013923821625,
+            "precision": 0.6268656716417911,
+            "recall": 0.6666666666666666,
+            "f1": 0.6461538461538462,
+            "prevalence_baseline_ap": 0.3795180722891566
+          },
+          "dresses": {
+            "n_pos": 148,
+            "n_neg": 315,
+            "status": "reported",
+            "ap": 0.43109040394811543,
+            "precision": 0.4605263157894737,
+            "recall": 0.23648648648648649,
+            "f1": 0.31249999999999994,
+            "prevalence_baseline_ap": 0.31965442764578833
+          },
+          "jumpsuits": {
+            "n_pos": 5,
+            "n_neg": 35,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "single breasted": {
+          "tops": {
+            "n_pos": 78,
+            "n_neg": 457,
+            "status": "reported",
+            "ap": 0.5783643959396285,
+            "precision": 0.5961538461538461,
+            "recall": 0.3974358974358974,
+            "f1": 0.4769230769230769,
+            "prevalence_baseline_ap": 0.14579439252336449
+          },
+          "knitwear": {
+            "n_pos": 3,
+            "n_neg": 20,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 100,
+            "n_neg": 172,
+            "status": "reported",
+            "ap": 0.621204308899571,
+            "precision": 0.618421052631579,
+            "recall": 0.47,
+            "f1": 0.5340909090909091,
+            "prevalence_baseline_ap": 0.36764705882352944
+          },
+          "jumpsuits": {
+            "n_pos": 2,
+            "n_neg": 38,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "fly (opening)": {
+          "trousers": {
+            "n_pos": 207,
+            "n_neg": 79,
+            "status": "reported",
+            "ap": 0.8899756878241022,
+            "precision": 0.88125,
+            "recall": 0.6811594202898551,
+            "f1": 0.768392370572207,
+            "prevalence_baseline_ap": 0.7237762237762237
+          },
+          "shorts": {
+            "n_pos": 62,
+            "n_neg": 34,
+            "status": "reported",
+            "ap": 0.8547024739166809,
+            "precision": 0.86,
+            "recall": 0.6935483870967742,
+            "f1": 0.7678571428571428,
+            "prevalence_baseline_ap": 0.6458333333333334
+          }
+        },
+        "regular (fit)": {
+          "tops": {
+            "n_pos": 245,
+            "n_neg": 290,
+            "status": "reported",
+            "ap": 0.5379572228663411,
+            "precision": 0.5507246376811594,
+            "recall": 0.46530612244897956,
+            "f1": 0.5044247787610618,
+            "prevalence_baseline_ap": 0.45794392523364486
+          },
+          "knitwear": {
+            "n_pos": 7,
+            "n_neg": 16,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 163,
+            "n_neg": 109,
+            "status": "reported",
+            "ap": 0.6904964365281299,
+            "precision": 0.7192982456140351,
+            "recall": 0.25153374233128833,
+            "f1": 0.3727272727272727,
+            "prevalence_baseline_ap": 0.5992647058823529
+          },
+          "trousers": {
+            "n_pos": 101,
+            "n_neg": 185,
+            "status": "reported",
+            "ap": 0.479271518793049,
+            "precision": 0.42424242424242425,
+            "recall": 0.27722772277227725,
+            "f1": 0.3353293413173653,
+            "prevalence_baseline_ap": 0.3531468531468531
+          },
+          "shorts": {
+            "n_pos": 47,
+            "n_neg": 49,
+            "status": "reported",
+            "ap": 0.5480058940226739,
+            "precision": 0.53125,
+            "recall": 0.3617021276595745,
+            "f1": 0.4303797468354431,
+            "prevalence_baseline_ap": 0.4895833333333333
+          },
+          "jumpsuits": {
+            "n_pos": 5,
+            "n_neg": 35,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "tight (fit)": {
+          "tops": {
+            "n_pos": 184,
+            "n_neg": 351,
+            "status": "reported",
+            "ap": 0.6572253195953388,
+            "precision": 0.6587301587301587,
+            "recall": 0.45108695652173914,
+            "f1": 0.535483870967742,
+            "prevalence_baseline_ap": 0.34392523364485983
+          },
+          "knitwear": {
+            "n_pos": 3,
+            "n_neg": 20,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 46,
+            "n_neg": 226,
+            "status": "reported",
+            "ap": 0.32688576516865164,
+            "precision": 0.5,
+            "recall": 0.08695652173913043,
+            "f1": 0.14814814814814817,
+            "prevalence_baseline_ap": 0.16911764705882354
+          },
+          "trousers": {
+            "n_pos": 114,
+            "n_neg": 172,
+            "status": "reported",
+            "ap": 0.767282461191386,
+            "precision": 0.7662337662337663,
+            "recall": 0.5175438596491229,
+            "f1": 0.6178010471204188,
+            "prevalence_baseline_ap": 0.3986013986013986
+          },
+          "shorts": {
+            "n_pos": 27,
+            "n_neg": 69,
+            "status": "reported",
+            "ap": 0.456089013561903,
+            "precision": 0.43478260869565216,
+            "recall": 0.37037037037037035,
+            "f1": 0.39999999999999997,
+            "prevalence_baseline_ap": 0.28125
+          },
+          "jumpsuits": {
+            "n_pos": 7,
+            "n_neg": 33,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "straight": {
+          "trousers": {
+            "n_pos": 80,
+            "n_neg": 206,
+            "status": "reported",
+            "ap": 0.4653577401357298,
+            "precision": 0.5238095238095238,
+            "recall": 0.275,
+            "f1": 0.36065573770491804,
+            "prevalence_baseline_ap": 0.27972027972027974
+          },
+          "skirts": {
+            "n_pos": 35,
+            "n_neg": 131,
+            "status": "reported",
+            "ap": 0.308143054531345,
+            "precision": 0.2,
+            "recall": 0.02857142857142857,
+            "f1": 0.049999999999999996,
+            "prevalence_baseline_ap": 0.21084337349397592
+          },
+          "dresses": {
+            "n_pos": 96,
+            "n_neg": 367,
+            "status": "reported",
+            "ap": 0.33751138244516565,
+            "precision": 0.43333333333333335,
+            "recall": 0.13541666666666666,
+            "f1": 0.20634920634920637,
+            "prevalence_baseline_ap": 0.20734341252699784
+          },
+          "jumpsuits": {
+            "n_pos": 6,
+            "n_neg": 34,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "printed": {
+          "tops": {
+            "n_pos": 79,
+            "n_neg": 456,
+            "status": "reported",
+            "ap": 0.6749231853435027,
+            "precision": 0.6612903225806451,
+            "recall": 0.5189873417721519,
+            "f1": 0.5815602836879432,
+            "prevalence_baseline_ap": 0.14766355140186915
+          },
+          "knitwear": {
+            "n_pos": 0,
+            "n_neg": 23,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 5,
+            "n_neg": 267,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "shorts": {
+            "n_pos": 3,
+            "n_neg": 93,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 0,
+            "n_neg": 166,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 8,
+            "n_neg": 455,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 1,
+            "n_neg": 39,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "plain (pattern)": {
+          "tops": {
+            "n_pos": 404,
+            "n_neg": 131,
+            "status": "reported",
+            "ap": 0.9611708261705388,
+            "precision": 0.9,
+            "recall": 0.9579207920792079,
+            "f1": 0.9280575539568344,
+            "prevalence_baseline_ap": 0.7551401869158878
+          },
+          "knitwear": {
+            "n_pos": 14,
+            "n_neg": 9,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "outerwear": {
+            "n_pos": 229,
+            "n_neg": 43,
+            "status": "reported",
+            "ap": 0.9858687832282567,
+            "precision": 0.941908713692946,
+            "recall": 0.9912663755458515,
+            "f1": 0.9659574468085106,
+            "prevalence_baseline_ap": 0.8419117647058824
+          },
+          "trousers": {
+            "n_pos": 261,
+            "n_neg": 25,
+            "status": "reported",
+            "ap": 0.9858110660742826,
+            "precision": 0.9630996309963099,
+            "recall": 1.0,
+            "f1": 0.9812030075187969,
+            "prevalence_baseline_ap": 0.9125874125874126
+          },
+          "shorts": {
+            "n_pos": 83,
+            "n_neg": 13,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 100,
+            "n_neg": 66,
+            "status": "reported",
+            "ap": 0.9563146958680366,
+            "precision": 0.8571428571428571,
+            "recall": 0.96,
+            "f1": 0.9056603773584904,
+            "prevalence_baseline_ap": 0.6024096385542169
+          },
+          "dresses": {
+            "n_pos": 310,
+            "n_neg": 153,
+            "status": "reported",
+            "ap": 0.9680246834479754,
+            "precision": 0.8731563421828908,
+            "recall": 0.9548387096774194,
+            "f1": 0.9121725731895223,
+            "prevalence_baseline_ap": 0.6695464362850972
+          },
+          "jumpsuits": {
+            "n_pos": 26,
+            "n_neg": 14,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "floral": {
+          "skirts": {
+            "n_pos": 12,
+            "n_neg": 154,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "dresses": {
+            "n_pos": 54,
+            "n_neg": 409,
+            "status": "reported",
+            "ap": 0.44426875518728365,
+            "precision": 0.5862068965517241,
+            "recall": 0.3148148148148148,
+            "f1": 0.4096385542168675,
+            "prevalence_baseline_ap": 0.11663066954643629
+          },
+          "jumpsuits": {
+            "n_pos": 4,
+            "n_neg": 36,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "stripe": {
+          "tops": {
+            "n_pos": 40,
+            "n_neg": 495,
+            "status": "reported",
+            "ap": 0.6784740592481866,
+            "precision": 0.84,
+            "recall": 0.525,
+            "f1": 0.6461538461538462,
+            "prevalence_baseline_ap": 0.07476635514018691
+          },
+          "knitwear": {
+            "n_pos": 2,
+            "n_neg": 21,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "jumpsuits": {
+            "n_pos": 3,
+            "n_neg": 37,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "high waist": {
+          "tops": {
+            "n_pos": 72,
+            "n_neg": 463,
+            "status": "reported",
+            "ap": 0.19089858354546474,
+            "precision": 0.08333333333333333,
+            "recall": 0.013888888888888888,
+            "f1": 0.02380952380952381,
+            "prevalence_baseline_ap": 0.13457943925233645
+          },
+          "trousers": {
+            "n_pos": 32,
+            "n_neg": 254,
+            "status": "reported",
+            "ap": 0.32350583436258495,
+            "precision": 0.5,
+            "recall": 0.03125,
+            "f1": 0.058823529411764705,
+            "prevalence_baseline_ap": 0.11188811188811189
+          },
+          "shorts": {
+            "n_pos": 12,
+            "n_neg": 84,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          },
+          "skirts": {
+            "n_pos": 38,
+            "n_neg": 128,
+            "status": "reported",
+            "ap": 0.28113503465462164,
+            "precision": 0.2222222222222222,
+            "recall": 0.05263157894736842,
+            "f1": 0.0851063829787234,
+            "prevalence_baseline_ap": 0.2289156626506024
+          },
+          "dresses": {
+            "n_pos": 108,
+            "n_neg": 355,
+            "status": "reported",
+            "ap": 0.3150918500833472,
+            "precision": 0.3153153153153153,
+            "recall": 0.32407407407407407,
+            "f1": 0.319634703196347,
+            "prevalence_baseline_ap": 0.23326133909287258
+          },
+          "jumpsuits": {
+            "n_pos": 11,
+            "n_neg": 29,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        },
+        "low waist": {
+          "trousers": {
+            "n_pos": 23,
+            "n_neg": 263,
+            "status": "reported",
+            "ap": 0.16284009756247517,
+            "precision": 0.2,
+            "recall": 0.043478260869565216,
+            "f1": 0.07142857142857142,
+            "prevalence_baseline_ap": 0.08041958041958042
+          },
+          "shorts": {
+            "n_pos": 22,
+            "n_neg": 74,
+            "status": "reported",
+            "ap": 0.671972200977609,
+            "precision": 0.7777777777777778,
+            "recall": 0.3181818181818182,
+            "f1": 0.45161290322580644,
+            "prevalence_baseline_ap": 0.22916666666666666
+          },
+          "skirts": {
+            "n_pos": 6,
+            "n_neg": 160,
+            "status": "insufficient support",
+            "prevalence_baseline_ap": null
+          }
+        }
+      },
+      "macro_f1": 0.4810198169710302,
+      "macro_ap": 0.5519518309486661,
+      "n_reported_attributes": 14,
+      "n_attributes": 14,
+      "coverage": 0.5433280170122275,
+      "coverage_report": {
+        "coverage_oracle": 0.5381635907951697,
+        "coverage_predicted": 0.5433280170122275,
+        "applicable_pairs_lost_to_wrong_class": 455,
+        "non_applicable_pairs_shown_because_of_wrong_class": 591
+      },
+      "reliability": {
+        "table": [
+          {
+            "bin": "0.0-0.1",
+            "n": 3892,
+            "mean_probability": 0.04150847718119621,
+            "fraction_positive": 0.044450154162384375
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 2346,
+            "mean_probability": 0.14722482860088348,
+            "fraction_positive": 0.1402387041773231
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 1795,
+            "mean_probability": 0.24875260889530182,
+            "fraction_positive": 0.2222841225626741
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 1424,
+            "mean_probability": 0.3472690284252167,
+            "fraction_positive": 0.3160112359550562
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 1153,
+            "mean_probability": 0.4470042288303375,
+            "fraction_positive": 0.396357328707719
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 900,
+            "mean_probability": 0.5478563904762268,
+            "fraction_positive": 0.4711111111111111
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 645,
+            "mean_probability": 0.6488912105560303,
+            "fraction_positive": 0.5689922480620155
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 480,
+            "mean_probability": 0.7507418990135193,
+            "fraction_positive": 0.6791666666666667
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 453,
+            "mean_probability": 0.8525615930557251,
+            "fraction_positive": 0.8167770419426048
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 1220,
+            "mean_probability": 0.9661306738853455,
+            "fraction_positive": 0.9573770491803278
+          }
+        ],
+        "ece": 0.025168288897994783
+      },
+      "precision_coverage": [
+        {
+          "threshold": 0.3,
+          "tags_shown_share": 0.43856583729382165,
+          "precision": 0.5676494023904383,
+          "recall": 0.7981178579430876
+        },
+        {
+          "threshold": 0.5,
+          "tags_shown_share": 0.25845680738048643,
+          "precision": 0.7179556517036236,
+          "recall": 0.5948913287026664
+        },
+        {
+          "threshold": 0.7,
+          "tags_shown_share": 0.15047525859658933,
+          "precision": 0.8657686948444031,
+          "recall": 0.4176562850100829
+        },
+        {
+          "threshold": 0.8,
+          "tags_shown_share": 0.11692759295499021,
+          "precision": 0.9193066347878064,
+          "recall": 0.3446112480394354
+        },
+        {
+          "threshold": 0.9,
+          "tags_shown_share": 0.08526698350573106,
+          "precision": 0.9573770491803278,
+          "recall": 0.26170737172305625
+        },
+        {
+          "threshold": 0.95,
+          "tags_shown_share": 0.06185350852669835,
+          "precision": 0.9774011299435028,
+          "recall": 0.19381581895585928
+        }
+      ],
+      "temperature": 1.31,
+      "macro_ap_prevalence_baseline": 0.2963070333109058
+    }
+  }
+}
