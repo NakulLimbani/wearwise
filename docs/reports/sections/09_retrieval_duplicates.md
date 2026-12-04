@@ -1,4 +1,12 @@
 <!-- owner: Nakul | budget: 2.0 pages | hint: masked vs raw, controlled study, what the controls rule out, thresholds -->
 ## Same-garment retrieval and duplicate suggestions
 
-TODO: write this section in your own words. Take numbers from docs/reports/numbers.md.
+The retrieval set has 354 eligible photo queries from 90 garments and 10 contributors. A gallery match counts as correct only when it is the same garment in a different photo; the query's own photo is excluded. The main controlled study held contributors out in five folds, trained on the other contributors, and searched within each held-out contributor's gallery. This is closer to a personal wardrobe than searching across everyone in the dataset.
+
+With the frozen DINOv2-S/14 encoder, masked-neutral-fill crops reached recall@1 0.8559 and mAP 0.7239. The learned low-rank adapter reached 0.9708 and 0.9516. The paired gain over frozen was 0.1149 in recall@1 (95% contributor-bootstrap CI 0.0871 to 0.1464) and 0.2277 in mAP (CI 0.1757 to 0.2858). Against the shuffled-label control, the learned adapter was still higher: the differences were 0.0989 for recall@1 and 0.1651 for mAP. It was also higher than the label-free ABTT control. These comparisons support a benefit from the learned adapter in this dataset, not a claim about all wardrobes.
+
+The controls also limit how strong that conclusion can be. Shuffled labels were not identical to the frozen baseline; on this set they also scored higher than frozen. So the full learned-versus-frozen improvement cannot be credited to correct garment labels alone. Centering alone made little difference to mAP. In a separate raw-crop comparison, frozen recall@1 and mAP were 0.6723 and 0.4607, below the masked-neutral-fill results. That is a descriptive comparison; we did not calculate a paired confidence interval for changing the crop mode.
+
+Duplicate detection was evaluated separately from ranking. Its threshold was selected on validation contributors for a 90% precision target, then checked on held-out data. The held-out results did not meet that target consistently, so the demo shows similar garments as ranked suggestions and leaves the decision to the user. It never merges wardrobe entries automatically.
+
+I also tested a simple mirror-symmetry completion rule on worn masks. The result did not show a reliable retrieval improvement: the confidence intervals included no change for both recall@1 and mAP. I therefore do not present completion as a validated gain.

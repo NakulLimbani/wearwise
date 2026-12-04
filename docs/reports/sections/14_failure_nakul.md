@@ -1,4 +1,8 @@
 <!-- owner: Nakul | budget: 1.0 pages | hint: show failures with hypotheses; say which were tested -->
 ## Failure analysis (segmentation, retrieval, privacy)
 
-TODO: write this section in your own words. Take numbers from docs/reports/numbers.md.
+The RF-DETR final-evaluation errors were not mainly duplicate proposals. At the selected score threshold and deduplication rule, there were 537 false positives: 290 wrong-class predictions, 227 spurious proposals, and 20 duplicates. The class-confusion table also shows knitwear being called tops (15 of 33 garments) or outerwear (7 of 33); only 8 were classified as knitwear. Of 21 jumpsuits, 8 were classified correctly, while 5 were called dresses and 4 trousers. These are observed confusions. Similar appearance and limited class support are plausible explanations, but we did not test either as a cause.
+
+The retrieval results show a different failure. A high-ranked match can still be the wrong garment, and the held-out duplicate-threshold results did not reliably reach the precision target. The test measured both incorrect matches and proposals on garments absent from the gallery. Because false suggestions remain possible, the interface requires the user to confirm; it does not merge entries.
+
+Face redaction had a clear threshold trade-off. At the final YuNet threshold and padding, the adjudicated reference had one leaked image among 46 images containing faces, while the strict reference counted five leaks among 47. The garment-only check also found false blurs on 13 of 180 photos. Those tests were done on different reference definitions, so the adjudicated result alone is not a guarantee of privacy. The threshold choice followed a trade-off rule written after the blind-reference results were seen; it should be read as a project decision, not an untouched pre-registered test.
