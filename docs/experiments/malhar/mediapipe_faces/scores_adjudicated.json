@@ -1,0 +1,179 @@
+{
+ "gt": "face_audit/faces_adjudicated.coco.json",
+ "n_images": 60,
+ "n_images_with_faces": 46,
+ "n_faces": 70,
+ "faces_by_size": {
+  "large": 27,
+  "medium": 35,
+  "small": 8
+ },
+ "unknown_image_results": 0,
+ "iou_threshold": 0.5,
+ "pad": 0.4,
+ "rows": [
+  {
+   "threshold": 0.1,
+   "tp": 10,
+   "fp": 182,
+   "fn": 60,
+   "precision": 0.052083333333333336,
+   "recall": 0.14285714285714285,
+   "f1": 0.07633587786259541,
+   "image_miss_rate": 0.8478260869565217,
+   "false_redaction_image_rate": 0.95,
+   "coverage_recall": 0.9571428571428572,
+   "image_leak_rate": 0.021739130434782608,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.37037037037037035
+   }
+  },
+  {
+   "threshold": 0.2,
+   "tp": 10,
+   "fp": 75,
+   "fn": 60,
+   "precision": 0.11764705882352941,
+   "recall": 0.14285714285714285,
+   "f1": 0.12903225806451615,
+   "image_miss_rate": 0.8478260869565217,
+   "false_redaction_image_rate": 0.7666666666666667,
+   "coverage_recall": 0.7428571428571429,
+   "image_leak_rate": 0.1956521739130435,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.37037037037037035
+   }
+  },
+  {
+   "threshold": 0.3,
+   "tp": 10,
+   "fp": 36,
+   "fn": 60,
+   "precision": 0.21739130434782608,
+   "recall": 0.14285714285714285,
+   "f1": 0.17241379310344826,
+   "image_miss_rate": 0.8478260869565217,
+   "false_redaction_image_rate": 0.55,
+   "coverage_recall": 0.5571428571428572,
+   "image_leak_rate": 0.3695652173913043,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.37037037037037035
+   }
+  },
+  {
+   "threshold": 0.4,
+   "tp": 10,
+   "fp": 29,
+   "fn": 60,
+   "precision": 0.2564102564102564,
+   "recall": 0.14285714285714285,
+   "f1": 0.18348623853211007,
+   "image_miss_rate": 0.8478260869565217,
+   "false_redaction_image_rate": 0.45,
+   "coverage_recall": 0.5428571428571428,
+   "image_leak_rate": 0.391304347826087,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.37037037037037035
+   }
+  },
+  {
+   "threshold": 0.5,
+   "tp": 9,
+   "fp": 19,
+   "fn": 61,
+   "precision": 0.32142857142857145,
+   "recall": 0.12857142857142856,
+   "f1": 0.18367346938775508,
+   "image_miss_rate": 0.8478260869565217,
+   "false_redaction_image_rate": 0.3,
+   "coverage_recall": 0.4,
+   "image_leak_rate": 0.5434782608695652,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.3333333333333333
+   }
+  },
+  {
+   "threshold": 0.6,
+   "tp": 9,
+   "fp": 12,
+   "fn": 61,
+   "precision": 0.42857142857142855,
+   "recall": 0.12857142857142856,
+   "f1": 0.19780219780219777,
+   "image_miss_rate": 0.8478260869565217,
+   "false_redaction_image_rate": 0.2,
+   "coverage_recall": 0.34285714285714286,
+   "image_leak_rate": 0.6304347826086957,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.3333333333333333
+   }
+  },
+  {
+   "threshold": 0.7,
+   "tp": 8,
+   "fp": 8,
+   "fn": 62,
+   "precision": 0.5,
+   "recall": 0.11428571428571428,
+   "f1": 0.18604651162790695,
+   "image_miss_rate": 0.8695652173913043,
+   "false_redaction_image_rate": 0.13333333333333333,
+   "coverage_recall": 0.2571428571428571,
+   "image_leak_rate": 0.717391304347826,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.2962962962962963
+   }
+  },
+  {
+   "threshold": 0.8,
+   "tp": 7,
+   "fp": 3,
+   "fn": 63,
+   "precision": 0.7,
+   "recall": 0.1,
+   "f1": 0.175,
+   "image_miss_rate": 0.8913043478260869,
+   "false_redaction_image_rate": 0.05,
+   "coverage_recall": 0.17142857142857143,
+   "image_leak_rate": 0.8260869565217391,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.25925925925925924
+   }
+  },
+  {
+   "threshold": 0.9,
+   "tp": 4,
+   "fp": 2,
+   "fn": 66,
+   "precision": 0.6666666666666666,
+   "recall": 0.05714285714285714,
+   "f1": 0.10526315789473684,
+   "image_miss_rate": 0.9347826086956522,
+   "false_redaction_image_rate": 0.03333333333333333,
+   "coverage_recall": 0.1,
+   "image_leak_rate": 0.8913043478260869,
+   "recall_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.14814814814814814
+   }
+  }
+ ],
+ "misses": []
+}
