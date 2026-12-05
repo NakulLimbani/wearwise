@@ -57,7 +57,10 @@ def _faces(f, thresholds=(0.3, 0.6)):
     if not f:
         return None
     rows = [r for r in f["rows"] if any(abs(r["threshold"] - t) < 1e-9 for t in thresholds)]
-    return {"n_images": f["n_images"], "n_faces": f["n_faces"], "faces_by_size": f["faces_by_size"], "rows": rows}
+    out = {"n_images": f["n_images"], "n_faces": f["n_faces"], "faces_by_size": f["faces_by_size"], "rows": rows}
+    if "pad" in f:
+        out["pad"] = f["pad"]
+    return out
 
 
 def collect(root) -> dict:
@@ -72,6 +75,10 @@ def collect(root) -> dict:
         "confusion": {k: _read(root, f"{EXP}/rfdetr_confusion_{k}.json") for k in ("calibration", "final_eval")},
         "face_audit_blind_reference": _faces(_read(root, f"{EXP}/yunet_scores_blind.json"), (0.05, 0.3, 0.5, 0.8)),
         "face_audit_adjudicated_reference": _faces(_read(root, f"{EXP}/yunet_scores_adjudicated.json"), (0.05, 0.3, 0.5, 0.8, 0.9)),
+        "face_audit_mediapipe_adjudicated_reference": _faces(
+            _read(root, "docs/experiments/malhar/mediapipe_faces/scores_adjudicated.json"),
+            tuple(i / 10 for i in range(1, 10)),
+        ),
         "garment_only_blur": _read(root, f"{EXP}/garment_only_blur.json"),
         "face_audit_strict_reference": _faces(_read(root, f"{EXP}/yunet_scores_strict.json"), (0.05, 0.3, 0.5, 0.7, 0.9)),
     }
@@ -178,11 +185,14 @@ def to_markdown(d: dict) -> str:
 
     for key, title in (("face_audit_blind_reference", "independent blind reference"),
                        ("face_audit_adjudicated_reference", "adjudicated reference, disagreements resolved"),
-                       ("face_audit_strict_reference", "strict reference, uncertain boxes counted as faces")):
+                       ("face_audit_strict_reference", "strict reference, uncertain boxes counted as faces"),
+                       ("face_audit_mediapipe_adjudicated_reference", "MediaPipe on the adjudicated reference")):
         fb = d.get(key)
         if not fb:
             continue
-        L += ["", f"## Face audit ({title})", "", f"{fb['n_images']} images, {fb['n_faces']} faces {fb['faces_by_size']}", "",
+        pad = f", padding {fb['pad']}" if "pad" in fb else ""
+        L += ["", f"## Face audit ({title})", "", f"{fb['n_images']} images, {fb['n_faces']} faces "
+              f"{fb['faces_by_size']}{pad}", "",
               "| threshold | precision | recall | image leak | false-blur images | coverage recall |",
               "|---|---|---|---|---|---|"]
         for r in fb["rows"]:

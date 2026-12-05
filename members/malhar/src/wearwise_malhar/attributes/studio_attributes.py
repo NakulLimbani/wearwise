@@ -4,11 +4,12 @@ Crop spec (attribute_policy_v1): tight mask bbox, outside-mask neutral grey (128
 with the same grey, 224x224 bilinear. Studio cutouts are RGBA (alpha = garment mask, use alpha > 24).
 status "unknown" = attribute does not apply to this class (policy v1), no probability.
 status "predicted" = applicable and calibrated probability >= --threshold (default 0.8, the display threshold).
-Temperature is the frozen 1.31. Contributor images are read locally and never leave the machine.
+Temperature and model SHA-256 are read from the deployment config (temperature 1.31); contributor images stay local.
 """
 import argparse
+import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import numpy as np
 from PIL import Image
@@ -16,8 +17,9 @@ from PIL import Image
 from wearwise_malhar.attributes.data import load_policy
 from wearwise_malhar.attributes.infer import load_model, logits_for_crops
 
-TEMPERATURE = 1.31
 GREY = 128
+PACKAGE_ROOT = Path(__file__).resolve().parents[3]
+DEPLOY_PATH = PACKAGE_ROOT / "configs" / "attribute_deploy_v1.json"
 
 
 def crop_from_rgba(path, size=224, alpha_min=24):
@@ -73,6 +75,74 @@ def applicable_map(policy):
                      + " | attribute keys: " + ", ".join(policy["attributes"][0]))
 
 
+def verify_model_hash(path, expected):
+    if not path.is_file():
+        raise FileNotFoundError(f"model file does not exist: {path}")
+    if (not isinstance(expected, str) or len(expected) != 64
+            or any(c not in "0123456789abcdefABCDEF" for c in expected)):
+        raise ValueError("deployment config has an invalid model SHA-256")
+
+    digest = hashlib.sha256()
+    with path.open("rb") as model_file:
+        for chunk in iter(lambda: model_file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    actual = digest.hexdigest()
+    if actual.lower() != expected.lower():
+        raise ValueError(f"model SHA-256 mismatch: expected {expected}, got {actual}")
+
+
+def validate_items(items, batch_root, app):
+    if not isinstance(items, list) or not items:
+        raise ValueError("items.json must contain a non-empty list")
+
+    root = Path(batch_root).resolve()
+    seen = set()
+    validated = []
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise ValueError(f"items.json entry {index} must be an object")
+
+        item_id = item.get("item_id")
+        if not isinstance(item_id, str) or not item_id.strip():
+            raise ValueError(f"items.json entry {index} has no valid item_id")
+        if item_id in seen:
+            raise ValueError(f"duplicate item_id in items.json: {item_id}")
+        seen.add(item_id)
+
+        garment_class = item.get("garment_class")
+        if not isinstance(garment_class, str) or garment_class not in app:
+            raise ValueError(f"{item_id}: unknown garment_class {garment_class!r}")
+
+        cutout = item.get("cutout")
+        if not isinstance(cutout, str) or not cutout:
+            raise ValueError(f"{item_id}: missing cutout path")
+        windows_cutout_path = PureWindowsPath(cutout)
+        if (Path(cutout).is_absolute() or windows_cutout_path.is_absolute()
+                or windows_cutout_path.drive):
+            raise ValueError(f"{item_id}: cutout path must be relative to the batch")
+        cutout_path = Path(cutout.replace("\\", "/"))
+        resolved_cutout = (root / cutout_path).resolve()
+        try:
+            resolved_cutout.relative_to(root)
+        except ValueError as exc:
+            raise ValueError(f"{item_id}: cutout path escapes the batch directory") from exc
+        if not resolved_cutout.is_file():
+            raise FileNotFoundError(f"{item_id}: cutout does not exist: {resolved_cutout}")
+        validated.append((item, resolved_cutout))
+    return validated
+
+
+def crops_for_items(validated):
+    crops, items = [], []
+    for item, path in validated:
+        crop = crop_from_rgba(path)
+        if crop is None:
+            raise ValueError(f"{item['item_id']}: cutout has no usable alpha mask")
+        crops.append(crop)
+        items.append(item)
+    return crops, items
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--batch", required=True, type=Path)
@@ -82,22 +152,31 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="crops + applicability only, no model")
     args = ap.parse_args()
 
+    if not 0 <= args.threshold <= 1:
+        ap.error("--threshold must be between 0 and 1")
+
     policy = load_policy()
     names = [a["name"] for a in policy["attributes"]]
     app = applicable_map(policy)
-    items = json.loads((args.batch / "items.json").read_text(encoding="utf-8"))
-    crops, ids = [], []
-    for it in items:
-        c = crop_from_rgba(args.batch / it["cutout"])
-        if c is not None:
-            crops.append(c); ids.append(it)
+    batch = args.batch.resolve()
+    items = json.loads((batch / "items.json").read_text(encoding="utf-8"))
+    validated = validate_items(items, batch, app)
+    crops, valid_items = crops_for_items(validated)
     print(f"{len(items)} items, {len(crops)} usable crops")
     if args.dry_run:
         print("applicability classes:", sorted(app)); return
+
+    deployment = json.loads(DEPLOY_PATH.read_text(encoding="utf-8"))
+    verify_model_hash(args.model, deployment.get("sha256"))
+    temperature = deployment.get("temperature")
+    if (not isinstance(temperature, (int, float)) or isinstance(temperature, bool)
+            or not np.isfinite(temperature) or temperature <= 0):
+        raise ValueError("deployment config has an invalid temperature")
+
     model = load_model(args.model, n_out=len(names), device="cpu")
-    prob = 1 / (1 + np.exp(-logits_for_crops(model, crops) / TEMPERATURE))
+    prob = 1 / (1 + np.exp(-logits_for_crops(model, crops) / temperature))
     out, shown = {}, 0
-    for it, p in zip(ids, prob):
+    for it, p in zip(valid_items, prob):
         cls = it["garment_class"]
         row = []
         for j, n in enumerate(names):
