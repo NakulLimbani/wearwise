@@ -23,8 +23,6 @@ Three examples from the calibration predictions show outerwear garments classifi
 
 These cases illustrate a category-classification failure rather than primarily a localization failure: the predicted masks overlap strongly with the corresponding ground-truth masks, but the model assigns the wrong garment class. The examples are taken from the calibration split, using predictions with confidence of at least 0.30 and matched ground-truth masks with IoU of at least 0.20.
 
-The accompanying visualization shows the ground-truth contours in green and predicted contours in red.
-
 **Where the attribute model fails.**
 
 1. **Overfitting.** The training loss decreased to 0.06, while dev mean average precision peaked at epoch 4. Later epochs continued to fit the 5,506 training crops better but did not improve generalization. This indicates overfitting, which is why epoch 4 was selected using the dev split.

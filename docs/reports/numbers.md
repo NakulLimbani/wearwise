@@ -114,7 +114,7 @@
 
 ## Face audit (independent blind reference)
 
-60 images, 55 faces {'medium': 30, 'large': 24, 'small': 1}
+60 images, 55 faces {'medium': 30, 'large': 24, 'small': 1}, padding 0.5
 
 | threshold | precision | recall | image leak | false-blur images | coverage recall |
 |---|---|---|---|---|---|
@@ -125,7 +125,7 @@
 
 ## Face audit (adjudicated reference, disagreements resolved)
 
-60 images, 70 faces {'large': 27, 'medium': 35, 'small': 8}
+60 images, 70 faces {'large': 27, 'medium': 35, 'small': 8}, padding 0.5
 
 | threshold | precision | recall | image leak | false-blur images | coverage recall |
 |---|---|---|---|---|---|
@@ -137,7 +137,7 @@
 
 ## Face audit (strict reference, uncertain boxes counted as faces)
 
-60 images, 87 faces {'large': 28, 'medium': 39, 'small': 20}
+60 images, 87 faces {'large': 28, 'medium': 39, 'small': 20}, padding 0.5
 
 | threshold | precision | recall | image leak | false-blur images | coverage recall |
 |---|---|---|---|---|---|
@@ -146,6 +146,22 @@
 | 0.5 | 0.8571 | 0.8276 | 0.1064 | 0.1833 | 0.9080 |
 | 0.7 | 0.8947 | 0.7816 | 0.1277 | 0.1333 | 0.8621 |
 | 0.9 | 0.9020 | 0.5287 | 0.2340 | 0.0833 | 0.6092 |
+
+## Face audit (MediaPipe on the adjudicated reference)
+
+60 images, 70 faces {'large': 27, 'medium': 35, 'small': 8}, padding 0.4
+
+| threshold | precision | recall | image leak | false-blur images | coverage recall |
+|---|---|---|---|---|---|
+| 0.1 | 0.0521 | 0.1429 | 0.0217 | 0.9500 | 0.9571 |
+| 0.2 | 0.1176 | 0.1429 | 0.1957 | 0.7667 | 0.7429 |
+| 0.3 | 0.2174 | 0.1429 | 0.3696 | 0.5500 | 0.5571 |
+| 0.4 | 0.2564 | 0.1429 | 0.3913 | 0.4500 | 0.5429 |
+| 0.5 | 0.3214 | 0.1286 | 0.5435 | 0.3000 | 0.4000 |
+| 0.6 | 0.4286 | 0.1286 | 0.6304 | 0.2000 | 0.3429 |
+| 0.7 | 0.5000 | 0.1143 | 0.7174 | 0.1333 | 0.2571 |
+| 0.8 | 0.7000 | 0.1000 | 0.8261 | 0.0500 | 0.1714 |
+| 0.9 | 0.6667 | 0.0571 | 0.8913 | 0.0333 | 0.1000 |
 
 ## False blurs on garment-only photos (flat and hanger; no person assumed)
 
