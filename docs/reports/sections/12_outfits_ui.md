@@ -1,4 +1,22 @@
 <!-- owner: Malhar | budget: 1.0 pages | hint: rules, validation, what was and was not user-tested -->
 ## Outfit rules and review interface
 
-TODO: write this section in your own words. Take numbers from docs/reports/numbers.md.
+**Interface.** Studio calls `suggest(wardrobe)` with the garment groups confirmed by the user. Each wardrobe entry contains a group ID, item IDs, a garment class, and cutout image paths. A group represents a merged garment. The function returns a list of `{title, group_ids, rationale}` suggestions. Studio drops any suggestion that refers to an unknown group. The engine is implemented as a single self-contained file using the standard library, NumPy, and Pillow because Studio loads it by path in another environment. It only generates outfit suggestions: a planned outfit is not a worn event, and the engine does not read from or write to a database.
+
+**Outfit rules.** The eight garment classes map to four slots: top (tops and knitwear), bottom (trousers, shorts, and skirts), one-piece (dresses and jumpsuits), and an optional outer layer (outerwear). A candidate consists of a top and bottom, or a one-piece garment, with or without an outer layer. Each candidate is scored using 0.6 times colour harmony plus 0.4 times warmth consistency, minus applicable penalties.
+
+- **Colour harmony.** The dominant colour of each cutout is selected as the largest cluster from k-means (`k = 3`) in Lab colour space over garment pixels. Transparent pixels are ignored. The selected colour is converted to HSV. A pair scores 0.9 if either colour is neutral (black, white, grey, beige, or navy), 0.85 if the hues are within 30 degrees (analogous), 0.8 if they are at least 150 degrees apart (complementary), 0.6 if they are 105 to 135 degrees apart (triadic), and 0.35 otherwise. An unreadable cutout scores 0.5, while a single-piece outfit scores 0.8.
+
+- **Warmth.** Classes have hand-set warmth levels: shorts 1; skirts, tops, dresses, and jumpsuits 2; trousers 3; knitwear 4; and outerwear 5. Consistency is calculated as 1 minus the spread of the base pieces divided by 4. An outer layer over shorts receives an additional penalty of 0.15.
+
+- **Recency.** Studio provides wear-history fields, including `last_worn_days` and `times_worn`. If `last_worn_days` is below 7, the score is reduced by `0.3 × (1 − last_worn_days / 7)`. The current scoring rule uses `last_worn_days`; `times_worn` is available as metadata but is not used in the scoring formula.
+
+- **Garment handling.** The integration provides RGBA cutouts, with the alpha channel representing the garment mask, together with `display_cutout` and `partial` fields. **Partial garments are skipped by default.** The cutouts are generated from a blurred copy, so their displayed colours may differ from the original garment; for example, the cutout labelled "orange trousers" appears brown/tan.
+
+- **Variety.** The engine keeps one suggestion per base outfit, choosing the better version with or without an outer layer. A garment can appear in at most two suggestions, and the engine returns at most five suggestions. Ties are broken by group ID to make the output deterministic. If no valid outfit can be constructed, for example when no bottom garment is available, the engine returns an empty list rather than inventing an outfit.
+
+**Validation.** Seven unit tests cover dominant-colour extraction while ignoring transparent pixels; colour-harmony rules; slot constraints and ensuring suggestions refer only to existing groups; the effects of warmth and recency on ranking; empty and single-garment wardrobes; deterministic output; and the one-suggestion-per-base and per-garment limits. A `validate` helper reports unknown or duplicated groups.
+
+**Limitations and user testing.** The rules and weights are hand-set heuristics. They have not been tuned or evaluated against human judgments, and the outfit suggestions have not been user-tested. The engine does not receive garment attributes such as length, fit, or pattern, and it does not receive weather information. Formality and weather therefore cannot influence its recommendations. Without weather context, the engine may favour adding a neutral outer layer whenever one is available. Colour-harmony scores are also heuristic and have not been evaluated against ground-truth colour labels.
+
+**Studio integration status.** The engine was implemented to follow Studio's expected interface, and Nakul confirmed that it works in Studio. However, my own end-to-end verification using the C01 demo remains pending. The actual C01 workflow and review-interface behavior have therefore not been independently verified by me and are not presented as completed results.

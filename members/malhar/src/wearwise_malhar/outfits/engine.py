@@ -2,7 +2,7 @@
 
 Self-contained on purpose (stdlib + numpy + Pillow): Studio loads this file by path inside another environment.
 Studio passes only CONFIRMED garment groups: {"group_id", "item_ids", "garment_class", "classes", "cutout_paths"}.
-Optional key "last_worn_days" (int) enables the recency rule. This module only SUGGESTS: a suggestion is a plan,
+Optional key "last_worn_days" (int) enables the recency rule; groups with partial=True are skipped by default. This module only SUGGESTS: a suggestion is a plan,
 never a worn event, and nothing is stored or read from studio.db.
 Rules: slots (top + bottom, or one-piece, optional outer layer); colour harmony from the cutout's dominant colour
 (k-means in Lab on the garment pixels, hue relations in HSV); warmth consistency; recency penalty; variety.
@@ -156,9 +156,12 @@ def candidates(items):
             yield base + [outer]
 
 
-def suggest(wardrobe, max_suggestions: int = 5):
-    """Return up to max_suggestions distinct outfits, best first. Empty list if nothing valid can be built."""
-    items = [_entry(e) for e in wardrobe if e.get("group_id") is not None]
+def suggest(wardrobe, max_suggestions: int = 5, include_partial: bool = False):
+    """Return up to max_suggestions distinct outfits, best first. Empty list if nothing valid can be built.
+
+    Groups flagged partial=True (only worn views, may be cut off) are skipped unless include_partial is True.
+    """
+    items = [_entry(e) for e in wardrobe if e.get("group_id") is not None and (include_partial or not e.get("partial"))]
     items = [i for i in items if i["slot"] is not None]
     scored = []
     for pieces in candidates(items):
