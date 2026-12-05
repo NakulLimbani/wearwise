@@ -9,7 +9,7 @@ Temperature and model SHA-256 are read from the deployment config (temperature 1
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import numpy as np
 from PIL import Image
@@ -116,9 +116,11 @@ def validate_items(items, batch_root, app):
         cutout = item.get("cutout")
         if not isinstance(cutout, str) or not cutout:
             raise ValueError(f"{item_id}: missing cutout path")
-        cutout_path = Path(cutout)
-        if cutout_path.is_absolute() or cutout_path.drive:
+        windows_cutout_path = PureWindowsPath(cutout)
+        if (Path(cutout).is_absolute() or windows_cutout_path.is_absolute()
+                or windows_cutout_path.drive):
             raise ValueError(f"{item_id}: cutout path must be relative to the batch")
+        cutout_path = Path(cutout.replace("\\", "/"))
         resolved_cutout = (root / cutout_path).resolve()
         try:
             resolved_cutout.relative_to(root)
