@@ -424,6 +424,34 @@ def cmd_pipeline_run(args) -> int:
                         face_threshold=args.face_threshold, k=args.k, max_images=args.max_images,
                         device=args.device)
 
+def cmd_studio_live(args) -> int:
+    from wearwise_nakul.pipeline.ingest import PhotoProcessor
+    from wearwise_nakul.studio.app import load_engine
+    from wearwise_nakul.studio.upload import UploadStudioApp, make_upload_server
+
+    batch = Path(args.batch)
+    batch.mkdir(parents=True, exist_ok=True)
+    if not (batch / "items.json").is_file():
+        (batch / "items.json").write_text("[]", encoding="utf-8")
+    processor = PhotoProcessor(batch, checkpoint=Path(args.checkpoint), yunet_model=Path(args.yunet_model),
+                               encoder_name=args.encoder, face_threshold=args.face_threshold,
+                               score_threshold=args.threshold, device=args.device)
+    engine = load_engine(args.outfit_engine) if args.outfit_engine else None
+    app = UploadStudioApp(batch, processor=processor, db_path=Path(args.db) if args.db else None,
+                          numbers_path=Path(args.numbers) if args.numbers else None, outfit_engine=engine)
+    app.start()
+    srv = make_upload_server(app, args.port)
+    print(f"WearWise Studio (live uploads): http://127.0.0.1:{srv.server_address[1]}  (Ctrl+C to stop)")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        app.stop()
+        srv.server_close()
+    return 0
+
+
 def cmd_studio_serve(args) -> int:
     from wearwise_nakul.studio.app import StudioApp, load_engine, make_server
 
@@ -730,6 +758,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--numbers", default=None)
     p.add_argument("--outfit-engine", default=None)
     p.set_defaults(fn=cmd_studio_serve)
+    p = stu.add_parser("live")
+    p.add_argument("--batch", required=True)
+    p.add_argument("--checkpoint", required=True)
+    p.add_argument("--yunet-model", required=True)
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--db", default=None)
+    p.add_argument("--numbers", default=None)
+    p.add_argument("--outfit-engine", default=None)
+    p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
+    p.add_argument("--face-threshold", type=float, default=0.5)
+    p.add_argument("--threshold", type=float, default=0.3)
+    p.add_argument("--device", default=None)
+    p.set_defaults(fn=cmd_studio_live)
 
     args = ap.parse_args(argv)
     try:

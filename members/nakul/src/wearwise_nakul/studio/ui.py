@@ -41,7 +41,7 @@ select,input[type=text],input[type=date],input[type=number]{padding:5px;border-r
 <main id="main"></main><div id="toast" class="toast"></div>
 <script>
 const $ = (s) => document.querySelector(s);
-const TABS = [["review", "Review inbox"], ["wardrobe", "Wardrobe"], ["playground", "Playground"], ["calendar", "Calendar"], ["outfits", "Outfits"], ["evidence", "Evidence"], ["privacy", "Privacy and audit"]];
+const TABS = [["review", "Review inbox"], ["wardrobe", "Wardrobe"], ["playground", "Playground"], ["calendar", "Calendar"], ["outfits", "Outfits"], ["evidence", "Evidence"], ["privacy", "Privacy and audit"], ["upload", "Upload"]];
 const SLOT_OF = {tops: "top", knitwear: "top", outerwear: "outer", trousers: "bottom", shorts: "bottom", skirts: "bottom", dresses: "full", jumpsuits: "full"};
 const SLOTS = [["outer", "Outerwear"], ["top", "Top"], ["bottom", "Bottom"], ["full", "Dress / jumpsuit"]];
 // target width, top y, max height inside the 300 x 540 mannequin box
@@ -107,7 +107,7 @@ function itemCard(i) {
   const alts = (i.alternatives || []).filter((a) => !seen.has(a.garment_class) && seen.add(a.garment_class))
     .map((a) => h("button", {class: "chip", title: "use this label", onclick: () => { pending[i.item_id] = a.garment_class; render(); }},
       a.garment_class + " " + Number(a.score).toFixed(2)));
-  const attrs = (i.attributes || []).map((a) => h("span", {class: "chip"},
+  const attrs = (i.attributes || []).filter((a) => a.status !== "unknown").map((a) => h("span", {class: "chip"},
     a.status === "unknown" ? a.name + ": unknown" : a.name + " " + Number(a.probability).toFixed(2)));
   const label = i.decision === "pending" ? "needs review" : (i.decision === "relabeled" ? "relabeled to " + i.final_class : i.decision);
   const accept = () => act("/api/review", {item_id: i.item_id, action: sel2.value === i.garment_class ? "accept" : "relabel",
@@ -432,11 +432,54 @@ function viewPrivacy(m) {
   m.append(h("h3", {}, "Audit log (latest first)"), h("p", {}, h("a", {href: "/api/export", target: "_blank"}, "Download all decisions and the audit log (JSON)")));
   m.append(h("table", {}, S.events.map((e) => h("tr", {}, h("td", {}, e.ts), h("td", {}, e.kind), h("td", {}, JSON.stringify(e.payload))))));
 }
+let jobsCache = null, jobsTimer = null, wasActive = false;
+async function refreshJobs() {
+  try { jobsCache = await api("/api/jobs"); } catch (e) { jobsCache = {enabled: false, jobs: []}; }
+  const active = jobsCache.jobs.some((j) => j.status === "queued" || j.status === "running");
+  if (tab === "upload") render();
+  if (active) { wasActive = true; clearTimeout(jobsTimer); jobsTimer = setTimeout(refreshJobs, 2000); }
+  else if (wasActive) { wasActive = false; await load(); toast("processing finished: new items are at the bottom of the Review inbox"); }
+}
+async function uploadFiles(files, consent) {
+  if (!consent) { toast("tick the consent box first", true); return; }
+  if (!files.length) { toast("choose at least one photo", true); return; }
+  for (const f of files) {
+    try {
+      const r = await fetch("/api/upload", {method: "POST", body: f, headers: {"Content-Type": f.type || "image/jpeg",
+        "X-Filename": encodeURIComponent(f.name), "X-Upload-Consent": "confirmed"}});
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || r.statusText);
+    } catch (e) { toast(f.name + ": " + e.message, true); }
+  }
+  wasActive = true;
+  refreshJobs();
+}
+function viewUpload(m) {
+  if (!S.upload_enabled) {
+    m.append(h("div", {class: "card"}, h("b", {}, "Uploads are not enabled"), h("p", {class: "mut"},
+      "Start with: wearwise-nakul studio live --batch <folder> --checkpoint <rf-detr .pth> --yunet-model <onnx>")));
+    return;
+  }
+  if (jobsCache === null) refreshJobs();
+  const chk = h("input", {type: "checkbox"});
+  const inp = h("input", {type: "file", accept: "image/jpeg,image/png,image/webp", multiple: true});
+  m.append(h("div", {class: "card"}, h("h3", {}, "Add photos"),
+    h("ol", {class: "mut"}, h("li", {}, "Faces are detected and blurred first. If that step fails, the photo is dropped."),
+      h("li", {}, "Garments are found and cut out from the blurred copy. Everything runs on this computer."),
+      h("li", {}, "The original is deleted as soon as processing ends (success or failure). New items need your review.")),
+    h("label", {}, chk, " I own these photos or have permission, and anyone recognisable agrees. Blurring does not guarantee anonymity."),
+    h("div", {class: "row"}, inp, h("button", {class: "btn ok", onclick: () => uploadFiles(Array.from(inp.files), chk.checked)}, "Upload and process"))));
+  const jobs = (jobsCache && jobsCache.jobs) || [];
+  m.append(h("h3", {}, "Processing queue"));
+  if (!jobs.length) m.append(h("p", {class: "mut"}, "No uploads yet."));
+  else m.append(h("table", {}, h("tr", {}, h("th", {}, "file"), h("th", {}, "status"), h("th", {}, "stage"), h("th", {}, "garments"), h("th", {}, "error")),
+    jobs.map((j) => h("tr", {}, h("td", {}, j.filename), h("td", {}, j.status), h("td", {}, j.stage), h("td", {}, j.items), h("td", {}, j.error)))));
+}
 function render() {
   $("#nav").replaceChildren(...TABS.map(([id, name]) => h("button", {class: id === tab ? "on" : "", onclick: () => { tab = id; render(); }}, name)));
   const m = $("#main");
   m.replaceChildren();
-  ({review: viewReview, wardrobe: viewWardrobe, playground: viewPlayground, calendar: viewCalendar, outfits: viewOutfits, evidence: viewEvidence, privacy: viewPrivacy})[tab](m);
+  ({review: viewReview, wardrobe: viewWardrobe, playground: viewPlayground, calendar: viewCalendar, outfits: viewOutfits, evidence: viewEvidence, privacy: viewPrivacy, upload: viewUpload})[tab](m);
   const s = S.stats;
   $("#stats").textContent = s.pending + " to review | " + s.garments_in_wardrobe + " garments in wardrobe | " + s.rejected + " rejected | " + s.faces_blurred + " faces blurred";
 }

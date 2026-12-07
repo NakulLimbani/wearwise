@@ -139,3 +139,9 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 
 ## Completion study, pooled gallery (2026-12-02)
 - Mirror-symmetry completer, 177 worn queries vs 177 flat/hanger gallery items (all contributors): R@1 0.644 -> 0.650 (+0.006, 95% contributor CI -0.034 to +0.039); mAP 0.659 -> 0.659 (+0.000, CI -0.013 to +0.013). 97 of 177 masks changed. No detectable effect; not used for matching. Mirrored-edge artifacts seen in the 12 examples.
+
+## Full-data RF-DETR v2 (2026-12-06)
+- Trained on fashionpedia-v2 (44,439 train images; manifest sha256 563fc6ea54d55987e2dac7973fddde414257e3fe802f0d6a5bb1245d7ef2e2bf), 8 epochs, 1x L4, bf16, batch 8x2, 18,669.5 s (38.9 min/epoch), peak 7.7 GB. Checkpoint sha256 1ae64e3264794af6c2f7d5014fa528e95bc0c85bd5dbb9444f6f3b00e5309e3b. Credit used so far about $5.46.
+- Dev (selection split, our scorer): mask AP 0.7357 / AP50 0.838 / AP75 0.793; box 0.772; class-agnostic 0.775; missed 0.170. v1 dev: 0.633 / 0.739 / 0.684 / 0.664 / 0.705 / 0.241.
+- Deviations from pre-registration: bf16 vs 16-bit AMP; micro-batch 8x2 vs 4x4; augmentation backend (v1 log: Albumentations, v2 log: torchvision default); 8 vs 20 epochs; L4 vs T4.
+- Known limitation: dev/calibration come from the same train2020 pool as the v2 training images (hash filter removed 353 near-duplicates, not same-shoot images); final_eval is the cleaner test.
