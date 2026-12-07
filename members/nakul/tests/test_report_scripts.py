@@ -185,3 +185,54 @@ def test_report_numbers_include_retrieval_completion_and_v2_evidence(tmp_path):
     assert "0.0148" in markdown and "hash distances [0]" in markdown
     known = list(mod.floats(data))
     assert mod.check_text("precision 0.8363, AP 0.7357", known) == []
+
+
+def test_report_numbers_read_v2_split_scores_and_locked_operating_point(tmp_path):
+    mod = _load("build_numbers")
+    exp = tmp_path / "docs" / "experiments" / "nakul"
+    exp.mkdir(parents=True)
+
+    def write_json(path, data):
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+    def score(images, garments, mask_ap):
+        return {
+            "images_evaluated": images,
+            "n_gt_instances": garments,
+            "bbox": {"AP": mask_ap + 0.03},
+            "segm": {"AP": mask_ap, "AP50": mask_ap + 0.1, "AP75": mask_ap + 0.05},
+            "segm_class_agnostic": {"AP": mask_ap + 0.12},
+        }
+
+    for split, result in (("dev", score(399, 825, 0.7357)),
+                          ("calibration", score(394, 826, 0.7224)),
+                          ("final_eval", score(1158, 2031, 0.6977))):
+        write_json(exp / f"rfdetr_v2_scores_{split}.json", result)
+
+    write_json(exp / "rfdetr_v2_operating_point_calibration_dedupe.json", {
+        "dedupe_iou": 0.9,
+        "rows": [
+            {"threshold": 0.3, "precision": 0.75, "recall": 0.8, "f1": 0.77,
+             "tp": 80, "fp": 27, "fn": 20},
+            {"threshold": 0.4, "precision": 0.8, "recall": 0.79, "f1": 0.795,
+             "tp": 79, "fp": 20, "fn": 21},
+        ],
+    })
+    write_json(exp / "rfdetr_v2_operating_point_final_eval.json", {
+        "dedupe_iou": 0.9,
+        "rows": [
+            {"threshold": 0.4, "precision": 0.85, "recall": 0.86, "f1": 0.855,
+             "tp": 86, "fp": 15, "fn": 14},
+            {"threshold": 0.5, "precision": 0.9, "recall": 0.8, "f1": 0.85,
+             "tp": 80, "fp": 9, "fn": 20},
+        ],
+    })
+
+    data = mod.collect(tmp_path)
+    markdown = mod.to_markdown(data)
+    assert data["fashionpedia_v2_segmentation"]["dev"]["n_images"] == 399
+    assert data["fashionpedia_v2_segmentation"]["calibration"]["mask_AP"] == 0.7224
+    assert data["fashionpedia_v2_operating_points"]["calibration_max_f1"]["threshold"] == 0.4
+    assert data["fashionpedia_v2_operating_points"]["final_eval_at_calibration_threshold"]["threshold"] == 0.4
+    assert "Fashionpedia v2 canonical split evaluation" in markdown
+    assert "Final-eval operating point at that calibration-selected threshold" in markdown

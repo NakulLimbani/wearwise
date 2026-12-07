@@ -14,10 +14,18 @@ from pathlib import Path
 
 EXP = "docs/experiments/nakul"
 SEG_FILES = {"rfdetr_calibration": f"{EXP}/rfdetr_scores_calibration.json",
-             "rfdetr_final_eval": f"{EXP}/rfdetr_scores_final_eval.json"}
+             "rfdetr_final_eval": f"{EXP}/rfdetr_scores_final_eval.json",
+             "rfdetr_v2_dev": f"{EXP}/rfdetr_v2_scores_dev.json",
+             "rfdetr_v2_calibration": f"{EXP}/rfdetr_v2_scores_calibration.json",
+             "rfdetr_v2_final_eval": f"{EXP}/rfdetr_v2_scores_final_eval.json"}
 OP_FILES = {"calibration_no_dedupe": f"{EXP}/operating_point_calibration.json",
             "calibration_dedupe": f"{EXP}/operating_point_calibration_dedupe.json",
             "final_eval_dedupe": f"{EXP}/rfdetr_operating_point_final_eval.json"}
+V2_SEG_FILES = {"dev": f"{EXP}/rfdetr_v2_scores_dev.json",
+                "calibration": f"{EXP}/rfdetr_v2_scores_calibration.json",
+                "final_eval": f"{EXP}/rfdetr_v2_scores_final_eval.json"}
+V2_OP_FILES = {"calibration": f"{EXP}/rfdetr_v2_operating_point_calibration_dedupe.json",
+               "final_eval": f"{EXP}/rfdetr_v2_operating_point_final_eval.json"}
 CONTROLLED = ("neutral_peruser", "raw_peruser", "neutral_fold")
 TOKEN = re.compile(r"(?<![\d.])[01]\.\d{3,4}(?!\d)")
 
@@ -30,7 +38,9 @@ def _read(root: Path, rel: str):
 def _seg(s):
     if not s:
         return None
-    return {"gt": s.get("gt"), "n_images": s.get("images_in_gt"), "n_garments": s.get("n_gt_instances"),
+    return {"gt": s.get("gt"),
+            "n_images": s.get("images_in_gt", s.get("images_evaluated", s.get("images_requested"))),
+            "n_garments": s.get("n_gt_instances"),
             "mask_AP": s["segm"]["AP"], "mask_AP50": s["segm"]["AP50"], "mask_AP75": s["segm"]["AP75"],
             "box_AP": s["bbox"]["AP"], "class_agnostic_mask_AP": s.get("segm_class_agnostic", {}).get("AP"),
             "per_class_AP": s.get("segm_per_category_AP"), "garments_per_class": s.get("gt_instances_per_class")}
@@ -41,6 +51,13 @@ def _op(o, thr: float = 0.3):
         return None
     row = next((r for r in o["rows"] if abs(r["threshold"] - thr) < 1e-9), None)
     return None if row is None else {"dedupe_iou": o.get("dedupe_iou"), **row}
+
+
+def _best_op(o):
+    if not o or not o.get("rows"):
+        return None
+    row = max(o["rows"], key=lambda r: r["f1"])
+    return {"dedupe_iou": o.get("dedupe_iou"), **row}
 
 
 def _controlled(c):
@@ -98,9 +115,22 @@ def _faces(f, thresholds=(0.3, 0.6)):
 
 def collect(root) -> dict:
     root = Path(root)
+    v2_calibration_op = _read(root, V2_OP_FILES["calibration"])
+    v2_final_eval_op = _read(root, V2_OP_FILES["final_eval"])
+    v2_calibration_best_op = _best_op(v2_calibration_op)
     out = {
         "segmentation": {k: _seg(_read(root, v)) for k, v in SEG_FILES.items()},
         "operating_point_thr0.3": {k: _op(_read(root, v)) for k, v in OP_FILES.items()},
+        "fashionpedia_v2_segmentation": {
+            k: _seg(_read(root, v)) for k, v in V2_SEG_FILES.items()
+        },
+        "fashionpedia_v2_operating_points": {
+            "calibration_max_f1": v2_calibration_best_op,
+            "final_eval_at_calibration_threshold": (
+                _op(v2_final_eval_op, v2_calibration_best_op["threshold"])
+                if v2_calibration_best_op else None
+            ),
+        },
         "retrieval_controlled": {k: _controlled(_read(root, f"{EXP}/controlled_{k}.json")) for k in CONTROLLED},
         "duplicate_suggestions": {
             k: _duplicate(_read(root, f"{EXP}/duplicates_{suffix}.json"))
@@ -232,8 +262,8 @@ def to_markdown(d: dict) -> str:
             L.append(f"| {condition} | {method} | {_f(result['min_precision_target'])} | "
                      f"{_f(r['precision'])} | {_f(r['recall'])} | {_f(r['new_item_false_proposal_rate'])} |")
     L += ["", "## Mirror-completion baseline", "",
-          "| gallery | queries | masks changed | raw R@1 | completed R@1 | raw mAP | completed mAP | "
-          "R@1 difference (95% contributor CI) | mAP difference (95% contributor CI) |",
+          ("| gallery | queries | masks changed | raw R@1 | completed R@1 | raw mAP | completed mAP | "
+           "R@1 difference (95% contributor CI) | mAP difference (95% contributor CI) |"),
           "|---|---:|---:|---:|---:|---:|---:|---|---|"]
     for gallery, result in d["completion_mirror"].items():
         if result is None:
@@ -248,9 +278,9 @@ def to_markdown(d: dict) -> str:
     prep = d.get("fashionpedia_v2_preparation")
     if prep:
         L += ["", "## Fashionpedia v2 preparation", "",
-              f"Candidate images: {prep['candidate_images']}; removed eval-overlap images: "
-              f"{prep['removed_eval_images']}; removed near-duplicates: {prep['removed_near_duplicates']}; "
-              f"training images: {prep['v1_train_images']} in v1 and {prep['v2_train_images']} in v2.", "",
+              (f"Candidate images: {prep['candidate_images']}; removed eval-overlap images: "
+               f"{prep['removed_eval_images']}; removed near-duplicates: {prep['removed_near_duplicates']}; "
+               f"training images: {prep['v1_train_images']} in v1 and {prep['v2_train_images']} in v2."), "",
               "| garment class | v1 training instances | v2 training instances |", "|---|---:|---:|"]
         for cls, count in prep["instances_per_class"]["v1_train"].items():
             L.append(f"| {cls} | {count} | {prep['instances_per_class']['v2_train'][cls]} |")
@@ -262,15 +292,40 @@ def to_markdown(d: dict) -> str:
     if run:
         ev = run["dev"]
         L += ["", "## Fashionpedia v2 full-data run (development only)", "",
-              f"Status {run['status']}; {run['epochs']} epochs; {ev['images']} images and "
-              f"{ev['n_gt_instances']} garments; recorded runtime {run['runtime_seconds']:.1f} seconds.", "",
+              (f"Status {run['status']}; {run['epochs']} epochs; {ev['images']} images and "
+               f"{ev['n_gt_instances']} garments; recorded runtime {run['runtime_seconds']:.1f} seconds."), "",
               "| mask AP | AP50 | box AP | missed-garment rate |", "|---:|---:|---:|---:|",
-              f"| {_f(ev['segm_AP'])} | {_f(ev['segm_AP50'])} | {_f(ev['bbox_AP'])} | "
-              f"{_f(ev['missed_garment_rate'])} |"]
+              (f"| {_f(ev['segm_AP'])} | {_f(ev['segm_AP50'])} | {_f(ev['bbox_AP'])} | "
+               f"{_f(ev['missed_garment_rate'])} |")]
+    v2_scores = d.get("fashionpedia_v2_segmentation") or {}
+    if any(v2_scores.values()):
+        L += ["", "## Fashionpedia v2 canonical split evaluation", "",
+              "The operating threshold is selected on calibration only; final_eval is reported at that locked threshold.", "",
+              "| split | images | garments | mask AP | AP50 | AP75 | box AP | class-agnostic mask AP |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for split, result in v2_scores.items():
+            if result is None:
+                L.append(f"| {split} | missing |||||||")
+            else:
+                L.append(f"| {split} | {result['n_images']} | {result['n_garments']} | "
+                         f"{_f(result['mask_AP'])} | {_f(result['mask_AP50'])} | {_f(result['mask_AP75'])} | "
+                         f"{_f(result['box_AP'])} | {_f(result['class_agnostic_mask_AP'])} |")
+        ops = d.get("fashionpedia_v2_operating_points") or {}
+        calibration_op = ops.get("calibration_max_f1")
+        final_eval_op = ops.get("final_eval_at_calibration_threshold")
+        if calibration_op:
+            L.append(f"Calibration max-F1 operating point: threshold {_f(calibration_op['threshold'])}, "
+                     f"precision {_f(calibration_op['precision'])}, recall {_f(calibration_op['recall'])}, "
+                     f"F1 {_f(calibration_op['f1'])}.")
+        if final_eval_op:
+            L.append(f"Final-eval operating point at that calibration-selected threshold: "
+                     f"precision {_f(final_eval_op['precision'])}, recall {_f(final_eval_op['recall'])}, "
+                     f"F1 {_f(final_eval_op['f1'])}, TP {final_eval_op['tp']}, "
+                     f"FP {final_eval_op['fp']}, FN {final_eval_op['fn']}.")
     leak = d.get("yunet_leak_intervals")
     if leak:
-        L += ["", f"## YuNet leak intervals (score threshold {leak['score_threshold']}, "
-              f"padding {leak['pad_fraction']})", "",
+        L += ["", (f"## YuNet leak intervals (score threshold {leak['score_threshold']}, "
+                   f"padding {leak['pad_fraction']})"), "",
               f"{leak['method']}; leak is counted over images containing reference faces.", "",
               "| reference | leak images / images with faces | leak rate | 95% interval |",
               "|---|---:|---:|---:|"]
@@ -280,11 +335,11 @@ def to_markdown(d: dict) -> str:
     final_blur = d.get("garment_only_blur_final")
     if final_blur:
         L += ["", "## YuNet garment-only false blurs (final settings)", "",
-              f"Threshold {final_blur['score_threshold']}; padding {final_blur['pad_fraction']}; "
-              f"{final_blur['photos_with_false_blur']} of {final_blur['photos']} photos; "
-              f"share {_f(final_blur['share_of_photos'])}; mean blurred-area share "
-              f"{100 * final_blur['mean_blurred_area_share']:.2f}% "
-              f"({_f(final_blur['mean_blurred_area_share'])} as a fraction).", ""]
+              (f"Threshold {final_blur['score_threshold']}; padding {final_blur['pad_fraction']}; "
+               f"{final_blur['photos_with_false_blur']} of {final_blur['photos']} photos; "
+               f"share {_f(final_blur['share_of_photos'])}; mean blurred-area share "
+               f"{100 * final_blur['mean_blurred_area_share']:.2f}% "
+               f"({_f(final_blur['mean_blurred_area_share'])} as a fraction)."), ""]
     for key, title in (("rfdetr_cpu_latency", "RF-DETR CPU inference"),
                        ("yunet_latency", "YuNet CPU inference")):
         latency = d.get(key)
@@ -292,15 +347,15 @@ def to_markdown(d: dict) -> str:
             continue
         if key == "rfdetr_cpu_latency":
             L += ["", f"## {title}", "",
-                  f"{latency['images_timed']} smoke-validation images; {latency['threads']} threads; "
-                  f"{latency['precision']}; {latency['optimization']}. "
-                  f"p50 {latency['p50_ms']:.0f} ms, p95 {latency['p95_ms']:.0f} ms; "
-                  f"first call about {latency['first_call_ms'] / 1000:.1f} seconds.", ""]
+                  (f"{latency['images_timed']} smoke-validation images; {latency['threads']} threads; "
+                   f"{latency['precision']}; {latency['optimization']}. "
+                   f"p50 {latency['p50_ms']:.0f} ms, p95 {latency['p95_ms']:.0f} ms; "
+                   f"first call about {latency['first_call_ms'] / 1000:.1f} seconds."), ""]
         else:
             L += ["", f"## {title}", "",
-                  f"{latency['images_timed']} public images; {latency['threads']} threads; "
-                  f"OpenCV {latency['cv2']}; {latency['cpu']}; score threshold {latency['min_score']}. "
-                  f"p50 {latency['p50_ms']:.1f} ms, p95 {latency['p95_ms']:.1f} ms.", ""]
+                  (f"{latency['images_timed']} public images; {latency['threads']} threads; "
+                   f"OpenCV {latency['cv2']}; {latency['cpu']}; score threshold {latency['min_score']}. "
+                   f"p50 {latency['p50_ms']:.1f} ms, p95 {latency['p95_ms']:.1f} ms."), ""]
     fa = d["face_audit_assisted_reference"]
     L += ["", "## Face audit (assisted reference; detector-assisted, not an independent result)", ""]
     if fa is None:
@@ -320,8 +375,9 @@ def to_markdown(d: dict) -> str:
         if not fb:
             continue
         pad = f", padding {fb['pad']}" if "pad" in fb else ""
-        L += ["", f"## Face audit ({title})", "", f"{fb['n_images']} images, {fb['n_faces']} faces "
-              f"{fb['faces_by_size']}{pad}", "",
+        L += ["", f"## Face audit ({title})", "",
+              (f"{fb['n_images']} images, {fb['n_faces']} faces "
+               f"{fb['faces_by_size']}{pad}"), "",
               "| threshold | precision | recall | image leak | false-blur images | coverage recall |",
               "|---|---|---|---|---|---|"]
         for r in fb["rows"]:
