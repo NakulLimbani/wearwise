@@ -1,0 +1,16 @@
+{
+  "run": "yolo26n_seg_640_fulldata_multipart_e20_s0",
+  "note": "exploratory, post-freeze; full-data v2 train (44,439 images), multipart labels; calibration only",
+  "weights_init": "yolo26n-seg.pt",
+  "ultralytics": "8.4.215",
+  "torch": "2.11.0+cu130",
+  "hardware": "Tesla T4",
+  "epochs_run": 20,
+  "best_epoch_mask_mAP50-95": 20,
+  "best_mask_mAP50-95_dev_ultralytics": 0.5585,
+  "sec_per_epoch_median_excluding_epoch1": 722.6,
+  "epoch1_seconds_including_initial_cache": 2579.5,
+  "wall_clock_seconds": 16722.9,
+  "best_pt_sha256": "e122bfd4bfba9bc3079e6cbc03d898f3ddd52e25285b35fcf306147df25dd994",
+  "last_pt_sha256": "102273a3eb3f0e4e141c68a502e4c5e7fa55b921105b97c3a4696e4b37e33a93"
+}

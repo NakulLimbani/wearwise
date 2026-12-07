@@ -1495,6 +1495,172 @@
   ],
   "pad": 0.5
  },
+ "polygon_iou_fillpoly": {
+  "rasteriser": "cv2.fillPoly, integer pixel coordinates, original resolution",
+  "split": "train+dev",
+  "all": {
+   "old": {
+    "n": 6331,
+    "mean": 0.927,
+    "p05": 0.5501,
+    "min": 0.2498
+   },
+   "joined": {
+    "n": 6331,
+    "mean": 0.9844,
+    "p05": 0.9392,
+    "min": 0.4205
+   }
+  },
+  "multipart_only": {
+   "old": {
+    "n": 2293,
+    "mean": 0.8093,
+    "p05": 0.5045,
+    "min": 0.2498
+   },
+   "joined": {
+    "n": 2293,
+    "mean": 0.9677,
+    "p05": 0.9131,
+    "min": 0.67
+   }
+  },
+  "per_class": {
+   "tops": {
+    "n": 1923,
+    "old_mean": 0.9306,
+    "joined_mean": 0.9757
+   },
+   "knitwear": {
+    "n": 351,
+    "old_mean": 0.8974,
+    "joined_mean": 0.9849
+   },
+   "outerwear": {
+    "n": 894,
+    "old_mean": 0.8167,
+    "joined_mean": 0.9803
+   },
+   "trousers": {
+    "n": 908,
+    "old_mean": 0.9481,
+    "joined_mean": 0.9896
+   },
+   "shorts": {
+    "n": 384,
+    "old_mean": 0.9711,
+    "joined_mean": 0.9889
+   },
+   "skirts": {
+    "n": 549,
+    "old_mean": 0.979,
+    "joined_mean": 0.9938
+   },
+   "dresses": {
+    "n": 1102,
+    "old_mean": 0.9619,
+    "joined_mean": 0.9919
+   },
+   "jumpsuits": {
+    "n": 220,
+    "old_mean": 0.9226,
+    "joined_mean": 0.9861
+   }
+  }
+ },
+ "polygon_iou_report": {
+  "train": {
+   "all": {
+    "old": {
+     "n": 5506,
+     "mean": 0.9124,
+     "p05": 0.5456,
+     "min": 0.2421
+    },
+    "new": {
+     "n": 5506,
+     "mean": 0.9866,
+     "p05": 0.9567,
+     "min": 0.4894
+    }
+   },
+   "multipart_only": {
+    "old": {
+     "n": 1982,
+     "mean": 0.7941,
+     "p05": 0.492,
+     "min": 0.2421
+    },
+    "new": {
+     "n": 1982,
+     "mean": 1.0,
+     "p05": 1.0,
+     "min": 0.9746
+    }
+   }
+  },
+  "dev": {
+   "all": {
+    "old": {
+     "n": 825,
+     "mean": 0.8933,
+     "p05": 0.5163,
+     "min": 0.3106
+    },
+    "new": {
+     "n": 825,
+     "mean": 0.9797,
+     "p05": 0.9349,
+     "min": 0.411
+    }
+   },
+   "multipart_only": {
+    "old": {
+     "n": 311,
+     "mean": 0.7708,
+     "p05": 0.4876,
+     "min": 0.3106
+    },
+    "new": {
+     "n": 311,
+     "mean": 1.0,
+     "p05": 1.0,
+     "min": 0.9987
+    }
+   }
+  },
+  "train_plus_dev": {
+   "all": {
+    "old": {
+     "n": 6331,
+     "mean": 0.9099,
+     "p05": 0.5359,
+     "min": 0.2421
+    },
+    "new": {
+     "n": 6331,
+     "mean": 0.9857,
+     "p05": 0.9548,
+     "min": 0.411
+    }
+   },
+   "multipart_only": {
+    "old": {
+     "n": 2293,
+     "mean": 0.7909,
+     "p05": 0.4903,
+     "min": 0.2421
+    },
+    "new": {
+     "n": 2293,
+     "mean": 1.0,
+     "p05": 1.0,
+     "min": 0.9746
+    }
+   }
+  }
+ },
  "malhar_scores_found": {
   "docs/experiments/malhar/yolo26n_seg_384_e60_s0/scores_calibration.json": {
    "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/calibration.coco.json",
@@ -1734,6 +1900,96 @@
     "knitwear": 73,
     "skirts": 74,
     "shorts": 60
+   }
+  },
+  "docs/experiments/malhar/yolo26n_seg_640_fulldata_multipart_e20_s0/scores_calibration.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/kaggle_gt/calibration.coco.json",
+   "n_images": 394,
+   "n_garments": 826,
+   "mask_AP": 0.5839533292302251,
+   "mask_AP50": 0.7181324808695271,
+   "mask_AP75": 0.6420627673914752,
+   "box_AP": 0.6169516524864772,
+   "class_agnostic_mask_AP": 0.6935249749594457,
+   "per_class_AP": {
+    "tops": 0.5430314841510813,
+    "knitwear": 0.31518360278645524,
+    "outerwear": 0.525126856437015,
+    "trousers": 0.7628081054078042,
+    "shorts": 0.6802175863341581,
+    "skirts": 0.6992855573326828,
+    "dresses": 0.6680799338861706,
+    "jumpsuits": 0.477893507506434
+   },
+   "garments_per_class": {
+    "skirts": 74,
+    "outerwear": 135,
+    "tops": 216,
+    "trousers": 114,
+    "dresses": 123,
+    "shorts": 60,
+    "knitwear": 72,
+    "jumpsuits": 32
+   }
+  },
+  "docs/experiments/malhar/yolo26n_seg_640_fulldata_multipart_e20_s0/scores_dev.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/kaggle_gt/kaggle_gt/dev.coco.json",
+   "n_images": 399,
+   "n_garments": 825,
+   "mask_AP": 0.6026950691530665,
+   "mask_AP50": 0.7271197414727467,
+   "mask_AP75": 0.6526377808445004,
+   "box_AP": 0.626968951314606,
+   "class_agnostic_mask_AP": 0.7003235609544706,
+   "per_class_AP": {
+    "tops": 0.5686219755828433,
+    "knitwear": 0.33974232312609065,
+    "outerwear": 0.5927713207151506,
+    "trousers": 0.7611442163043189,
+    "shorts": 0.7118242118326868,
+    "skirts": 0.660770174602667,
+    "dresses": 0.6643464945405613,
+    "jumpsuits": 0.5223398365202132
+   },
+   "garments_per_class": {
+    "outerwear": 134,
+    "dresses": 123,
+    "jumpsuits": 33,
+    "trousers": 114,
+    "tops": 214,
+    "knitwear": 73,
+    "skirts": 74,
+    "shorts": 60
+   }
+  },
+  "docs/experiments/malhar/yolo26n_seg_640_fulldata_multipart_e20_s0/scores_final_eval.json": {
+   "gt": "/kaggle/input/datasets/malharmangtani/wearwise-gt/final_eval.coco.json",
+   "n_images": 1158,
+   "n_garments": 2031,
+   "mask_AP": 0.580309031019249,
+   "mask_AP50": 0.7026727036104414,
+   "mask_AP75": 0.6308852642157798,
+   "box_AP": 0.6036426109733011,
+   "class_agnostic_mask_AP": 0.7641049227232608,
+   "per_class_AP": {
+    "tops": 0.6338905753522844,
+    "knitwear": 0.16243301138291627,
+    "outerwear": 0.6267078375664309,
+    "trousers": 0.7858745235086948,
+    "shorts": 0.6433079962536861,
+    "skirts": 0.6800989840693205,
+    "dresses": 0.81505952402411,
+    "jumpsuits": 0.29509979599654884
+   },
+   "garments_per_class": {
+    "outerwear": 314,
+    "tops": 575,
+    "dresses": 508,
+    "trousers": 314,
+    "shorts": 105,
+    "skirts": 161,
+    "jumpsuits": 21,
+    "knitwear": 33
    }
   },
   "docs/experiments/malhar/yolo26n_seg_640_multipart_e60_s0/scores_calibration.json": {

@@ -1,0 +1,14 @@
+{
+  "run": "yolo26n_seg_640_fulldata_multipart_e20_s0",
+  "note": "Exploratory, post-freeze prediction and evaluation outputs. Calibration and DEV results are stored separately.",
+  "results_calibration": {
+    "file": "results_calibration.json",
+    "size_bytes": 3134444,
+    "sha256": "d97e7b21d523357ae20e19bcf17e8ce0449c391c84b6156e28f9f5d9dbfeb46f"
+  },
+  "results_dev": {
+    "file": "results_dev.json",
+    "size_bytes": 3148446,
+    "sha256": "ff14e9b5ca2b12827ce45fcffba4d45167804b2517cf1222987c89e6e09a7280"
+  }
+}
