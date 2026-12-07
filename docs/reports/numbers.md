@@ -103,7 +103,73 @@
 | abtt_vs_frozen | recall@1 | +0.0480 | [+0.0088, +0.0803] |
 | abtt_vs_frozen | mAP | +0.1480 | [+0.1203, +0.1731] |
 
-## Face audit (assisted reference; replace with the independent reference when available)
+## Duplicate suggestions
+
+| crop condition | method | minimum precision target | precision | recall | new-item false-proposal rate |
+|---|---|---:|---:|---:|---:|
+| raw | frozen | 0.9000 | 0.3333 | 0.0113 | 0.0113 |
+| raw | learned_mean | 0.9000 | 0.7263 | 0.1356 | 0.0301 |
+| masked_neutral_fill | frozen | 0.9000 | 0.8060 | 0.1525 | 0.0282 |
+| masked_neutral_fill | learned_mean | 0.9000 | 0.8363 | 0.4718 | 0.0697 |
+
+## Mirror-completion baseline
+
+| gallery | queries | masks changed | raw R@1 | completed R@1 | raw mAP | completed mAP | R@1 difference (95% contributor CI) | mAP difference (95% contributor CI) |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| per_contributor | 177 | 97 | 0.9153 | 0.9266 | 0.9233 | 0.9211 | +0.0113 [-0.0230, +0.0440] | -0.0022 [-0.0126, +0.0071] |
+| pooled | 177 | 97 | 0.6441 | 0.6497 | 0.6589 | 0.6593 | +0.0056 [-0.0339, +0.0389] | +0.0004 [-0.0129, +0.0130] |
+
+## Fashionpedia v2 preparation
+
+Candidate images: 45585; removed eval-overlap images: 793; removed near-duplicates: 353; training images: 3207 in v1 and 44439 in v2.
+
+| garment class | v1 training instances | v2 training instances |
+|---|---:|---:|
+| dresses | 979 | 18324 |
+| jumpsuits | 187 | 845 |
+| knitwear | 278 | 2435 |
+| outerwear | 760 | 11459 |
+| shorts | 324 | 2609 |
+| skirts | 475 | 4861 |
+| tops | 1709 | 21908 |
+| trousers | 794 | 12091 |
+
+The 20 listed removal examples have hash distances [0]; byte-identical flags: [False].
+
+## Fashionpedia v2 full-data run (development only)
+
+Status done; 8 epochs; 399 images and 825 garments; recorded runtime 18669.5 seconds.
+
+| mask AP | AP50 | box AP | missed-garment rate |
+|---:|---:|---:|---:|
+| 0.7357 | 0.8384 | 0.7716 | 0.1697 |
+
+## YuNet leak intervals (score threshold 0.5, padding 0.5)
+
+Wilson 95% interval; leak is counted over images containing reference faces.
+
+| reference | leak images / images with faces | leak rate | 95% interval |
+|---|---:|---:|---:|
+| blind | 5 / 44 | 0.1136 | [0.0495, 0.2398] |
+| adjudicated | 1 / 46 | 0.0217 | [0.0038, 0.1134] |
+| strict | 5 / 47 | 0.1064 | [0.0463, 0.2259] |
+
+## YuNet garment-only false blurs (final settings)
+
+Threshold 0.5; padding 0.5; 13 of 180 photos; share 0.0722; mean blurred-area share 1.48% (0.0148 as a fraction).
+
+
+## RF-DETR CPU inference
+
+16 smoke-validation images; 4 threads; FP32; unoptimized. p50 505 ms, p95 539 ms; first call about 7.7 seconds.
+
+
+## YuNet CPU inference
+
+60 public images; 4 threads; OpenCV 5.0.0; Intel64 Family 6 Model 140 Stepping 2, GenuineIntel; score threshold 0.3. p50 28.9 ms, p95 43.5 ms.
+
+
+## Face audit (assisted reference; detector-assisted, not an independent result)
 
 60 images, 97 faces {'medium': 52, 'large': 18, 'small': 27}
 
@@ -163,7 +229,7 @@
 | 0.8 | 0.7000 | 0.1000 | 0.8261 | 0.0500 | 0.1714 |
 | 0.9 | 0.6667 | 0.0571 | 0.8913 | 0.0333 | 0.1000 |
 
-## False blurs on garment-only photos (flat and hanger; no person assumed)
+## Earlier garment-only false-blur sweep (padding not recorded in this file)
 
 | threshold | photos | with a false blur | share | regions | mean blurred area |
 |---|---|---|---|---|---|

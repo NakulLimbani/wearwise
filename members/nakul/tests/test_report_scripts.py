@@ -102,3 +102,86 @@ def test_report_notebook_uses_committed_results_and_shows_operating_points():
     assert "artifacts/runs/nakul/retrieval/" not in code
     assert "find_repo_root()" in code
     assert "Write this section yourself" not in code
+
+
+def test_report_numbers_include_retrieval_completion_and_v2_evidence(tmp_path):
+    mod = _load("build_numbers")
+    exp = tmp_path / "docs" / "experiments" / "nakul"
+    exp.mkdir(parents=True)
+    prep = tmp_path / "data_manifests" / "fashionpedia-v2"
+    prep.mkdir(parents=True)
+
+    def write_json(path, data):
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+    for suffix in ("raw", "neutral"):
+        write_json(exp / f"duplicates_{suffix}.json", {
+            "min_precision_target": 0.9,
+            "n_folds": 5,
+            "seeds": [0, 1, 2],
+            "mode": "raw_crop" if suffix == "raw" else "masked_neutral_fill",
+            "frozen": {"precision": 0.8, "recall": 0.15, "new_item_false_proposal_rate": 0.02},
+            "learned": {"mean": {
+                "precision": 0.8363290175,
+                "recall": 0.4717514124,
+                "new_item_false_proposal_rate": 0.0696798493,
+            }},
+        })
+    for suffix in ("contributor", "pooled"):
+        write_json(exp / f"completion_mirror_{suffix}.json", {
+            "n_queries": 177,
+            "n_applied": 97,
+            "scope": suffix if suffix == "pooled" else "per_contributor",
+            "completer": "mirror",
+            "raw": {"recall@1": 0.6440677966, "mAP": 0.6589131450},
+            "completed": {"recall@1": 0.6497175141, "mAP": 0.6592957429},
+            "diff": {
+                "recall@1": {"estimate": 0.0056497175, "ci_low": -0.0338983051, "ci_high": 0.0388888889},
+                "mAP": {"estimate": 0.0003825978, "ci_low": -0.0128585686, "ci_high": 0.0130422239},
+            },
+        })
+    write_json(prep / "prepare_report.json", {
+        "candidate_images": 45585,
+        "removed_eval_images": 793,
+        "removed_near_duplicates": 353,
+        "v1_train_images": 3207,
+        "v2_train_images": 44439,
+        "instances_per_class": {"v1_train": {"tops": 1709}, "v2_train": {"tops": 21908}},
+        "removed_examples": [{"hamming": 0, "identical_bytes": False}],
+    })
+    write_json(exp / "full_fashionpedia_v2_e8_dev.json", {
+        "status": "done",
+        "epochs": 8,
+        "runtime_seconds": 18669.5,
+        "dev": {
+            "images": 399, "n_gt_instances": 825, "segm_AP": 0.735729958,
+            "segm_AP50": 0.838403956, "bbox_AP": 0.771567784,
+            "missed_garment_rate": 0.16969697,
+        },
+    })
+    write_json(exp / "yunet_leak_intervals.json", {
+        "score_threshold": 0.5,
+        "pad_fraction": 0.5,
+        "method": "Wilson 95% interval",
+        "references": {
+            "adjudicated": {
+                "images_with_faces": 46, "leak_images": 1, "leak_rate": 1 / 46,
+                "ci_low": 0.003848, "ci_high": 0.113353,
+            },
+        },
+    })
+    write_json(exp / "garment_only_blur_final.json", {
+        "score_threshold": 0.5, "pad_fraction": 0.5, "photos": 180, "photos_with_false_blur": 13,
+        "share_of_photos": 13 / 180, "mean_blurred_area_share": 0.0148,
+    })
+
+    data = mod.collect(tmp_path)
+    markdown = mod.to_markdown(data)
+    assert data["duplicate_suggestions"]["masked_neutral_fill"]["learned_mean"]["precision"] == 0.8363290175
+    assert data["completion_mirror"]["pooled"]["n_applied"] == 97
+    assert data["fashionpedia_v2_preparation"]["removed_near_duplicates"] == 353
+    assert "0.8363" in markdown and "0.7357" in markdown and "353" in markdown
+    assert "Wilson 95% interval" in markdown and "mean blurred-area share 1.48%" in markdown
+    assert "0.0148" in markdown and "hash distances [0]" in markdown
+    known = list(mod.floats(data))
+    assert mod.check_text("precision 0.8363, AP 0.7357", known) == []

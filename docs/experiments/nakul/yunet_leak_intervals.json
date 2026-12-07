@@ -1,0 +1,28 @@
+{
+  "score_threshold": 0.5,
+  "pad_fraction": 0.5,
+  "method": "Wilson 95% interval",
+  "references": {
+    "blind": {
+      "images_with_faces": 44,
+      "leak_images": 5,
+      "leak_rate": 0.11363636363636363,
+      "ci_low": 0.049528,
+      "ci_high": 0.239792
+    },
+    "adjudicated": {
+      "images_with_faces": 46,
+      "leak_images": 1,
+      "leak_rate": 0.021739130434782608,
+      "ci_low": 0.003848,
+      "ci_high": 0.113353
+    },
+    "strict": {
+      "images_with_faces": 47,
+      "leak_images": 5,
+      "leak_rate": 0.10638297872340426,
+      "ci_low": 0.046305,
+      "ci_high": 0.225943
+    }
+  }
+}
