@@ -280,7 +280,7 @@ class StudioApp:
         d = json.loads(self.numbers_path.read_text(encoding="utf-8"))
         out: list[dict] = []
         try:
-            s = _dig(d, "segmentation", "rfdetr_final_eval")
+            s = _dig(d, "fashionpedia_v2_segmentation", "final_eval")
             if s:
                 out.append({"title": "Garment segmentation, official validation (one-time final evaluation)",
                             "value": f"mask AP {s['mask_AP']:.3f} | AP50 {s['mask_AP50']:.3f}",
@@ -288,9 +288,9 @@ class StudioApp:
         except (KeyError, TypeError, ValueError):
             pass
         try:
-            r = _dig(d, "operating_point_thr0.3", "final_eval_dedupe")
+            r = _dig(d, "fashionpedia_v2_operating_points", "final_eval_at_calibration_threshold")
             if r:
-                out.append({"title": "Garment proposals at the deployed threshold (0.3)",
+                out.append({"title": f"Garment proposals at the deployed threshold ({r['threshold']})",
                             "value": f"precision {r['precision']:.3f} | recall {r['recall']:.3f} | F1 {r['f1']:.3f}",
                             "note": "threshold fixed on a separate split before the final evaluation"})
         except (KeyError, TypeError, ValueError):

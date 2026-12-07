@@ -155,3 +155,13 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 - Dev (selection split, our scorer): mask AP 0.7357 / AP50 0.838 / AP75 0.793; box 0.772; class-agnostic 0.775; missed 0.170. v1 dev: 0.633 / 0.739 / 0.684 / 0.664 / 0.705 / 0.241.
 - Deviations from pre-registration: bf16 vs 16-bit AMP; micro-batch 8x2 vs 4x4; augmentation backend (v1 log: Albumentations, v2 log: torchvision default); 8 vs 20 epochs; L4 vs T4.
 - Known limitation: dev/calibration come from the same train2020 pool as the v2 training images (hash filter removed 353 near-duplicates, not same-shoot images); final_eval is the cleaner test.
+
+## DECISION 2026-12-07: RF-DETR v2 adopted for Studio and the pipeline
+
+- Calibration mask AP reached 0.7224 (v1 0.6104), exceeding the registered 0.630 adoption gate. Calibration selected threshold 0.4 by maximum F1 (0.796), with mask-dedupe IoU 0.9.
+- The single RF-DETR v2 final evaluation on the L4 covered 1,158 images and 2,031 garments. Mask AP increased from 0.5751 to 0.6977. At threshold 0.4, precision was 0.858, recall 0.862, and F1 0.860. The v1 evaluation used the laptop CPU.
+- Deployed checkpoint SHA-256: 1ae64e3264794af6c2f7d5014fa528e95bc0c85bd5dbb9444f6f3b00e5309e3b. Training manifest SHA-256: 563fc6ea54d55987e2dac7973fddde414257e3fe802f0d6a5bb1245d7ef2e2bf.
+- The default Studio launch processed a consented upload. Evidence displayed mask AP 0.698, AP50 0.808, and F1 0.860 at threshold 0.4. Missing consent and unreadable image content each produced a visible rejection message. Both demo batches had zero inbox entries and zero residual .bin files after processing.
+- Malhar's exploratory post-freeze YOLO26n-seg run used the same training manifest. Mask AP was 0.6027 on DEV, 0.5840 on calibration, and 0.5803 on final_eval.
+- The pooled CPU mirror_wide control changed 149/177 queries. Recall@1 stayed at 0.6441 and mAP changed from 0.6589 to 0.6559. Both paired intervals included zero. Raw crops remain the retrieval default.
+- Release validation: Ruff passed, 146 tests passed, and the rebuilt report numbers matched the verified operating point.

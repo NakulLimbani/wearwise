@@ -30,7 +30,7 @@ def _pipe():
 def _letterbox(arr: np.ndarray, fill: int):
     h, w = arr.shape[:2]
     s = min(SIZE / h, SIZE / w)
-    nh, nw = max(int(round(h * s)), 1), max(int(round(w * s)), 1)
+    nh, nw = max(round(h * s), 1), max(round(w * s), 1)
     img = Image.fromarray(arr).resize((nw, nh), Image.Resampling.BICUBIC)
     canvas = Image.new(img.mode, (SIZE, SIZE), fill)
     ox, oy = (SIZE - nw) // 2, (SIZE - nh) // 2
@@ -41,7 +41,6 @@ def _letterbox(arr: np.ndarray, fill: int):
 def run(rgb, mask):
     import torch
     from scipy.ndimage import binary_dilation
-
     from wearwise_nakul.retrieval.completion import mirror_completer
 
     mask = np.asarray(mask).astype(bool)
