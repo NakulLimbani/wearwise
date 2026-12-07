@@ -1,0 +1,30 @@
+{
+  "n_queries": 177,
+  "n_applied": 97,
+  "scope": "pooled",
+  "completer": "mirror",
+  "raw": {
+    "recall@1": 0.6440677966101694,
+    "mAP": 0.6589131450322876
+  },
+  "completed": {
+    "recall@1": 0.6497175141242938,
+    "mAP": 0.6592957428651433
+  },
+  "diff": {
+    "recall@1": {
+      "estimate": 0.005649717514124294,
+      "ci_low": -0.03389830508474576,
+      "ci_high": 0.03888888888888889,
+      "n_clusters": 10,
+      "n_resamples": 10000
+    },
+    "mAP": {
+      "estimate": 0.00038259783285575635,
+      "ci_low": -0.012858568635694973,
+      "ci_high": 0.013042223860595172,
+      "n_clusters": 10,
+      "n_resamples": 10000
+    }
+  }
+}

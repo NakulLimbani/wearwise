@@ -53,6 +53,39 @@ def _controlled(c):
             "comparisons": comps}
 
 
+def _duplicate(d):
+    if not d:
+        return None
+    fields = ("precision", "recall", "new_item_false_proposal_rate")
+    return {
+        "min_precision_target": d["min_precision_target"],
+        "n_folds": d["n_folds"],
+        "seeds": d["seeds"],
+        "mode": d["mode"],
+        "frozen": {k: d["frozen"][k] for k in fields},
+        "learned_mean": {k: d["learned"]["mean"][k] for k in fields},
+    }
+
+
+def _completion(c):
+    if not c:
+        return None
+    return {k: c[k] for k in ("n_queries", "n_applied", "scope", "completer", "raw", "completed", "diff")}
+
+
+def _v2_preparation(p):
+    if not p:
+        return None
+    examples = p.get("removed_examples", [])
+    return {
+        **{k: p[k] for k in ("candidate_images", "removed_eval_images", "removed_near_duplicates",
+                             "v1_train_images", "v2_train_images", "instances_per_class")},
+        "removed_example_count": len(examples),
+        "removed_example_hamming_values": sorted({x["hamming"] for x in examples}),
+        "removed_example_identical_bytes": sorted({x["identical_bytes"] for x in examples}),
+    }
+
+
 def _faces(f, thresholds=(0.3, 0.6)):
     if not f:
         return None
@@ -69,6 +102,21 @@ def collect(root) -> dict:
         "segmentation": {k: _seg(_read(root, v)) for k, v in SEG_FILES.items()},
         "operating_point_thr0.3": {k: _op(_read(root, v)) for k, v in OP_FILES.items()},
         "retrieval_controlled": {k: _controlled(_read(root, f"{EXP}/controlled_{k}.json")) for k in CONTROLLED},
+        "duplicate_suggestions": {
+            k: _duplicate(_read(root, f"{EXP}/duplicates_{suffix}.json"))
+            for k, suffix in (("raw", "raw"), ("masked_neutral_fill", "neutral"))
+        },
+        "completion_mirror": {
+            k: _completion(_read(root, f"{EXP}/completion_mirror_{suffix}.json"))
+            for k, suffix in (("per_contributor", "contributor"), ("pooled", "pooled"))
+        },
+        "fashionpedia_v2_preparation": _v2_preparation(
+            _read(root, "data_manifests/fashionpedia-v2/prepare_report.json")
+        ),
+        "fashionpedia_v2_full_run_dev": _read(root, f"{EXP}/full_fashionpedia_v2_e8_dev.json"),
+        "rfdetr_cpu_latency": _read(root, f"{EXP}/rfdetr_cpu_latency.json"),
+        "yunet_leak_intervals": _read(root, f"{EXP}/yunet_leak_intervals.json"),
+        "garment_only_blur_final": _read(root, f"{EXP}/garment_only_blur_final.json"),
         "face_audit_assisted_reference": _faces(_read(root, f"{EXP}/yunet_scores.json")),
         "yunet_latency": _read(root, f"{EXP}/yunet_latency.json"),
         "label_ceiling_calibration": _read(root, f"{EXP}/label_ceiling_calibration_summary.json"),
@@ -172,8 +220,89 @@ def to_markdown(d: dict) -> str:
         for k, cmp_ in c["comparisons"].items():
             for metric, x in cmp_.items():
                 L.append(f"| {k} | {metric} | {x['estimate']:+.4f} | [{x['ci_low']:+.4f}, {x['ci_high']:+.4f}] |")
+    L += ["", "## Duplicate suggestions", "",
+          "| crop condition | method | minimum precision target | precision | recall | new-item false-proposal rate |",
+          "|---|---|---:|---:|---:|---:|"]
+    for condition, result in d["duplicate_suggestions"].items():
+        if result is None:
+            L.append(f"| {condition} | missing |||||")
+            continue
+        for method in ("frozen", "learned_mean"):
+            r = result[method]
+            L.append(f"| {condition} | {method} | {_f(result['min_precision_target'])} | "
+                     f"{_f(r['precision'])} | {_f(r['recall'])} | {_f(r['new_item_false_proposal_rate'])} |")
+    L += ["", "## Mirror-completion baseline", "",
+          "| gallery | queries | masks changed | raw R@1 | completed R@1 | raw mAP | completed mAP | "
+          "R@1 difference (95% contributor CI) | mAP difference (95% contributor CI) |",
+          "|---|---:|---:|---:|---:|---:|---:|---|---|"]
+    for gallery, result in d["completion_mirror"].items():
+        if result is None:
+            L.append(f"| {gallery} | missing ||||||||")
+            continue
+        r1, ap = result["diff"]["recall@1"], result["diff"]["mAP"]
+        L.append(f"| {gallery} | {result['n_queries']} | {result['n_applied']} | "
+                 f"{_f(result['raw']['recall@1'])} | {_f(result['completed']['recall@1'])} | "
+                 f"{_f(result['raw']['mAP'])} | {_f(result['completed']['mAP'])} | "
+                 f"{r1['estimate']:+.4f} [{r1['ci_low']:+.4f}, {r1['ci_high']:+.4f}] | "
+                 f"{ap['estimate']:+.4f} [{ap['ci_low']:+.4f}, {ap['ci_high']:+.4f}] |")
+    prep = d.get("fashionpedia_v2_preparation")
+    if prep:
+        L += ["", "## Fashionpedia v2 preparation", "",
+              f"Candidate images: {prep['candidate_images']}; removed eval-overlap images: "
+              f"{prep['removed_eval_images']}; removed near-duplicates: {prep['removed_near_duplicates']}; "
+              f"training images: {prep['v1_train_images']} in v1 and {prep['v2_train_images']} in v2.", "",
+              "| garment class | v1 training instances | v2 training instances |", "|---|---:|---:|"]
+        for cls, count in prep["instances_per_class"]["v1_train"].items():
+            L.append(f"| {cls} | {count} | {prep['instances_per_class']['v2_train'][cls]} |")
+        L.append("")
+        L.append(f"The {prep['removed_example_count']} listed removal examples have hash distances "
+                 f"{prep['removed_example_hamming_values']}; byte-identical flags: "
+                 f"{prep['removed_example_identical_bytes']}.")
+    run = d.get("fashionpedia_v2_full_run_dev")
+    if run:
+        ev = run["dev"]
+        L += ["", "## Fashionpedia v2 full-data run (development only)", "",
+              f"Status {run['status']}; {run['epochs']} epochs; {ev['images']} images and "
+              f"{ev['n_gt_instances']} garments; recorded runtime {run['runtime_seconds']:.1f} seconds.", "",
+              "| mask AP | AP50 | box AP | missed-garment rate |", "|---:|---:|---:|---:|",
+              f"| {_f(ev['segm_AP'])} | {_f(ev['segm_AP50'])} | {_f(ev['bbox_AP'])} | "
+              f"{_f(ev['missed_garment_rate'])} |"]
+    leak = d.get("yunet_leak_intervals")
+    if leak:
+        L += ["", f"## YuNet leak intervals (score threshold {leak['score_threshold']}, "
+              f"padding {leak['pad_fraction']})", "",
+              f"{leak['method']}; leak is counted over images containing reference faces.", "",
+              "| reference | leak images / images with faces | leak rate | 95% interval |",
+              "|---|---:|---:|---:|"]
+        for name, result in leak["references"].items():
+            L.append(f"| {name} | {result['leak_images']} / {result['images_with_faces']} | "
+                     f"{_f(result['leak_rate'])} | [{_f(result['ci_low'])}, {_f(result['ci_high'])}] |")
+    final_blur = d.get("garment_only_blur_final")
+    if final_blur:
+        L += ["", "## YuNet garment-only false blurs (final settings)", "",
+              f"Threshold {final_blur['score_threshold']}; padding {final_blur['pad_fraction']}; "
+              f"{final_blur['photos_with_false_blur']} of {final_blur['photos']} photos; "
+              f"share {_f(final_blur['share_of_photos'])}; mean blurred-area share "
+              f"{100 * final_blur['mean_blurred_area_share']:.2f}% "
+              f"({_f(final_blur['mean_blurred_area_share'])} as a fraction).", ""]
+    for key, title in (("rfdetr_cpu_latency", "RF-DETR CPU inference"),
+                       ("yunet_latency", "YuNet CPU inference")):
+        latency = d.get(key)
+        if not latency:
+            continue
+        if key == "rfdetr_cpu_latency":
+            L += ["", f"## {title}", "",
+                  f"{latency['images_timed']} smoke-validation images; {latency['threads']} threads; "
+                  f"{latency['precision']}; {latency['optimization']}. "
+                  f"p50 {latency['p50_ms']:.0f} ms, p95 {latency['p95_ms']:.0f} ms; "
+                  f"first call about {latency['first_call_ms'] / 1000:.1f} seconds.", ""]
+        else:
+            L += ["", f"## {title}", "",
+                  f"{latency['images_timed']} public images; {latency['threads']} threads; "
+                  f"OpenCV {latency['cv2']}; {latency['cpu']}; score threshold {latency['min_score']}. "
+                  f"p50 {latency['p50_ms']:.1f} ms, p95 {latency['p95_ms']:.1f} ms.", ""]
     fa = d["face_audit_assisted_reference"]
-    L += ["", "## Face audit (assisted reference; replace with the independent reference when available)", ""]
+    L += ["", "## Face audit (assisted reference; detector-assisted, not an independent result)", ""]
     if fa is None:
         L.append("missing")
     else:
@@ -200,7 +329,7 @@ def to_markdown(d: dict) -> str:
                      f"{_f(r['false_redaction_image_rate'])} | {_f(r['coverage_recall'])} |")
     gb = d.get("garment_only_blur")
     if gb:
-        L += ["", "## False blurs on garment-only photos (flat and hanger; no person assumed)", "",
+        L += ["", "## Earlier garment-only false-blur sweep (padding not recorded in this file)", "",
               "| threshold | photos | with a false blur | share | regions | mean blurred area |", "|---|---|---|---|---|---|"]
         for r in gb:
             L.append(f"| {r['threshold']} | {r['photos']} | {r['photos_with_false_blur']} | {_f(r['share_of_photos'])} | "

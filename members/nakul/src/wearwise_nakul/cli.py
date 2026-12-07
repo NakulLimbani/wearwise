@@ -440,6 +440,24 @@ def cmd_studio_serve(args) -> int:
         srv.server_close()
     return 0
 
+def _resolve_completer(spec, registry):
+    if spec in registry:
+        return registry[spec]
+    import importlib
+    import importlib.util
+
+    target, _, func = spec.rpartition(":")
+    if not target or not func:
+        raise SystemExit(f"unknown completer {spec!r}: use identity, mirror, module:function or path/to/file.py:function")
+    if target.endswith(".py"):
+        s = importlib.util.spec_from_file_location("wearwise_completer", target)
+        mod = importlib.util.module_from_spec(s)
+        s.loader.exec_module(mod)
+    else:
+        mod = importlib.import_module(target)
+    return getattr(mod, func)
+
+
 def cmd_retr_completion(args) -> int:
     from wearwise_nakul.retrieval.completion import COMPLETERS, evaluate_completion
     from wearwise_nakul.retrieval.dataset import load_instances_csv, validate_instances
@@ -452,7 +470,7 @@ def cmd_retr_completion(args) -> int:
             print("PROBLEM:", p)
         return 2
     enc = FrozenEncoder(args.encoder, device=args.device, pool="cls")
-    res = evaluate_completion(rows, Path(args.root), enc, COMPLETERS[args.completer], mode=args.mode,
+    res = evaluate_completion(rows, Path(args.root), enc, _resolve_completer(args.completer, COMPLETERS), mode=args.mode,
                               n_resamples=args.resamples,
                               example_dir=Path(args.examples_dir) if args.examples_dir else None, scope=args.scope)
     res["completer"] = args.completer
@@ -619,7 +637,7 @@ def main(argv: list[str] | None = None) -> int:
     p = retr.add_parser("completion-study")
     p.add_argument("--instances", required=True)
     p.add_argument("--root", required=True)
-    p.add_argument("--completer", choices=["identity", "mirror"], default="mirror")
+    p.add_argument("--completer", default="mirror", help="identity | mirror | module:function | path/to/file.py:function")
     p.add_argument("--encoder", default="dinov2_vits14", choices=["dinov2_vits14", "clip_vitb16"])
     p.add_argument("--mode", default="masked_neutral_fill", choices=["raw_crop", "masked_neutral_fill", "masked_mean_fill"])
     p.add_argument("--out", required=True)

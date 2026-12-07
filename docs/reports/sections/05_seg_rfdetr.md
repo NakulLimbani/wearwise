@@ -12,3 +12,5 @@ The frozen checkpoint and operating point were then applied once to final_eval. 
 At threshold 0.3 with deduplication, the final operating point had precision 0.7528, recall 0.8050, and F1 0.7780. It produced 1,635 true positives, 537 false positives, and 396 false negatives. The false positives split into 20 duplicate, 290 wrong-class, and 227 spurious proposals.
 
 Final per-class mask AP was 0.626 for tops (575 garments), 0.274 for knitwear (33), 0.661 for outerwear (314), 0.797 for trousers (314), 0.672 for shorts (105), 0.630 for skirts (161), 0.822 for dresses (508), and 0.119 for jumpsuits (21). The lower-knitwear and lower-jumpsuit results should be interpreted cautiously because those classes have small final-evaluation supports. The final-evaluation result is reported as the primary segmentation number; no tuning or repeat evaluation was performed on this split.
+
+The shared final-evaluation comparison with YOLO is in Section 07. RF-DETR was higher in 7 of 8 per-class mask AP results; YOLO was higher for jumpsuits.

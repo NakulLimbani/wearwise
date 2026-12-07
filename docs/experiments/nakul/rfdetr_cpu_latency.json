@@ -1,0 +1,14 @@
+{
+  "model": "RF-DETR-Seg",
+  "device": "Windows laptop CPU",
+  "cpu_model": "not recorded",
+  "threads": 4,
+  "images_timed": 16,
+  "image_set": "smoke-validation",
+  "precision": "FP32",
+  "optimization": "unoptimized",
+  "p50_ms": 505,
+  "p95_ms": 539,
+  "first_call_ms": 7700,
+  "source": "docs/PHASE_LEDGER.md"
+}
