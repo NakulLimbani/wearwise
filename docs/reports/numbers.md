@@ -6,6 +6,9 @@
 |---|---|---|---|---|---|---|---|
 | rfdetr_calibration | 394 | 826 | 0.6104 | 0.7272 | 0.6643 | 0.6391 | 0.7121 |
 | rfdetr_final_eval | 1158 | 2031 | 0.5751 | 0.6792 | 0.6289 | 0.5974 | 0.7661 |
+| rfdetr_v2_dev | 399 | 825 | 0.7357 | 0.8384 | 0.7931 | 0.7716 | 0.7749 |
+| rfdetr_v2_calibration | 394 | 826 | 0.7224 | 0.8471 | 0.7855 | 0.7517 | 0.7657 |
+| rfdetr_v2_final_eval | 1158 | 2031 | 0.6977 | 0.8079 | 0.7645 | 0.7265 | 0.8216 |
 | malhar: docs/experiments/malhar/yolo26n_seg_384_e60_s0/scores_calibration.json | 394 | 826 | 0.3889 | 0.5405 | 0.4061 | 0.3990 | 0.5004 |
 | malhar: docs/experiments/malhar/yolo26n_seg_384_e60_s0/scores_dev.json | 399 | 825 | 0.4199 | 0.5694 | 0.4537 | 0.4343 | 0.5238 |
 | malhar: docs/experiments/malhar/yolo26n_seg_640_e60_s0/scores_calibration.json | 394 | 826 | 0.4027 | 0.5386 | 0.4298 | 0.3967 | 0.5195 |

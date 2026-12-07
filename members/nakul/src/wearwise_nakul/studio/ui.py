@@ -443,14 +443,17 @@ async function refreshJobs() {
 async function uploadFiles(files, consent) {
   if (!consent) { toast("tick the consent box first", true); return; }
   if (!files.length) { toast("choose at least one photo", true); return; }
+  let accepted = 0;
   for (const f of files) {
     try {
       const r = await fetch("/api/upload", {method: "POST", body: f, headers: {"Content-Type": f.type || "image/jpeg",
         "X-Filename": encodeURIComponent(f.name), "X-Upload-Consent": "confirmed"}});
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || r.statusText);
+      accepted += 1;
     } catch (e) { toast(f.name + ": " + e.message, true); }
   }
+  if (accepted === 0) return;
   wasActive = true;
   refreshJobs();
 }

@@ -22,7 +22,7 @@ from wearwise_nakul.seg.visualize import draw_overlay, make_cutout
 
 class PhotoProcessor:
     def __init__(self, batch, *, checkpoint, yunet_model, encoder_name: str = "dinov2_vits14",
-                 face_threshold: float = 0.5, score_threshold: float = 0.3, alt_threshold: float = 0.1,
+                 face_threshold: float = 0.5, score_threshold: float = 0.4, alt_threshold: float = 0.1,
                  dedupe_iou: float = 0.9, device: str | None = None) -> None:
         self.batch, self.checkpoint, self.yunet_model = Path(batch), Path(checkpoint), Path(yunet_model)
         self.encoder_name, self.face_threshold, self.device = encoder_name, face_threshold, device
