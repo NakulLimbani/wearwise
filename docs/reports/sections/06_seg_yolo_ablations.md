@@ -100,3 +100,9 @@ The per-class YOLO26n-seg final-evaluation results were:
 The weakest results were observed for knitwear and jumpsuits, although both classes have relatively small evaluation supports. Jumpsuits, in particular, contain only 21 garments, so the result should not be interpreted as a reliable estimate of general performance for that class.
 
 The remaining performance gap between YOLO26n-seg and RF-DETR-Seg may involve differences in model capacity, input resolution, training budget, and label geometry. The ablations investigate selected YOLO configuration and label choices, but they do not isolate all these factors or establish a single explanation for the remaining gap.
+
+### Exploratory full-data YOLO run
+
+After the frozen comparison experiments, I trained an additional YOLO26n-seg model using the full-data training configuration. This was a post-freeze exploratory experiment and is reported separately from the ablations and final evaluation above. On the 399-image development split, it achieved a mask AP of **0.6027**, mask AP50 of **0.7271**, and mask AP75 of **0.6526**. Its box AP was **0.6270**. The evaluation contained 825 ground-tr truth annotations and 3,928 predictions, with no images having zero detections.
+
+This result should not be treated as part of the frozen model comparison. Although the filename-level train/holdout overlap check found no overlapping filenames, the sample hash and near-duplicate audit was incomplete: only 793 of the expected 1,951 evaluation images were hashed, and 30 potential near-duplicate matches were identified. Therefore, the available checks do not establish that the evaluation data is free of leakage. The 0.6027 result is exploratory and should not be interpreted as a verified, leakage-free performance estimate.

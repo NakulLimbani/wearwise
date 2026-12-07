@@ -81,6 +81,12 @@ def collect(root) -> dict:
         ),
         "garment_only_blur": _read(root, f"{EXP}/garment_only_blur.json"),
         "face_audit_strict_reference": _faces(_read(root, f"{EXP}/yunet_scores_strict.json"), (0.05, 0.3, 0.5, 0.7, 0.9)),
+        "polygon_iou_fillpoly": _read(
+            root, "docs/experiments/malhar/multipart_labels/polygon_iou_fillpoly.json"
+        ),
+        "polygon_iou_report": _read(
+            root, "docs/experiments/malhar/multipart_labels/polygon_iou_report.json"
+        ),
     }
     found = {}
     base = root / "docs/experiments/malhar"
