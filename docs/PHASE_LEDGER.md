@@ -140,6 +140,16 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 ## Completion study, pooled gallery (2026-12-02)
 - Mirror-symmetry completer, 177 worn queries vs 177 flat/hanger gallery items (all contributors): R@1 0.644 -> 0.650 (+0.006, 95% contributor CI -0.034 to +0.039); mAP 0.659 -> 0.659 (+0.000, CI -0.013 to +0.013). 97 of 177 masks changed. No detectable effect; not used for matching. Mirrored-edge artifacts seen in the 12 examples.
 
+## YOLO26n-seg full-data v2 (observed by Malhar, 2026-12-07; exploratory, post-freeze)
+
+- Training: Fashionpedia v2, 44,439 images, multipart-converted labels; YOLO26n-seg initialized from `yolo26n-seg.pt`; 20 epochs, best epoch 20, patience 20, image size 640, batch 16, AdamW, lr0 0.001, seed 0; one Tesla T4; Ultralytics 8.4.215, PyTorch 2.11.0+cu130.
+- Recorded training wall time: 16,722.9 seconds (approximately 4.65 elapsed GPU hours on one T4). The dataset already contained converted multipart labels; no second conversion was applied. The exact converter version is not recorded in the run metadata.
+- Development (399 images, 825 GT): mask AP 0.6027. Calibration (394 images, 826 GT): mask AP 0.5840, AP50 0.7181, AP75 0.6421, box AP 0.6170, class-agnostic mask AP 0.6935.
+- Final evaluation, run once with `--confirm-final` (1,158 images, 2,031 GT): mask AP 0.5803, AP50 0.7027, AP75 0.6309, box AP 0.6036, class-agnostic mask AP 0.7641.
+- Checkpoint SHA-256: `e122bfd4bfba9bc3079e6cbc03d898f3ddd52e25285b35fcf306147df25dd994`.
+- Final prediction file SHA-256: `1ea5fab7b37f1cacba84f3ae3145259be52f832564f174db28d9bb6939ddf750`.
+- Final score file SHA-256: `9856a37e172404b1f0c8f5888b7ccd236562043bef66308fc1e62f430da0f443`.
+- Limitations: one seed per recipe; v1 and v2 are not identical experimental recipes; the near-duplicate filter excluded 353 images but does not remove same-photoshoot images. This run is exploratory and post-freeze, not a replacement for the frozen v1 result.
 ## Full-data RF-DETR v2 (2026-12-06)
 - Trained on fashionpedia-v2 (44,439 train images; manifest sha256 563fc6ea54d55987e2dac7973fddde414257e3fe802f0d6a5bb1245d7ef2e2bf), 8 epochs, 1x L4, bf16, batch 8x2, 18,669.5 s (38.9 min/epoch), peak 7.7 GB. Checkpoint sha256 1ae64e3264794af6c2f7d5014fa528e95bc0c85bd5dbb9444f6f3b00e5309e3b. Credit used so far about $5.46.
 - Dev (selection split, our scorer): mask AP 0.7357 / AP50 0.838 / AP75 0.793; box 0.772; class-agnostic 0.775; missed 0.170. v1 dev: 0.633 / 0.739 / 0.684 / 0.664 / 0.705 / 0.241.

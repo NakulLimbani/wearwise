@@ -100,3 +100,34 @@ The per-class YOLO26n-seg final-evaluation results were:
 The weakest results were observed for knitwear and jumpsuits, although both classes have relatively small evaluation supports. Jumpsuits, in particular, contain only 21 garments, so the result should not be interpreted as a reliable estimate of general performance for that class.
 
 The remaining performance gap between YOLO26n-seg and RF-DETR-Seg may involve differences in model capacity, input resolution, training budget, and label geometry. The ablations investigate selected YOLO configuration and label choices, but they do not isolate all these factors or establish a single explanation for the remaining gap.
+
+### Exploratory full-data v2 run (post-freeze)
+
+After the v1.0 freeze, I trained an additional YOLO26n-seg model using the Fashionpedia v2 full training set. This was an exploratory, post-freeze experiment and does not replace the frozen v1 result.
+
+The v2 run used 44,439 training images, compared with 3,207 in the v1 multi-part experiment. It retained the same model family and core training configuration: COCO-pretrained YOLO26n-seg, image size 640, batch size 16, AdamW, initial learning rate 0.001, seed 0, and patience 20. The run was limited to 20 epochs rather than the 60 epochs used for v1. The best epoch was epoch 20.
+
+Training ran on one Tesla T4 GPU using Ultralytics 8.4.215 and PyTorch 2.11.0+cu130. Recorded wall-clock training time was 16,722.9 seconds (approximately 4.65 hours). The v2 dataset already contained multipart-converted training labels; the conversion was not applied a second time. The exact converter version used to produce the dataset is not recorded in the run metadata.
+
+The v2 model achieved a development mask AP of 0.6027 and calibration mask AP of 0.5840. On calibration, AP50 was 0.7181, AP75 was 0.6421, box AP was 0.6170, and class-agnostic mask AP was 0.6935.
+
+The model was subsequently evaluated once on the final evaluation split, containing 1,158 images and 2,031 ground-truth garments. It achieved mask AP 0.5803, AP50 0.7027, AP75 0.6309, box AP 0.6036, and class-agnostic mask AP 0.7641.
+
+| Garment class | Final-evaluation mask AP | Garments |
+|---|---:|---:|
+| Tops | 0.6339 | 575 |
+| Knitwear | 0.1624 | 33 |
+| Outerwear | 0.6267 | 314 |
+| Trousers | 0.7859 | 314 |
+| Shorts | 0.6433 | 105 |
+| Skirts | 0.6801 | 161 |
+| Dresses | 0.8151 | 508 |
+| Jumpsuits | 0.2951 | 21 |
+
+The full-data v2 run improved mask AP over the v1 multi-part YOLO26n-seg run across all three reported splits. Development mask AP increased from 0.4841 to 0.6027 (+0.1186), calibration mask AP increased from 0.4624 to 0.5840 (+0.1216), and final-evaluation mask AP increased from 0.4732 to 0.5803 (+0.1071). These consistent gains are encouraging, but they should not be attributed to training-data scale alone: the experiments used different training budgets and were each run with one seed.
+
+The full-data v2 experiment differs from v1 in training-data scale and epoch budget. Although the model family and principal optimizer settings were retained, the results should not be interpreted as a controlled measurement of the effect of dataset size alone. There was one seed for each configuration, and the recipes were not identical in every respect.
+
+The v2 dataset's near-duplicate filtering excluded 353 images, but this filtering does not guarantee removal of images from the same photoshoot. Consequently, same-shoot visual similarity may remain between training and evaluation data. This is an important limitation when interpreting the improvement.
+
+This experiment was conducted after the v1.0 freeze and is reported as an exploratory result, not as a replacement for the frozen baseline.

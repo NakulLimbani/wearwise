@@ -53,6 +53,8 @@ After the evaluation configuration was frozen, the attribute model was evaluated
 | YOLO crops | 1,739 | 0.544 | 0.295 | +0.248 | 0.479 | 14/14 |
 | RF-DETR crops | 1,881 | 0.552 | 0.296 | +0.256 | 0.481 | 14/14 |
 
+RF-DETR produced 142 more evaluation crops than YOLO (1,881 compared with 1,739).
+
 The prevalence baseline is the macro-average of the per-attribute positive prevalence, which is the expected AP of a random ranking. AP lift is the difference between macro-AP and this baseline. All three crop sets achieve macro-AP substantially above the prevalence baseline.
 
 The following table gives per-attribute AP and AP lift for each crop set. AP lift is calculated as the attribute's AP minus its corresponding prevalence baseline. The YOLO and RF-DETR columns use predicted-class applicability.
