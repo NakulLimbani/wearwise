@@ -1,0 +1,19 @@
+{
+  "source": "gs://wearwise-full-2026-nakul/full_fashionpedia-v2_e8_seed0/run_record.json",
+  "status": "done",
+  "dataset_version": "fashionpedia-v2",
+  "model": "RF-DETR-Seg Small",
+  "seed": 0,
+  "epochs": 8,
+  "runtime_seconds": 18669.529091512,
+  "checkpoint_sha256": "1ae64e3264794af6c2f7d5014fa528e95bc0c85bd5dbb9444f6f3b00e5309e3b",
+  "finished_utc": "2026-12-06T01:31:44+00:00",
+  "dev": {
+    "images": 399,
+    "n_gt_instances": 825,
+    "segm_AP": 0.7357299580426779,
+    "segm_AP50": 0.8384039559628904,
+    "bbox_AP": 0.7715677844276405,
+    "missed_garment_rate": 0.1696969696969697
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "score_threshold": 0.5,
+  "pad_fraction": 0.5,
+  "photos": 180,
+  "photos_with_false_blur": 13,
+  "share_of_photos": 0.07222222222222222,
+  "mean_blurred_area_share": 0.0148,
+  "source": "docs/PHASE_LEDGER.md"
+}

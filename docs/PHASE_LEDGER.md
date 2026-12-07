@@ -123,3 +123,19 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 - Face blur FINAL: YuNet threshold 0.5, pad 0.5. Adjudicated reference: image leak 1/46 (Wilson 95% CI 0.4-11%), coverage 0.986, recall 0.886, false-blur images 0.267. Strict reference: leak 5/47 (4.6-23%), coverage 0.908, recall 0.828. Garment-only: 13/180 photos (7.2%), mean blurred area 1.48%. 5% target met on the adjudicated reference only.
 - Completion baseline (mirror symmetry, per-contributor galleries): 97/177 worn masks changed; R@1 0.915 -> 0.927 (diff +0.011, 95% CI -0.023 to +0.044); mAP 0.923 -> 0.921 (-0.002, CI -0.013 to +0.007). No detectable effect; raw R@1 is near ceiling (0.915).
 - Contributors verbally agreed to completion-example figures (garment crops only).
+
+## FREEZE MANIFEST (v1.0-freeze)
+- RF-DETR-Seg Small checkpoint_best_total.pth sha256: 1F8A8C1A1B0B7325E0943B4D28F5247F2647DF3C0BFC62F07A9CFE60A185CF0A ; operating point score >= 0.3, mask-dedupe IoU 0.9
+- YOLO26n multi-part best.pt sha256: 9aa93574106fc494d62d9c69a8ff64bd7b3a2dddd7a2267a53b0e7ad33642e06 (final_eval results sha256 630d1c3e3742b02acc460cf5ac51106c0a2cb7e924b34387d23562aec567d156)
+- DINOv2-small (facebook/dinov2-small) HF snapshot: ed25f3a31f01632728cabb09d1542f84ab7b0056 ; retrieval: frozen, masked-neutral-fill crops
+- YuNet face_detection_yunet_2026may.onnx sha256: EBAFCE4E3C118D6554634BE5C27AB333B4C047A9A8C3FAF1D7CF93101C22F0F0 ; threshold 0.5, pad 0.5
+- MediaPipe BlazeFace short range sha256: b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f (not shipped; YuNet alone)
+- Attribute model: see members/malhar/configs/attribute_deploy_v1.json (sha256 and T = 1.31)
+- Manifest fashionpedia-v1 sha256: b739878e2a814737970b79a96db6d8efff67ef6fdf689e5f94e7d888b2191ad3
+
+## Attributes final_eval (2026-12-02, Malhar, one run, T=1.31, --confirm-final)
+- Model attribute_model_v1.zip, 17,088,825 bytes, sha256 522cb0d2b82270b3629919d32e5be39aa6e7def9c7fa0f42ab41ac35a4c265b3 (matches attribute_deploy_v1.json per Malhar).
+- Macro-AP / baseline / macro-F1: GT 0.552/0.298/0.471 (n 2031); YOLO crops, predicted class 0.544/0.295/0.479 (n 1739); RF-DETR crops, predicted class 0.552/0.296/0.481 (n 1881). 14/14 pooled attributes reportable; 37-38/64 class-attribute cells reportable. ECE 0.020-0.029.
+
+## Completion study, pooled gallery (2026-12-02)
+- Mirror-symmetry completer, 177 worn queries vs 177 flat/hanger gallery items (all contributors): R@1 0.644 -> 0.650 (+0.006, 95% contributor CI -0.034 to +0.039); mAP 0.659 -> 0.659 (+0.000, CI -0.013 to +0.013). 97 of 177 masks changed. No detectable effect; not used for matching. Mirrored-edge artifacts seen in the 12 examples.
