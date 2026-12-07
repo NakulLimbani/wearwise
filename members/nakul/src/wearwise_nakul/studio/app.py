@@ -60,6 +60,8 @@ def display_cutout(members: list[str], by_id: dict) -> str:
 
 
 class StudioApp:
+    store_class = Store
+
     def __init__(self, batch_dir, *, db_path=None, numbers_path=None, outfit_engine=None) -> None:
         self.batch = Path(batch_dir).resolve()
         items_file = self.batch / "items.json"
@@ -73,7 +75,7 @@ class StudioApp:
         self.classes = list(load_garment_taxonomy().keys())
         self.numbers_path = Path(numbers_path) if numbers_path else None
         self.outfit_engine = outfit_engine
-        self.store = Store(db_path or self.batch / "studio.db", self.classes,
+        self.store = self.store_class(db_path or self.batch / "studio.db", self.classes,
                            {i["item_id"]: i for i in self.items_list})
 
     def _items_view(self) -> list[dict]:

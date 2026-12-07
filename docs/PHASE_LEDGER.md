@@ -150,3 +150,8 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 - Final prediction file SHA-256: `1ea5fab7b37f1cacba84f3ae3145259be52f832564f174db28d9bb6939ddf750`.
 - Final score file SHA-256: `9856a37e172404b1f0c8f5888b7ccd236562043bef66308fc1e62f430da0f443`.
 - Limitations: one seed per recipe; v1 and v2 are not identical experimental recipes; the near-duplicate filter excluded 353 images but does not remove same-photoshoot images. This run is exploratory and post-freeze, not a replacement for the frozen v1 result.
+## Full-data RF-DETR v2 (2026-12-06)
+- Trained on fashionpedia-v2 (44,439 train images; manifest sha256 563fc6ea54d55987e2dac7973fddde414257e3fe802f0d6a5bb1245d7ef2e2bf), 8 epochs, 1x L4, bf16, batch 8x2, 18,669.5 s (38.9 min/epoch), peak 7.7 GB. Checkpoint sha256 1ae64e3264794af6c2f7d5014fa528e95bc0c85bd5dbb9444f6f3b00e5309e3b. Credit used so far about $5.46.
+- Dev (selection split, our scorer): mask AP 0.7357 / AP50 0.838 / AP75 0.793; box 0.772; class-agnostic 0.775; missed 0.170. v1 dev: 0.633 / 0.739 / 0.684 / 0.664 / 0.705 / 0.241.
+- Deviations from pre-registration: bf16 vs 16-bit AMP; micro-batch 8x2 vs 4x4; augmentation backend (v1 log: Albumentations, v2 log: torchvision default); 8 vs 20 epochs; L4 vs T4.
+- Known limitation: dev/calibration come from the same train2020 pool as the v2 training images (hash filter removed 353 near-duplicates, not same-shoot images); final_eval is the cleaner test.

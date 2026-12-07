@@ -1,0 +1,23 @@
+{
+ "gt": "artifacts/exports/canonical/fashionpedia-v2/final_eval.coco.json",
+ "n_images": 1158,
+ "n_gt": 2031,
+ "iou_threshold": 0.5,
+ "dedupe_iou": 0.9,
+ "rows": [
+  {
+   "threshold": 0.4,
+   "tp": 1750,
+   "fp": 290,
+   "fn": 281,
+   "precision": 0.8578431372549019,
+   "recall": 0.8616445100935499,
+   "f1": 0.8597396217145665,
+   "class_agnostic_recall": 0.9379615952732644,
+   "proposals_per_image": 1.761658031088083,
+   "fp_duplicate": 10,
+   "fp_wrong_class": 181,
+   "fp_spurious": 99
+  }
+ ]
+}

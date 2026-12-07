@@ -147,6 +147,18 @@ Status done; 8 epochs; 399 images and 825 garments; recorded runtime 18669.5 sec
 |---:|---:|---:|---:|
 | 0.7357 | 0.8384 | 0.7716 | 0.1697 |
 
+## Fashionpedia v2 canonical split evaluation
+
+The operating threshold is selected on calibration only; final_eval is reported at that locked threshold.
+
+| split | images | garments | mask AP | AP50 | AP75 | box AP | class-agnostic mask AP |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| dev | 399 | 825 | 0.7357 | 0.8384 | 0.7931 | 0.7716 | 0.7749 |
+| calibration | 394 | 826 | 0.7224 | 0.8471 | 0.7855 | 0.7517 | 0.7657 |
+| final_eval | 1158 | 2031 | 0.6977 | 0.8079 | 0.7645 | 0.7265 | 0.8216 |
+Calibration max-F1 operating point: threshold 0.4000, precision 0.8045, recall 0.7869, F1 0.7956.
+Final-eval operating point at that calibration-selected threshold: precision 0.8578, recall 0.8616, F1 0.8597, TP 1750, FP 290, FN 281.
+
 ## YuNet leak intervals (score threshold 0.5, padding 0.5)
 
 Wilson 95% interval; leak is counted over images containing reference faces.
