@@ -1,4 +1,8 @@
 <!-- owner: Nakul | budget: 0.75 pages | hint: contributors, capture protocol, seeds, consent, blur not anonymity -->
 ## Limitations and ethics (Nakul)
 
-TODO: write this section in your own words. Take numbers from docs/reports/numbers.md.
+The personal retrieval study contains 354 photos, 90 garments, and 10 contributors. It uses worn, flat, and hanger views under the shared capture protocol. The dataset register records written research consent and keeps it separate from future product uploads. This is still a small volunteer set, not a representative sample of people, wardrobes, or capture conditions. The report uses aggregate results rather than reproducing personal photos.
+
+The controlled retrieval study used five folds and three seeds, but the segmentation training runs are mostly single-seed comparisons. The full v2 run is also one seed. The preparation report records 353 near-duplicates removed. Its 20 listed examples have hash Hamming distance 0 but are not byte-identical, so the duplicates are not just repeated files. The training counts also changed by class; for example, tops went from 1,709 to 21,908. The full eight-class comparison is in the generated numbers table. The v2 results currently in this report are development-only; without v2 calibration and final-evaluation evidence, I cannot say whether it should replace v1.
+
+The face audit is limited by the reference itself. The adjudicated reference and the stricter reference produce different leak rates, and some true faces can remain visible. A blurred face may still be identifiable from clothing, surroundings, or other cues, so the output should not be described as anonymous. The model-weight licences for RF-DETR, DINOv2, and YuNet also need verification before redistribution or product use.

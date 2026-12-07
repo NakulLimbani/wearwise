@@ -132,3 +132,10 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 - MediaPipe BlazeFace short range sha256: b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f (not shipped; YuNet alone)
 - Attribute model: see members/malhar/configs/attribute_deploy_v1.json (sha256 and T = 1.31)
 - Manifest fashionpedia-v1 sha256: b739878e2a814737970b79a96db6d8efff67ef6fdf689e5f94e7d888b2191ad3
+
+## Attributes final_eval (2026-12-02, Malhar, one run, T=1.31, --confirm-final)
+- Model attribute_model_v1.zip, 17,088,825 bytes, sha256 522cb0d2b82270b3629919d32e5be39aa6e7def9c7fa0f42ab41ac35a4c265b3 (matches attribute_deploy_v1.json per Malhar).
+- Macro-AP / baseline / macro-F1: GT 0.552/0.298/0.471 (n 2031); YOLO crops, predicted class 0.544/0.295/0.479 (n 1739); RF-DETR crops, predicted class 0.552/0.296/0.481 (n 1881). 14/14 pooled attributes reportable; 37-38/64 class-attribute cells reportable. ECE 0.020-0.029.
+
+## Completion study, pooled gallery (2026-12-02)
+- Mirror-symmetry completer, 177 worn queries vs 177 flat/hanger gallery items (all contributors): R@1 0.644 -> 0.650 (+0.006, 95% contributor CI -0.034 to +0.039); mAP 0.659 -> 0.659 (+0.000, CI -0.013 to +0.013). 97 of 177 masks changed. No detectable effect; not used for matching. Mirrored-edge artifacts seen in the 12 examples.

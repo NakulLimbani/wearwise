@@ -66,3 +66,11 @@ def test_pooled_scope_searches_all_contributors_at_once(tmp_path):
                 rows.append(Instance(f"{c}-{g}-{t}", name, c, f"{c}-{g}", t, name, mname, None))
     r = evaluate_completion(rows, tmp_path, FakeEncoder(), identity_completer, n_resamples=50, scope="pooled")
     assert r["scope"] == "pooled" and r["n_queries"] == 4 and r["diff"]["recall@1"]["estimate"] == 0.0
+
+def test_completer_can_be_loaded_from_a_file(tmp_path):
+    from wearwise_nakul.cli import _resolve_completer
+
+    f = tmp_path / "my_completer.py"
+    f.write_text("def run(rgb, mask):\n    return rgb, mask, {'applied': False}\n")
+    fn = _resolve_completer(f"{f}:run", {})
+    assert fn(np.zeros((2, 2, 3), np.uint8), np.zeros((2, 2), bool))[2] == {"applied": False}
