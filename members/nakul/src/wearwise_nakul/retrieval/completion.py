@@ -44,7 +44,16 @@ def mirror_completer(rgb, mask, *, min_symmetry: float = 0.75, max_gain: float =
     return out, (mask | add), {"applied": True, "symmetry": sym, "gain": gain}
 
 
-COMPLETERS: dict[str, Completer] = {"identity": identity_completer, "mirror": mirror_completer}
+def mirror_wide_completer(rgb, mask):
+    """Use the mirror proposal settings from the SD completion study."""
+    return mirror_completer(rgb, mask, min_symmetry=0.6, max_gain=1.0)
+
+
+COMPLETERS: dict[str, Completer] = {
+    "identity": identity_completer,
+    "mirror": mirror_completer,
+    "mirror_wide": mirror_wide_completer,
+}
 
 
 def evaluate_completion(rows: list[Instance], root, encoder, completer: Completer, *,

@@ -74,3 +74,27 @@ def test_completer_can_be_loaded_from_a_file(tmp_path):
     f.write_text("def run(rgb, mask):\n    return rgb, mask, {'applied': False}\n")
     fn = _resolve_completer(f"{f}:run", {})
     assert fn(np.zeros((2, 2, 3), np.uint8), np.zeros((2, 2), bool))[2] == {"applied": False}
+
+def test_mirror_wide_is_registered():
+    from wearwise_nakul.retrieval.completion import COMPLETERS
+
+    out = COMPLETERS["mirror_wide"](np.zeros((8, 8, 3), np.uint8), np.zeros((8, 8), bool))
+    assert out[2]["applied"] is False
+
+
+def test_mirror_wide_matches_sd_proposal():
+    import numpy as np
+
+    from wearwise_nakul.retrieval.completion import COMPLETERS, mirror_completer
+
+    rgb = np.arange(45, dtype=np.uint8).reshape(3, 5, 3)
+    mask = np.ones((3, 5), dtype=bool)
+    mask[0, :2] = False
+
+    expected = mirror_completer(rgb, mask, min_symmetry=0.6, max_gain=1.0)
+    actual = COMPLETERS["mirror_wide"](rgb, mask)
+
+    assert expected[2]["applied"]
+    np.testing.assert_array_equal(actual[0], expected[0])
+    np.testing.assert_array_equal(actual[1], expected[1])
+    assert actual[2] == expected[2]
