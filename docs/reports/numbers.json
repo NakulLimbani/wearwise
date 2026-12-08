@@ -934,6 +934,120 @@
    }
   }
  },
+ "confusion_v2": {
+  "calibration": {
+   "tops": {
+    "tops": 177,
+    "none": 29,
+    "outerwear": 5,
+    "dresses": 3,
+    "knitwear": 2
+   },
+   "knitwear": {
+    "tops": 18,
+    "knitwear": 37,
+    "outerwear": 6,
+    "none": 10,
+    "dresses": 1
+   },
+   "outerwear": {
+    "outerwear": 104,
+    "none": 23,
+    "knitwear": 1,
+    "tops": 3,
+    "skirts": 2,
+    "dresses": 2
+   },
+   "trousers": {
+    "trousers": 106,
+    "none": 7,
+    "skirts": 1
+   },
+   "shorts": {
+    "shorts": 45,
+    "none": 7,
+    "skirts": 6,
+    "jumpsuits": 1,
+    "dresses": 1
+   },
+   "skirts": {
+    "dresses": 7,
+    "skirts": 57,
+    "none": 7,
+    "shorts": 3
+   },
+   "dresses": {
+    "dresses": 101,
+    "skirts": 8,
+    "none": 8,
+    "tops": 6
+   },
+   "jumpsuits": {
+    "jumpsuits": 17,
+    "dresses": 5,
+    "shorts": 2,
+    "trousers": 7,
+    "tops": 1
+   }
+  },
+  "final_eval": {
+   "tops": {
+    "tops": 479,
+    "outerwear": 17,
+    "none": 70,
+    "dresses": 5,
+    "knitwear": 3,
+    "jumpsuits": 1
+   },
+   "knitwear": {
+    "knitwear": 17,
+    "none": 4,
+    "outerwear": 3,
+    "tops": 9
+   },
+   "outerwear": {
+    "outerwear": 276,
+    "trousers": 1,
+    "tops": 16,
+    "none": 15,
+    "dresses": 6
+   },
+   "trousers": {
+    "trousers": 293,
+    "skirts": 4,
+    "none": 14,
+    "jumpsuits": 3
+   },
+   "shorts": {
+    "shorts": 85,
+    "trousers": 4,
+    "none": 9,
+    "skirts": 7
+   },
+   "skirts": {
+    "skirts": 126,
+    "dresses": 19,
+    "none": 6,
+    "trousers": 4,
+    "shorts": 6
+   },
+   "dresses": {
+    "dresses": 457,
+    "tops": 9,
+    "outerwear": 8,
+    "skirts": 24,
+    "none": 7,
+    "jumpsuits": 3
+   },
+   "jumpsuits": {
+    "dresses": 9,
+    "none": 1,
+    "jumpsuits": 5,
+    "trousers": 5,
+    "shorts": 1
+   }
+  }
+ },
  "confusion": {
   "calibration": {
    "tops": {
