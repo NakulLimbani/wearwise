@@ -105,12 +105,23 @@ def plan_days(days, *, pool, source="generate", saved_looks=(), uses=None, look_
         if not strict:
             relaxed = True
         eligible = strict or cands
-        ranked = sorted(
-            eligible,
-            key=lambda c: _score(c[1], o, uses, counts, repeat_garment_days, rng),
-            reverse=True,
-        )
-        best = rng.choice(ranked[:min(5, len(ranked))])
+
+        if source == "saved":
+            best = max(
+                eligible,
+                key=lambda c: _score(
+                    c[1], o, uses, counts, repeat_garment_days, rng
+                ),
+            )
+        else:
+            ranked = sorted(
+                eligible,
+                key=lambda c: _score(
+                    c[1], o, uses, counts, repeat_garment_days, rng
+                ),
+                reverse=True,
+            )
+            best = rng.choice(ranked[:min(5, len(ranked))])
         lid, ids = best
         for g in ids:
             uses.setdefault(g, []).append(o)
