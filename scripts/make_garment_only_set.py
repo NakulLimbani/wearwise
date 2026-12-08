@@ -38,7 +38,7 @@ def main(argv=None) -> int:
             skipped += 1
             continue
         x1, y1, x2, y2 = box
-        pw, ph = int(round((x2 - x1) * 0.05)), int(round((y2 - y1) * 0.05))
+        pw, ph = round((x2 - x1) * 0.05), round((y2 - y1) * 0.05)
         x1, y1, x2, y2 = max(x1 - pw, 0), max(y1 - ph, 0), min(x2 + pw, img.shape[1]), min(y2 + ph, img.shape[0])
         crop, m = img[y1:y2, x1:x2].copy(), mask[y1:y2, x1:x2]
         crop[~m] = NEUTRAL
