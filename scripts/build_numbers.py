@@ -150,6 +150,10 @@ def collect(root) -> dict:
         "face_audit_assisted_reference": _faces(_read(root, f"{EXP}/yunet_scores.json")),
         "yunet_latency": _read(root, f"{EXP}/yunet_latency.json"),
         "label_ceiling_calibration": _read(root, f"{EXP}/label_ceiling_calibration_summary.json"),
+        "confusion_v2": {
+            k: _read(root, f"{EXP}/rfdetr_v2_confusion_{k}.json")
+            for k in ("calibration", "final_eval")
+        },
         "confusion": {k: _read(root, f"{EXP}/rfdetr_confusion_{k}.json") for k in ("calibration", "final_eval")},
         "face_audit_blind_reference": _faces(_read(root, f"{EXP}/yunet_scores_blind.json"), (0.05, 0.3, 0.5, 0.8)),
         "face_audit_adjudicated_reference": _faces(_read(root, f"{EXP}/yunet_scores_adjudicated.json"), (0.05, 0.3, 0.5, 0.8, 0.9)),
@@ -218,9 +222,9 @@ def confusion_problems(data: dict) -> list[str]:
     return out
 
 
-def _confusion_md(split: str, table: dict) -> list[str]:
+def _confusion_md(split: str, table: dict, thr: float = 0.3) -> list[str]:
     cols = sorted({c for row in table.values() for c in row} | set(table))
-    lines = ["", f"## Class confusion at score >= 0.3 ({split}; descriptive only)", "",
+    lines = ["", f"## Class confusion at score >= {thr} ({split}; descriptive only)", "",
              "| GT class | n | " + " | ".join(cols) + " |", "|" + "---|" * (len(cols) + 2)]
     for k, row in table.items():
         lines.append(f"| {k} | {sum(row.values())} | " + " | ".join(str(row.get(c, 0)) for c in cols) + " |")
@@ -399,6 +403,9 @@ def to_markdown(d: dict) -> str:
     for split, table in (d.get("confusion") or {}).items():
         if table:
             L += _confusion_md(split, table)
+    for split, table in (d.get("confusion_v2") or {}).items():
+        if table:
+            L += _confusion_md(f"{split}, v2 model", table, 0.4)
     for p in confusion_problems(d):
         L += ["", f"**PROBLEM: {p}**"]
     

@@ -171,3 +171,9 @@ def test_assemble_report_notebook(tmp_path):
         (d / f"{sid}.md").write_text(f"## {sid}\n\nBody text.\n", encoding="utf-8")
     nb = mod.build_notebook(d, title="T", numbers_md="| a |\n")
     assert nb["nbformat"] == 4 and sum(1 for c in nb["cells"] if c["cell_type"] == "markdown") >= len(rs.SECTIONS) + 2
+
+def test_v2_confusion_is_rendered(tmp_path):
+    mod = _load("build_numbers")
+    _write(tmp_path, "docs/experiments/nakul/rfdetr_v2_confusion_calibration.json", {"tops": {"tops": 3, "none": 1}})
+    md = mod.to_markdown(mod.collect(tmp_path))
+    assert "calibration, v2 model" in md and "score >= 0.4" in md
