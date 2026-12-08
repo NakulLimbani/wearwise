@@ -59,6 +59,87 @@
     "jumpsuits": 21,
     "knitwear": 33
    }
+  },
+  "rfdetr_v2_dev": {
+   "gt": null,
+   "n_images": 399,
+   "n_garments": 825,
+   "mask_AP": 0.7357299580426779,
+   "mask_AP50": 0.8384039559628904,
+   "mask_AP75": 0.7931027648649338,
+   "box_AP": 0.7715677844276405,
+   "class_agnostic_mask_AP": 0.7748526073588047,
+   "per_class_AP": {
+    "tops": 0.6539480817488539,
+    "knitwear": 0.6719523959457564,
+    "outerwear": 0.7174963233226568,
+    "trousers": 0.8298407224180067,
+    "shorts": 0.7893485683738393,
+    "skirts": 0.7690417374579045,
+    "dresses": 0.7448754774624375,
+    "jumpsuits": 0.7093363576119688
+   },
+   "garments_per_class": null
+  },
+  "rfdetr_v2_calibration": {
+   "gt": "artifacts/exports/canonical/fashionpedia-v2/calibration.coco.json",
+   "n_images": 394,
+   "n_garments": 826,
+   "mask_AP": 0.7224127831273363,
+   "mask_AP50": 0.8470518103325388,
+   "mask_AP75": 0.7854899610705577,
+   "box_AP": 0.7516940303418116,
+   "class_agnostic_mask_AP": 0.765717505417213,
+   "per_class_AP": {
+    "tops": 0.637932271796801,
+    "knitwear": 0.6669428344789657,
+    "outerwear": 0.6667021577874228,
+    "trousers": 0.8066579163346903,
+    "shorts": 0.7508204924885162,
+    "skirts": 0.7501033068769988,
+    "dresses": 0.7808017421484377,
+    "jumpsuits": 0.7193415431068582
+   },
+   "garments_per_class": {
+    "skirts": 74,
+    "outerwear": 135,
+    "tops": 216,
+    "trousers": 114,
+    "dresses": 123,
+    "shorts": 60,
+    "knitwear": 72,
+    "jumpsuits": 32
+   }
+  },
+  "rfdetr_v2_final_eval": {
+   "gt": "artifacts/exports/canonical/fashionpedia-v2/final_eval.coco.json",
+   "n_images": 1158,
+   "n_garments": 2031,
+   "mask_AP": 0.6976626214236403,
+   "mask_AP50": 0.8079466536112891,
+   "mask_AP75": 0.7645211282478009,
+   "box_AP": 0.7264745084570792,
+   "class_agnostic_mask_AP": 0.8216345514676056,
+   "per_class_AP": {
+    "tops": 0.7272519067760895,
+    "knitwear": 0.5778009482751869,
+    "outerwear": 0.746391018900715,
+    "trousers": 0.8591308665256889,
+    "shorts": 0.7512617470766636,
+    "skirts": 0.7652943505233006,
+    "dresses": 0.8806658540229483,
+    "jumpsuits": 0.2735042792885297
+   },
+   "garments_per_class": {
+    "outerwear": 314,
+    "tops": 575,
+    "dresses": 508,
+    "trousers": 314,
+    "shorts": 105,
+    "skirts": 161,
+    "jumpsuits": 21,
+    "knitwear": 33
+   }
   }
  },
  "operating_point_thr0.3": {

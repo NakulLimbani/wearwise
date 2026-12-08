@@ -213,7 +213,7 @@ class StudioApp:
         day_set = set(days)
         uses: dict = {}
         look_uses: dict = {}
-        history = [(w["day"], w["look_id"]) for w in worn] + [(d, p["look_id"]) for d, p in plan.items() if d not in day_set]
+        history = [(w["day"], w["look_id"]) for w in worn] + [(d, p["look_id"]) for d, p in plan.items()if d not in day_set or mode == "replace"]
         for day, lid in history:
             gids = groups_of(look_map[lid]) if lid in look_map else None
             if gids:
@@ -274,50 +274,96 @@ class StudioApp:
         return to_ics(st["plan"], looks)
 
     # evidence and outfit-engine plug-in -------------------------------------------------------------
+
     def evidence(self) -> list[dict]:
         if not self.numbers_path or not self.numbers_path.is_file():
             return []
+
         d = json.loads(self.numbers_path.read_text(encoding="utf-8"))
         out: list[dict] = []
+
+        # RF-DETR-Seg v2: Fashionpedia v2 final evaluation
         try:
-            s = _dig(d, "segmentation", "rfdetr_final_eval")
+            s = _dig(d, "fashionpedia_v2_segmentation", "final_eval")
             if s:
-                out.append({"title": "Garment segmentation, official validation (one-time final evaluation)",
-                            "value": f"mask AP {s['mask_AP']:.3f} | AP50 {s['mask_AP50']:.3f}",
-                            "note": f"{s['n_images']} images, {s['n_garments']} garments; RF-DETR-Seg Small"})
+                out.append({
+                    "title": "Garment segmentation, RF-DETR-Seg v2 (Fashionpedia v2 final evaluation)",
+                    "value": f"mask AP {s['mask_AP']:.3f} | AP50 {s['mask_AP50']:.3f}",
+                    "note": f"{s['n_images']} images, {s['n_garments']} garments; RF-DETR-Seg v2",
+                })
         except (KeyError, TypeError, ValueError):
             pass
+
+        # YOLO26n-seg: Fashionpedia v2 final evaluation
         try:
-            r = _dig(d, "operating_point_thr0.3", "final_eval_dedupe")
-            if r:
-                out.append({"title": "Garment proposals at the deployed threshold (0.3)",
-                            "value": f"precision {r['precision']:.3f} | recall {r['recall']:.3f} | F1 {r['f1']:.3f}",
-                            "note": "threshold fixed on a separate split before the final evaluation"})
+            s = _dig(
+                d,
+                "malhar_scores_found",
+                "docs/experiments/malhar/yolo26n_seg_640_fulldata_multipart_e20_s0/scores_final_eval.json",
+            )
+            if s:
+                out.append({
+                    "title": "Garment segmentation, YOLO26n-seg (Fashionpedia v2 final evaluation)",
+                    "value": f"mask AP {s['mask_AP']:.3f} | AP50 {s['mask_AP50']:.3f}",
+                    "note": f"{s['n_images']} images, {s['n_garments']} garments; YOLO26n-seg",
+                })
         except (KeyError, TypeError, ValueError):
             pass
+
+        # Fashionpedia v2: final evaluation at calibration-selected threshold
+        try:
+            r = _dig(
+                d,
+                "fashionpedia_v2_operating_points",
+                "final_eval_at_calibration_threshold",
+            )
+            if r:
+                out.append({
+                    "title": f"Garment proposals at the deployed threshold ({r['threshold']:.1f})",
+                    "value": f"precision {r['precision']:.3f} | recall {r['recall']:.3f} | F1 {r['f1']:.3f}",
+                    "note": "threshold selected on calibration data; metrics reported on final evaluation",
+                })
+        except (KeyError, TypeError, ValueError):
+            pass
+
+        # Same-garment retrieval
         try:
             c = _dig(d, "retrieval_controlled", "neutral_peruser")
             if c:
-                out.append({"title": "Same-garment search, frozen DINOv2 on background-removed crops",
-                            "value": f"recall@1 {c['methods']['frozen']['recall@1']:.3f} (adapter "
-                                     f"{c['methods']['learned']['recall@1']:.3f})",
-                            "note": f"{c['n_queries']} queries, per-user galleries, contributor-held-out adapter; "
-                                    "controls are reported alongside"})
+                out.append({
+                    "title": "Same-garment search, frozen DINOv2 on background-removed crops",
+                    "value": f"recall@1 {c['methods']['frozen']['recall@1']:.3f} (adapter "
+                             f"{c['methods']['learned']['recall@1']:.3f})",
+                    "note": f"{c['n_queries']} queries, per-user galleries, contributor-held-out adapter; "
+                            "controls are reported alongside",
+                })
         except (KeyError, TypeError, ValueError):
             pass
+
+        # Face-blurring audit
         try:
-            f = _dig(d, "face_audit_adjudicated_reference") or _dig(d, "face_audit_assisted_reference")
-            row = next((x for x in f["rows"] if abs(x["threshold"] - 0.5) < 1e-9), None) if f else None
+            f = _dig(d, "face_audit_adjudicated_reference") or _dig(
+                d, "face_audit_assisted_reference"
+            )
+            row = next(
+                (x for x in f["rows"] if abs(x["threshold"] - 0.5) < 1e-9),
+                None,
+            ) if f else None
+
             if row:
-                out.append({"title": "Face blurring (detector threshold 0.5)",
-                            "value": f"{row['recall']:.3f} of faces found | {row['image_leak_rate']:.3f} of photos "
-                                     f"leak a face | {row['false_redaction_image_rate']:.3f} get a false blur",
-                            "note": f"{f['n_faces']} faces in {f['n_images']} public images; reference boxes were "
-                                    "adjudicated by two raters (uncertain boxes excluded)"})
+                out.append({
+                    "title": "Face blurring (detector threshold 0.5)",
+                    "value": f"{row['recall']:.3f} of faces found | "
+                             f"{row['image_leak_rate']:.3f} of photos leak a face | "
+                             f"{row['false_redaction_image_rate']:.3f} get a false blur",
+                    "note": f"{f['n_faces']} faces in {f['n_images']} public images; "
+                            "reference boxes were adjudicated by two raters "
+                            "(uncertain boxes excluded)",
+                })
         except (KeyError, TypeError, ValueError, StopIteration):
             pass
-        return out
 
+        return out
     def _wear_stats(self) -> dict:
         """group_id -> last_worn_days (None = never) and times_worn, from the worn log."""
         by_id = {i["item_id"]: i for i in self._items_view()}
