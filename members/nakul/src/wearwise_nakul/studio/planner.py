@@ -104,7 +104,24 @@ def plan_days(days, *, pool, source="generate", saved_looks=(), uses=None, look_
         strict = [c for c in cands if _gap(look_uses, tuple(sorted(c[1])), o) > repeat_look_days]
         if not strict:
             relaxed = True
-        best = max(strict or cands, key=lambda c: _score(c[1], o, uses, counts, repeat_garment_days, rng))
+        eligible = strict or cands
+
+        if source == "saved":
+            best = max(
+                eligible,
+                key=lambda c: _score(
+                    c[1], o, uses, counts, repeat_garment_days, rng
+                ),
+            )
+        else:
+            ranked = sorted(
+                eligible,
+                key=lambda c: _score(
+                    c[1], o, uses, counts, repeat_garment_days, rng
+                ),
+                reverse=True,
+            )
+            best = rng.choice(ranked[:min(5, len(ranked))])
         lid, ids = best
         for g in ids:
             uses.setdefault(g, []).append(o)
