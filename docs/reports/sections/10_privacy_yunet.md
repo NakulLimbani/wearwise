@@ -12,3 +12,6 @@ I report YuNet at score threshold 0.5 and padding 0.5 against three references. 
 The 5% leak target is met on the adjudicated reference, but not on the blind or strict reference. The result depends on how uncertain boxes are handled, so I would not describe this as a general guarantee that faces are covered.
 
 On 180 flat and hanger photos with no person assumed, the final settings falsely blurred 13 photos (7.2%); the mean blurred-area share was 1.48%. A separate threshold sweep showed the expected trade-off: higher thresholds reduce false blurs but can leave more faces uncovered. The assisted reference, where YuNet helped create annotations, is not used as the independent result here. Blurring reduces exposure but does not guarantee anonymity.
+
+
+Studio requires consent before accepting an upload and refuses a file with a JPEG extension when its contents cannot be decoded as an image. Both refusal paths displayed a message. During processing the original is staged temporarily on local disk. Face redaction precedes creation of overlays and garment cutouts. After processing, both demo batches had empty upload inboxes and zero residual `.bin` files. Cleanup uses ordinary file deletion and provides no secure-erasure guarantee.

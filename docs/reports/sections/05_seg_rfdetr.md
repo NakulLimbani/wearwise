@@ -1,7 +1,7 @@
 <!-- owner: Nakul | budget: 1.5 pages | hint: training, selection on dev, calibration, final_eval, operating point, per-class counts -->
 ## Segmentation with RF-DETR-Seg
 
-RF-DETR-Seg Small was trained for 20 epochs with seed 0, batch size 4, gradient accumulation 4, and learning rate 1e-4. The development split was used for checkpoint selection. The selected checkpoint was `checkpoint_best_total.pth` from the `full_fashionpedia-v1_e20_seed0` run.
+The frozen v1 RF-DETR-Seg Small model was trained for 20 epochs with seed 0, batch size 4, gradient accumulation 4, and learning rate 1e-4. The development split was used for checkpoint selection. The selected checkpoint was `checkpoint_best_total.pth` from the `full_fashionpedia-v1_e20_seed0` run.
 
 On the 394-image calibration set, the checkpoint reached mask AP 0.6104, AP50 0.7272, AP75 0.6643, box AP 0.6391, and class-agnostic mask AP 0.7121. Per-class mask AP was 0.758 for trousers, 0.698 for dresses, 0.696 for shorts, 0.655 for skirts, 0.543 for tops, 0.541 for outerwear, 0.517 for jumpsuits, and 0.476 for knitwear. These values use 826 calibration garments. The score file also identifies 617 predictions outside the configured eight-class taxonomy, which is one reason to keep cross-model comparisons cautious.
 
@@ -11,6 +11,21 @@ The frozen checkpoint and operating point were then applied once to final_eval. 
 
 At threshold 0.3 with deduplication, the final operating point had precision 0.7528, recall 0.8050, and F1 0.7780. It produced 1,635 true positives, 537 false positives, and 396 false negatives. The false positives split into 20 duplicate, 290 wrong-class, and 227 spurious proposals.
 
-Final per-class mask AP was 0.626 for tops (575 garments), 0.274 for knitwear (33), 0.661 for outerwear (314), 0.797 for trousers (314), 0.672 for shorts (105), 0.630 for skirts (161), 0.822 for dresses (508), and 0.119 for jumpsuits (21). The lower-knitwear and lower-jumpsuit results should be interpreted cautiously because those classes have small final-evaluation supports. The final-evaluation result is reported as the primary segmentation number; no tuning or repeat evaluation was performed on this split.
+### Full-data v2 and the deployment decision
 
-The shared final-evaluation comparison with YOLO is in Section 07. RF-DETR was higher in 7 of 8 per-class mask AP results; YOLO was higher for jumpsuits.
+The full-data run used 44,439 training images and seed 0. The registered recipe called for 20 epochs, 16-bit AMP, Albumentations, and a T4. The v2 run used eight epochs, bf16, torchvision augmentation, and an L4. Eight images per micro-batch with two accumulation steps preserved the effective batch size of 16. The dev-selected checkpoint reached mask AP 0.7357.
+
+Calibration mask AP reached 0.7224 and cleared the registered adoption gate of 0.63. At mask-deduplication IoU 0.9, calibration F1 peaked at 0.7956 at a score threshold of 0.4. We locked that operating point for official validation and adopted v2 for Studio. The original run directory contained one timestamped final-evaluation record, `eval_final_eval_20261207T060551Z.json`. Across 1,158 images, mask AP reached 0.6977. At the locked threshold, precision was 0.8578, recall 0.8616, and F1 0.8597 (1,750 true positives, 290 false positives, 281 false negatives).
+
+| Official validation class | GT garments | v1 mask AP | v2 mask AP |
+|---|---:|---:|---:|
+| Tops | 575 | 0.626 | 0.727 |
+| Knitwear | 33 | 0.274 | 0.578 |
+| Outerwear | 314 | 0.661 | 0.746 |
+| Trousers | 314 | 0.797 | 0.859 |
+| Shorts | 105 | 0.672 | 0.751 |
+| Skirts | 161 | 0.630 | 0.765 |
+| Dresses | 508 | 0.822 | 0.881 |
+| Jumpsuits | 21 | 0.119 | 0.274 |
+
+A post hoc analysis of the saved v2 predictions at score 0.4 and mask IoU ≥ 0.5 shows where class errors persisted. Nine of 33 knitwear garments matched tops. Of 21 jumpsuits, nine matched dresses and five matched jumpsuits. The small class counts limit the precision of both comparisons.
