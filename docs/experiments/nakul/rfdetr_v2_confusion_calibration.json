@@ -1,0 +1,55 @@
+{
+ "tops": {
+  "tops": 177,
+  "none": 29,
+  "outerwear": 5,
+  "dresses": 3,
+  "knitwear": 2
+ },
+ "knitwear": {
+  "tops": 18,
+  "knitwear": 37,
+  "outerwear": 6,
+  "none": 10,
+  "dresses": 1
+ },
+ "outerwear": {
+  "outerwear": 104,
+  "none": 23,
+  "knitwear": 1,
+  "tops": 3,
+  "skirts": 2,
+  "dresses": 2
+ },
+ "trousers": {
+  "trousers": 106,
+  "none": 7,
+  "skirts": 1
+ },
+ "shorts": {
+  "shorts": 45,
+  "none": 7,
+  "skirts": 6,
+  "jumpsuits": 1,
+  "dresses": 1
+ },
+ "skirts": {
+  "dresses": 7,
+  "skirts": 57,
+  "none": 7,
+  "shorts": 3
+ },
+ "dresses": {
+  "dresses": 101,
+  "skirts": 8,
+  "none": 8,
+  "tops": 6
+ },
+ "jumpsuits": {
+  "jumpsuits": 17,
+  "dresses": 5,
+  "shorts": 2,
+  "trousers": 7,
+  "tops": 1
+ }
+}

@@ -283,3 +283,29 @@ Threshold 0.5; padding 0.5; 13 of 180 photos; share 0.0722; mean blurred-area sh
 | skirts | 161 | 17 | 1 | 0 | 7 | 1 | 9 | 120 | 0 | 6 |
 | dresses | 508 | 424 | 15 | 1 | 8 | 11 | 2 | 28 | 18 | 1 |
 | jumpsuits | 21 | 5 | 8 | 0 | 0 | 1 | 1 | 0 | 2 | 4 |
+
+## Class confusion at score >= 0.4 (calibration, v2 model; descriptive only)
+
+| GT class | n | dresses | jumpsuits | knitwear | none | outerwear | shorts | skirts | tops | trousers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tops | 216 | 3 | 0 | 2 | 29 | 5 | 0 | 0 | 177 | 0 |
+| knitwear | 72 | 1 | 0 | 37 | 10 | 6 | 0 | 0 | 18 | 0 |
+| outerwear | 135 | 2 | 0 | 1 | 23 | 104 | 0 | 2 | 3 | 0 |
+| trousers | 114 | 0 | 0 | 0 | 7 | 0 | 0 | 1 | 0 | 106 |
+| shorts | 60 | 1 | 1 | 0 | 7 | 0 | 45 | 6 | 0 | 0 |
+| skirts | 74 | 7 | 0 | 0 | 7 | 0 | 3 | 57 | 0 | 0 |
+| dresses | 123 | 101 | 0 | 0 | 8 | 0 | 0 | 8 | 6 | 0 |
+| jumpsuits | 32 | 5 | 17 | 0 | 0 | 0 | 2 | 0 | 1 | 7 |
+
+## Class confusion at score >= 0.4 (final_eval, v2 model; descriptive only)
+
+| GT class | n | dresses | jumpsuits | knitwear | none | outerwear | shorts | skirts | tops | trousers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tops | 575 | 5 | 1 | 3 | 70 | 17 | 0 | 0 | 479 | 0 |
+| knitwear | 33 | 0 | 0 | 17 | 4 | 3 | 0 | 0 | 9 | 0 |
+| outerwear | 314 | 6 | 0 | 0 | 15 | 276 | 0 | 0 | 16 | 1 |
+| trousers | 314 | 0 | 3 | 0 | 14 | 0 | 0 | 4 | 0 | 293 |
+| shorts | 105 | 0 | 0 | 0 | 9 | 0 | 85 | 7 | 0 | 4 |
+| skirts | 161 | 19 | 0 | 0 | 6 | 0 | 6 | 126 | 0 | 4 |
+| dresses | 508 | 457 | 3 | 0 | 7 | 8 | 0 | 24 | 9 | 0 |
+| jumpsuits | 21 | 9 | 5 | 0 | 1 | 0 | 1 | 0 | 0 | 5 |

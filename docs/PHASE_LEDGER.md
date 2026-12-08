@@ -165,3 +165,10 @@ Malhar's calibration re-scores (SHA-256 hashes matched):
 - Malhar's exploratory post-freeze YOLO26n-seg run used the same training manifest. Mask AP was 0.6027 on DEV, 0.5840 on calibration, and 0.5803 on final_eval.
 - The pooled CPU mirror_wide control changed 149/177 queries. Recall@1 stayed at 0.6441 and mAP changed from 0.6589 to 0.6559. Both paired intervals included zero. Raw crops remain the retrieval default.
 - Release validation: Ruff passed, 146 tests passed, and the rebuilt report numbers matched the verified operating point.
+
+## 2026-12-08 — RF-DETR v2 final-evaluation record and confusion tables
+
+- The original RF-DETR v2 run directory contained one timestamped final-evaluation record, `eval_final_eval_20261207T060551Z.json` (2026-12-07 06:05:51 UTC).
+- Recovered 39,400 calibration predictions and 115,800 final-evaluation predictions from the training VM disk. Both laptop copies matched the source SHA-256 hashes.
+- Generated calibration and final-evaluation class confusion tables from the saved predictions at score threshold 0.4 and mask IoU >= 0.5. The final-evaluation analysis was post hoc and descriptive. No additional inference was run.
+- Both tables appear in the generated numbers registry. Ruff passed. Pytest reported 147 passed and 17 warnings.
