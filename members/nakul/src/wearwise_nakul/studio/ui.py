@@ -260,12 +260,25 @@ function viewPlayground(m) {
   const byGroup = Object.fromEntries(S.wardrobe.map((g) => [g.group_id, g]));
   for (const k of Object.keys(sel)) if (sel[k] && !byGroup[sel[k]]) delete sel[k];
   const need = problems();
-  const pickers = SLOTS.map(([slot, label]) => {
-    const opts = S.wardrobe.filter((g) => SLOT_OF[g.classes[0]] === slot);
+
+  const categories = S.classes.filter((category) =>
+    S.wardrobe.some((g) => g.classes[0] === category && SLOT_OF[category])
+  );
+
+  const pickers = categories.map((category) => {
+    const slot = SLOT_OF[category];
+    const opts = S.wardrobe.filter((g) => g.classes[0] === category);
+    const label = category.charAt(0).toUpperCase() + category.slice(1);
+
     return h("div", {class: "card"}, h("b", {}, label + " (" + opts.length + ")"),
-      h("div", {class: "row"}, opts.length ? opts.map((g) => h("img", {class: "thumb" + (sel[slot] === g.group_id ? " on" : "") + (g.partial ? " partial" : ""),
-        src: "/files/" + g.display, title: g.classes.join(" / "), onclick: () => pickSlot(slot, g.group_id)})) : h("span", {class: "mut"}, "none confirmed yet")));
+      h("div", {class: "row"}, opts.length ? opts.map((g) => h("img", {
+        class: "thumb" + (sel[slot] === g.group_id ? " on" : "") + (g.partial ? " partial" : ""),
+        src: "/files/" + g.display,
+        title: g.classes.join(" / "),
+        onclick: () => pickSlot(slot, g.group_id)
+      })) : h("span", {class: "mut"}, "none confirmed yet")));
   });
+
   const title = h("input", {type: "text", placeholder: "name this look", value: lookTitle, oninput: (e) => { lookTitle = e.target.value; }});
   const occ = h("select", {onchange: (e) => { lookOcc = e.target.value; }}, h("option", {value: ""}, "occasion (optional)"),
     S.occasions.map((o) => h("option", {value: o, selected: o === lookOcc}, o)));
