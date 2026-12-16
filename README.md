@@ -38,7 +38,7 @@ python -m pip install -e "members\nakul[rfdetr]"
 
 The root `demo_assets` folder includes the outfit engine and YuNet model.
 Download the trained segmentation checkpoint
-[`checkpoint_best_total.pth` from this Google Drive folder](https://drive.google.com/drive/folders/1kUHcswVkUCdHtbol4S6ssNqoU6T0W1K9?usp=sharing)
+[`checkpoint_best_total.pth` from this Google Drive folder](https://drive.google.com/file/d/1y8gRJHj9cG1NHVCeoPTmB7kYK9BSq_il/view?usp=drive_link)
 and save it in `demo_assets` with that filename.
 
 ```text
