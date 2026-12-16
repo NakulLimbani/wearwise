@@ -1,7 +1,14 @@
 # WearWise
 
 Privacy-first digital wardrobe built from photos users already have. COMS W4995 final project
-(Nakul Limbani, Malhar Mangtani) and a foundation for continued product work.
+
+(Nakul Ramesh Limbani, Malhar Paresh Mangtani) and a foundation for continued product work.
+
+## Project Links
+
+- [Public GitHub repository](https://github.com/NakulLimbani/wearwise)
+- [Final presentation recording on YouTube](https://youtu.be/EUttgkE3rqg?si=qLq6qkqGJVuZJrd8)
+
 
 | Path | Owner | Purpose |
 |---|---|---|
