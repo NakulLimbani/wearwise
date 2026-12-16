@@ -36,28 +36,16 @@ python -m pip install -e "members\nakul[rfdetr]"
 
 ### Prepare the model files
 
-The GitHub ZIP does not include model weights. Obtain the trained
-`checkpoint_best_total.pth` from the project authors and download the YuNet
-model from the [OpenCV Zoo](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet).
-Create a `demo_assets` folder in the repository root. Copy the included outfit
-engine there, then place the two separately obtained model files in the same
-folder:
-
-```cmd
-if not exist demo_assets mkdir demo_assets
-copy /Y members\malhar\src\wearwise_malhar\outfits\engine.py demo_assets\engine.py
-```
+The root `demo_assets` folder includes the outfit engine and YuNet model.
+Download the trained segmentation checkpoint
+[`checkpoint_best_total.pth` from this Google Drive folder](https://drive.google.com/drive/folders/1kUHcswVkUCdHtbol4S6ssNqoU6T0W1K9?usp=sharing)
+and save it in `demo_assets` with that filename.
 
 ```text
 demo_assets\engine.py
 demo_assets\checkpoint_best_total.pth
 demo_assets\face_detection_yunet_2023mar.onnx
 ```
-
-The outfit engine is source code copied from
-`members\malhar\src\wearwise_malhar\outfits\engine.py`; refresh the copy when
-that source changes. The model weights are excluded from Git and must be
-downloaded separately.
 
 The live studio creates the batch directory automatically. Run the command
 below from the repository root; all paths are relative to that folder.
