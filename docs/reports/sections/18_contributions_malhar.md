@@ -5,7 +5,7 @@
 
 - **YOLO26 segmentation (M2).** Trained YOLO26n-seg at the default 640-pixel resolution, the 384-pixel variant, and the multi-part-label variant; also trained YOLO26s-seg and two additional seeds. Prepared prediction and scoring notebooks, run records, and CPU latency measurements. Contributed the default training and evaluation (PR #7), 384-pixel ablation (PR #12), multi-part-label ablation (PR #16), YOLO26s capacity probe (PR #18), and additional seed experiments (PR #37). Ran and submitted the final evaluation using the selected multi-part model (PR #49).
 
-- **Additional YOLO experiment.** Added full-data YOLO26n-seg training and an exploratory DEV evaluation (PR #77). This was an additional experiment after the frozen final evaluation, not a replacement for the reported final-evaluation results.
+- **Full-data YOLO v2 (post-freeze).** Trained YOLO26n-seg on the shared v2 manifest, selected the checkpoint on dev, scored calibration, and ran the canonical final scorer once with `--confirm-final`. Documented the recipe, command, and SHA-256 hashes for the model, predictions, and scores in PR #77 (commit `835dea7`). The run used existing multipart labels whose converter version was absent from the metadata.
 
 - **Label geometry.** Implemented the multi-part label converter, tests, and polygon-versus-mask IoU report (PR #13). Recomputed the IoU using Nakul's rasteriser to investigate and resolve a discrepancy.
 
