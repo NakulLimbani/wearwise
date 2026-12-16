@@ -23,15 +23,14 @@ automatically. Face blurring does not guarantee anonymity.
 
 ### Install the demo environment
 
-After extracting the GitHub ZIP, open Command Prompt in the extracted
-repository folder. Python 3.11 is recommended.
+After extracting the GitHub ZIP, open PowerShell in the extracted repository
+folder. Python 3.11 is recommended.
 
-```cmd
+```powershell
 py -3.11 -m venv .venv-demo
-call .venv-demo\Scripts\activate.bat
-python -m pip install --upgrade pip
-python -m pip install -e packages\wearwise_core
-python -m pip install -e "members\nakul[rfdetr]"
+.\.venv-demo\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-demo\Scripts\python.exe -m pip install -e .\packages\wearwise_core
+.\.venv-demo\Scripts\python.exe -m pip install -e ".\members\nakul[rfdetr]"
 ```
 
 ### Prepare the model files
@@ -50,8 +49,8 @@ demo_assets\face_detection_yunet_2023mar.onnx
 The live studio creates the batch directory automatically. Run the command
 below from the repository root; all paths are relative to that folder.
 
-```cmd
-wearwise-nakul studio live --batch ".\artifacts\demo_batch" --checkpoint ".\demo_assets\checkpoint_best_total.pth" --yunet-model ".\demo_assets\face_detection_yunet_2023mar.onnx" --threshold 0.4 --numbers ".\docs\reports\numbers.json" --outfit-engine ".\demo_assets\engine.py:suggest"
+```powershell
+.\.venv-demo\Scripts\wearwise-nakul.exe studio live --batch ".\artifacts\demo_batch" --checkpoint ".\demo_assets\checkpoint_best_total.pth" --yunet-model ".\demo_assets\face_detection_yunet_2023mar.onnx" --threshold 0.4 --numbers ".\docs\reports\numbers.json" --outfit-engine ".\demo_assets\engine.py:suggest"
 ```
 
 Open the local URL printed by the command in a browser, upload a photo, and
